@@ -6,7 +6,7 @@ Personal portfolio of Gideon Chukwuoma, Mobile Engineer (Flutter) for Android an
 
 ## Portfolio features
 
-- The hero introduces Gideon as a Mobile Engineer (Flutter) over a starfield and a rotating dotted Earth. The globe’s land data comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) and remains still with reduced motion. Its Payecards anatomy section uses scroll to separate Interface, State, Services, and Delivery. Mobile shows the complete interface screenshot and stacked diagrams. The hero’s **See the work** link eases into a slow scroll to Selected Work and jumps there immediately with reduced motion.
+- The hero introduces Gideon as a Mobile Engineer (Flutter) over a starfield and a rotating dotted Earth. Its headline reads “Production mobile apps you can *take apart*.” The globe’s land data comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) and remains still with reduced motion. Its Payecards anatomy section uses scroll to separate Interface, State, Services, and Delivery. Mobile shows the complete interface screenshot and stacked diagrams. The hero’s **See the work** link eases into a slow scroll to Selected Work and jumps there immediately with reduced motion.
 - Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The three projects with approved screenshot sets have keyboard-scrollable 3D galleries in Selected Work and on their case-study pages. The full-width Wisperia card shows three app screens and links to its offline-first architecture write-up, which includes more screenshots, along with its Google Play listing and public GitHub repository.
 - Case studies ease into view and open at the top. Browser Back and Forward restore each history entry's scroll position, and **All work** returns to Selected Work.
 - Skills uses a responsive bento layout with expandable project examples. More Work uses expandable cards with layered illustrations, Experience and Education use responsive timeline panels, About uses a wide monochrome portrait that fades behind the copy, and featured testimonials support swipe and button navigation.
@@ -51,6 +51,10 @@ The reconstructed build scored 100 for performance and accessibility in a local 
 1. Put raw PNGs in `assets-raw/work/<app>/raw/ios/` (see `docs/SCREENSHOTS_RUNBOOK.md`).
 2. `cd tools && npm install && node process-images.mjs` (only changed files are rebuilt; `--force` rebuilds all).
 3. Reference them from `site/content/` as `{ app, id, darkId?, alt }`.
+
+## Contributing
+
+Update this README with every portfolio change in the same commit. Document what changed and any updates to how to run, verify, or deploy the site.
 
 ## Content rules
 
