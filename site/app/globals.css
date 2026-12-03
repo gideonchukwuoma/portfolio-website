@@ -736,7 +736,7 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
 :root[data-theme="dark"] .section-dark { background: var(--surface-raised); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .section-dark { background: var(--surface-raised); } }
 .about-stage {
-  --portrait-height: clamp(17rem, 74vw, 29rem);
+  --portrait-height: clamp(17rem, 87.5vw, 29rem);
   --portrait-overlap: clamp(4rem, 23vw, 7rem);
   position: relative;
   isolation: isolate;
@@ -754,13 +754,15 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
   height: var(--portrait-height);
   margin-inline: auto;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 33%, rgba(0, 0, 0, 0.74) 54%, rgba(0, 0, 0, 0.2) 79%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 59%, rgba(0, 0, 0, 0.7) 70%, rgba(0, 0, 0, 0.19) 89%, transparent 100%);
 }
 
 .about-portrait img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
   filter: grayscale(1);
 }
 
