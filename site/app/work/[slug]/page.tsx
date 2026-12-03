@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudies, getCaseStudy, loadCaseStudyBody, type CaseStudyMeta } from "@/lib/content";
+import { ScreenshotGallery } from "@/components/work/ScreenshotGallery";
 import { WorkVisual } from "@/components/work/WorkVisual";
 import { useMDXComponents } from "@/mdx-components";
 
@@ -89,6 +90,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <div className="container-site flex justify-center py-12 lg:py-20" data-float-root="">
         <WorkVisual study={cs} size="page" />
       </div>
+
+      <ScreenshotGallery study={cs} />
 
       <div className="prose-cs container-site pb-16 lg:pb-24">
         <Body components={components} />

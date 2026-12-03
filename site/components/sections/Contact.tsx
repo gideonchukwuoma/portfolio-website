@@ -1,6 +1,7 @@
 import { contactSection, profile } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { PointerArea } from "@/components/ui/PointerArea";
 import { Headline } from "@/components/ui/Headline";
 import { CopyEmail } from "./CopyEmail";
 import { ContactForm } from "./ContactForm";
@@ -8,7 +9,8 @@ import { ContactForm } from "./ContactForm";
 export function Contact() {
   const formId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section-y">
+    <PointerArea as="section" id="contact" aria-labelledby="contact-title" className="section-y contact-stage">
+      <div className="contact-orbits" aria-hidden="true" />
       <div className={`container-site grid gap-14 ${formId ? "lg:grid-cols-12 lg:gap-6" : ""}`}>
         <Reveal className={formId ? "lg:col-span-6" : ""}>
           <h2 id="contact-title" className="t-display max-w-[14ch]">
@@ -28,12 +30,14 @@ export function Contact() {
           </div>
         </Reveal>
         {formId ? (
-          <Reveal delay={80} className="relative lg:col-span-5 lg:col-start-8">
-            <h3 className="mb-6 text-[1.25rem] font-semibold">Or send a message</h3>
-            <ContactForm formId={formId} email={profile.email} />
+          <Reveal delay={80} className="relative lg:col-span-6 lg:col-start-7">
+            <PointerArea className="contact-console">
+              <h3 className="mb-6 text-[1.25rem] font-semibold">Or send a message</h3>
+              <ContactForm formId={formId} email={profile.email} />
+            </PointerArea>
           </Reveal>
         ) : null}
       </div>
-    </section>
+    </PointerArea>
   );
 }

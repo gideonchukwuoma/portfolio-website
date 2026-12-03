@@ -73,3 +73,19 @@
   .card:first-child { grid-column: span 4; }
   .card:last-child { grid-column: span 6; }
 }
+
+.details summary {
+  cursor: pointer;
+  margin-top: 1.25rem;
+  width: fit-content;
+  padding: 0.6rem 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .illustration span { transition: translate 420ms var(--ease-out), scale 420ms var(--ease-out); }
+  .card:hover :is(.illustration span), .card:focus-within :is(.illustration span) { scale: 1.14; }
+  .card:hover .illustration span:first-child, .card:focus-within .illustration span:first-child { translate: -0.25rem 0.3rem; }
+  .card:hover .illustration span:last-child, .card:focus-within .illustration span:last-child { translate: 0.25rem -0.3rem; }
+}

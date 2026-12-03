@@ -36,7 +36,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
             <div>
               <span className="tl-dot block" aria-hidden="true" />
             </div>
-            <div className="min-w-0 md:pl-2">
+            <div className="timeline-panel min-w-0">
               <p className="t-mono mb-1 text-content-2 md:hidden">{it.when}</p>
               <h3 className="text-[1.25rem] font-semibold leading-snug tracking-tight">{it.title}</h3>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">

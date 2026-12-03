@@ -10,11 +10,17 @@ export function Projects() {
       <ul className="divide-y divide-hairline border-y border-hairline">
         {projects.map((project) => (
           <Reveal as="li" key={project.name}>
-            <details className="animated-disclosure group/project">
+            <details className="animated-disclosure project-panel group/project">
               <summary className="grid min-h-16 cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-[var(--radius-control)] px-3 py-4 hover:bg-surface-raised sm:px-6 [&::-webkit-details-marker]:hidden">
-                <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="t-h3">{project.name}</span>
-                  {project.year ? <span className="t-small text-content-2">{project.year}</span> : null}
+                <span className="project-summary">
+                  <span className="project-art" aria-hidden="true"><i /><i /><i /></span>
+                  <span>
+                    <span className="t-h3 block">{project.name}</span>
+                    {project.year ? <span className="t-small text-content-2">{project.year}</span> : null}
+                    <span className="mt-2 flex flex-wrap gap-2">
+                      {project.stack.slice(0, 3).map((technology) => <span key={technology} className="chip">{technology}</span>)}
+                    </span>
+                  </span>
                 </span>
                 <span aria-hidden="true" className="text-2xl text-accent transition-transform group-open/project:rotate-45 motion-reduce:transition-none">
                   +

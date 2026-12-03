@@ -16,10 +16,20 @@ export default async function OpengraphImage() {
   const mono = nm("geist", "dist", "fonts", "geist-mono", "GeistMono-Medium.ttf");
   const serif = nm("@fontsource", "instrument-serif", "files", "instrument-serif-latin-400-italic.woff");
   // Satori can't decode WebP: convert the cut-out to PNG in memory.
-  const cutout = await sharp(path.join(process.cwd(), "public", "images", "gideon-cutout-960.webp"))
+  const { data: portrait, info } = await sharp(path.join(process.cwd(), "public", "images", "gideon-cutout-960.webp"))
     .resize(480, 600)
-    .png()
-    .toBuffer();
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  for (let y = 0; y < info.height; y++) {
+    const progress = Math.max(0, (y / (info.height - 1) - 0.59) / 0.41);
+    const visibility = 1 - progress * progress * (3 - 2 * progress);
+    for (let x = 0; x < info.width; x++) {
+      const alpha = (y * info.width + x) * 4 + 3;
+      portrait[alpha] = (portrait[alpha] ?? 0) * visibility;
+    }
+  }
+  const cutout = await sharp(portrait, { raw: info }).png().toBuffer();
   const photo = `data:image/png;base64,${cutout.toString("base64")}`;
   const { before, emphasis, after } = profile.headline;
 
@@ -50,7 +60,8 @@ export default async function OpengraphImage() {
               <span style={{ fontFamily: "Geist", fontStyle: "normal", letterSpacing: -2.5 }}>{after}</span>
             </span>
           </div>
-          <div style={{ fontSize: 26, color: "#6B6B70", marginTop: 28, lineHeight: 1.35 }}>Mobile Engineer (Flutter) · Android & iOS since 2020</div>
+          <div style={{ fontSize: 26, color: "#575860", marginTop: 28, lineHeight: 1.35 }}>Mobile Engineer (Flutter) · Android · iOS · Open source</div>
+          <div style={{ fontFamily: "Geist Mono", fontSize: 23, color: "#0053B8", marginTop: 24 }}>gideonchukwuoma.com</div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", flex: 1 }}>
           { }

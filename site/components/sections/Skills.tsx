@@ -20,14 +20,17 @@ export function Skills() {
                 <span />
               </div>
             </div>
-            <ul className={styles.items}>
-              {items.map(({ name, usedIn }) => (
-                <li key={name}>
-                  <span className="font-medium">{name}</span>
-                  {usedIn?.length ? <span className="block t-small text-content-2">{usedIn.join(" · ")}</span> : null}
-                </li>
-              ))}
-            </ul>
+            <details className={`animated-disclosure ${styles.details}`}>
+              <summary>Tools and project examples</summary>
+              <ul className={styles.items}>
+                {items.map(({ name, usedIn }) => (
+                  <li key={name}>
+                    <span className="font-medium">{name}</span>
+                    {usedIn?.length ? <span className="block t-small text-content-2">{usedIn.join(" · ")}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </Reveal>
         ))}
       </ul>

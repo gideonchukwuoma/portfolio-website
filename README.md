@@ -7,11 +7,11 @@ Personal portfolio of Gideon Chukwuoma, Mobile Engineer (Flutter) for Android an
 ## Portfolio features
 
 - The hero introduces Gideon as a Mobile Engineer (Flutter) over a starfield and a rotating dotted Earth. The globe’s land data comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) and remains still with reduced motion. Its Payecards anatomy section uses scroll to separate Interface, State, Services, and Delivery. Mobile shows the complete interface screenshot and stacked diagrams. The hero’s **See the work** link eases into a slow scroll to Selected Work and jumps there immediately with reduced motion.
-- Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The full-width Wisperia card shows three app screens and links to its offline-first architecture write-up, which includes more screenshots, along with its Google Play listing and public GitHub repository.
+- Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The three projects with approved screenshot sets have keyboard-scrollable 3D galleries in Selected Work and on their case-study pages. The full-width Wisperia card shows three app screens and links to its offline-first architecture write-up, which includes more screenshots, along with its Google Play listing and public GitHub repository.
 - Case studies ease into view and open at the top. Browser Back and Forward restore each history entry's scroll position, and **All work** returns to Selected Work.
-- Skills uses a responsive bento layout with project examples. More Work uses expandable rows, About blends the portrait into the section background, and featured testimonials support swipe and button navigation.
+- Skills uses a responsive bento layout with expandable project examples. More Work uses expandable cards with layered illustrations, Experience and Education use responsive timeline panels, About blends the portrait into the section background, and featured testimonials support swipe and button navigation.
 - The site has a circular theme reveal, a back-to-top control with a scroll-progress ring, and desktop pointer effects. The skippable 3D intro plays on every full page load for about two seconds. Reduced motion bypasses the intro.
-- The Formspree contact form supports native submission without JavaScript. The footer includes GitHub, LinkedIn, email, AlatPayFlutter, and Wisperia, plus Google Developer Profile and Instagram from [Gideon's Linktree](https://linktr.ee/gideon.chukwuoma). WhatsApp is excluded to keep the phone number private.
+- The raised contact panel tilts on desktop hover and keeps the Formspree form usable without JavaScript. The footer includes GitHub, LinkedIn, email, [Google Developer Profile](https://me.developers.google.com/u/gideonchukwuoma), and [Instagram](https://www.instagram.com/gideon.chukwuoma/). App store and package links are on their case-study pages. WhatsApp is excluded to keep the phone number private.
 
 ## Stack
 
@@ -64,3 +64,7 @@ The reconstructed build scored 100 for performance and accessibility in a local 
 The canonical URL defaults to `https://gideonchukwuoma.com`. The app prerenders the share image and generates the sitemap and robots metadata from the site URL. The resume link appears when `site/public/resume.pdf` exists. Use a public copy with the phone number removed.
 
 Set Vercel's Root Directory to `site` and use Node.js 22. Verify the `redesign` preview, including the case-study routes, native contact form, and social metadata, before merging into `master`. The legacy `master` branch needs the redesign merge to supply the `site/` build directory.
+
+### Covers
+
+The website share image uses a light background and the same mobile-engineering positioning as the portfolio. Run `node tools/make-covers.mjs <output-directory>` from the repo root to generate the dark LinkedIn, Facebook, X, YouTube, and generic covers. All covers use `gideonchukwuoma.com`.
