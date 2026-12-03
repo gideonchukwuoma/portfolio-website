@@ -41,7 +41,7 @@ export const caseStudies: CaseStudyMeta[] = [
     cover: [
       { app: "benji", id: "02", alt: "Benji customer app: shopping home with today's deals and product categories" },
       { app: "benji-vendor", id: "07", alt: "Benji Vendor app: a business profile with its product list" },
-      { app: "benji-rider", id: "04", alt: "Benji Rider app: a completed order with pickup and delivery details" },
+      { app: "benji-rider", id: "03", alt: "Benji Rider app: My Orders on the Completed tab, showing one finished delivery" },
       { app: "benji-crm", id: "01", alt: "Benji CRM dashboard with counts of vendors, third-party vendors and riders" },
     ],
     order: 2,

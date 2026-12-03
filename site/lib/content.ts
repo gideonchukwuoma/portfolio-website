@@ -15,6 +15,7 @@ export { certifications } from "../content/certifications";
 export { projects } from "../content/projects";
 export { testimonials } from "../content/testimonials";
 export { proof } from "../content/proof";
+export { anatomySection, workSection, contactSection } from "../content/sections";
 
 export { anatomy } from "../content/anatomy";
 import { caseStudies as studies } from "../content/work";

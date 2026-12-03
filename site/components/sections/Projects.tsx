@@ -5,11 +5,11 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const APPS: Shot["app"][] = ["payecards", "payecards-business", "wisperia", "benji", "benji-vendor", "benji-rider", "benji-crm"];
 
-function toShot(key: string | undefined, name: string): Shot | null {
+function toShot(key: string | undefined, alt: string): Shot | null {
   if (!key) return null;
   const [app, id] = key.split("/");
   if (!app || !id || !APPS.includes(app as Shot["app"])) return null;
-  return { app: app as Shot["app"], id, alt: `${name} app screen` };
+  return { app: app as Shot["app"], id, alt };
 }
 
 export function Projects() {
@@ -17,7 +17,7 @@ export function Projects() {
     <Section id="projects" title="More work">
       <ul className="divide-y divide-hairline border-y border-hairline">
         {projects.map((p) => {
-          const shot = toShot(p.image, p.name);
+          const shot = toShot(p.image, p.imageAlt ?? `${p.name} app screen`);
           return (
             <Reveal as="li" key={p.name} className="grid gap-6 py-8 sm:grid-cols-[1fr_auto] sm:items-center lg:py-10">
               <div>

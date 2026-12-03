@@ -1,8 +1,9 @@
 Payecards is a fintech product with two Flutter apps. The consumer app (blue) holds multi-currency wallets, cards, transfers and crypto. Payecards Business (gold) adds what a company needs: a payment gateway, payroll, team users and business banking. I build and maintain both apps for Android and iOS.
 
 <ShotRow>
-  <Shot app="payecards" id="02_home" darkId="02_home_dark" alt="Payecards consumer home screen: total balance, quick actions for adding money, transfers and crypto, and a cashflow chart" />
-  <Shot app="payecards-business" id="01_home" darkId="01_home_dark" alt="Payecards Business home screen in the gold brand: balance, quick actions and cashflow" />
+  <Shot app="payecards" id="03_main_wallet" darkId="03_main_wallet_dark" alt="Payecards main wallet listing balances in several currencies, using test data" />
+  <Shot app="payecards" id="07_cards" darkId="07_cards_dark" alt="Payecards cards screen with a virtual card and a physical card marked coming soon" />
+  <Shot app="payecards" id="08_buy_and_sell_crypto" darkId="08_buy_and_sell_crypto_dark" alt="Payecards buy-crypto screen converting US dollars to Bitcoin with the price and fee shown" />
 </ShotRow>
 
 <Step n="01" title="Problem">
@@ -26,7 +27,6 @@ Payecards Business uses the same architecture with its own brand. Its features i
 <ShotRow>
   <Shot app="payecards-business" id="02_gateway" alt="Payecards Business gateway screen listing card acquiring, orders, payment links, customers, reports and wallets" />
   <Shot app="payecards-business" id="06_payroll_management" darkId="06_payroll_management_dark" alt="Payecards Business payroll screen with next payroll date, total payroll amount and employee list" />
-  <Shot app="payecards-business" id="07_my_users" darkId="07_my_users_dark" alt="Payecards Business team users screen showing a test user with an admin role" />
 </ShotRow>
 
 </Step>
@@ -94,12 +94,6 @@ A cross-currency transfer goes amount → preview → success. The amount screen
 
 <Step n="05" title="Outcome">
 
-Both apps run on one architecture, so a feature built for one reads the same way in the other, and reviews go faster. The KYC fix removed the duplicate-image and stale-file bugs at the source. The dashboard has one predictable loading state and refreshes itself when a push arrives. Shorebird means a small fix can reach users without a full store cycle.
-
-<ShotRow>
-  <Shot app="payecards" id="03_main_wallet" darkId="03_main_wallet_dark" alt="Payecards main wallet listing balances in several currencies, using test data" />
-  <Shot app="payecards" id="07_cards" darkId="07_cards_dark" alt="Payecards cards screen with a virtual card and a physical card marked coming soon" />
-  <Shot app="payecards" id="08_buy_and_sell_crypto" darkId="08_buy_and_sell_crypto_dark" alt="Payecards buy-crypto screen converting US dollars to Bitcoin with the price and fee shown" />
-</ShotRow>
+Both apps run on one architecture, so a feature built for one reads the same way in the other. The KYC fix removed the duplicate-image and stale-file bugs at the source. The dashboard has one predictable loading state and refreshes itself when a push arrives. Shorebird means a small fix can reach users without a full store cycle.
 
 </Step>

@@ -1,45 +1,50 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { usePointerLight } from "@/lib/pointer";
 import { ThemeToggle } from "./ThemeToggle";
 
 const primary = [
-  { href: "/#work", label: "Work" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
 ];
 
-/** The full index (mobile menu). Sections that aren't rendered (e.g. empty Certifications) are skipped at open time. */
+/** The full index (mobile menu). Sections not rendered on the page (e.g. empty Certifications) are skipped. */
 const index = [
-  { href: "/#work", label: "Work", id: "work" },
-  { href: "/#experience", label: "Experience", id: "experience" },
-  { href: "/#education", label: "Education", id: "education" },
-  { href: "/#skills", label: "Skills", id: "skills" },
-  { href: "/#certifications", label: "Certifications", id: "certifications" },
-  { href: "/#projects", label: "Projects", id: "projects" },
-  { href: "/#about", label: "About", id: "about" },
-  { href: "/#testimonials", label: "Testimonials", id: "testimonials" },
-  { href: "/#contact", label: "Contact", id: "contact" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "skills", label: "Skills" },
+  { id: "certifications", label: "Certifications" },
+  { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
+  { id: "testimonials", label: "Testimonials" },
+  { id: "contact", label: "Contact" },
 ];
+const ALWAYS = new Set(["work", "experience", "about", "contact"]);
 
 export function GlassNav({ email, name }: { email: string; name: string }) {
+  const pathname = usePathname();
   const [condensed, setCondensed] = useState(false);
   const [open, setOpen] = useState(false);
-  const [available, setAvailable] = useState<string[] | null>(null);
+  const [current, setCurrent] = useState<string | null>(null);
+  const [available, setAvailable] = useState<Set<string> | null>(null);
   const pill = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   usePointerLight(pill);
 
+  // Condense past 80px (SPEC §2). rAF-throttled, height changes via padding only.
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        setCondensed(window.scrollY > 32);
+        setCondensed(window.scrollY > 80);
       });
     };
     onScroll();
@@ -47,15 +52,31 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Current section for aria-current (home only).
+  useEffect(() => {
+    if (pathname !== "/") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset when leaving the home page
+      setCurrent(null);
+      return;
+    }
+    const els = primary.map((p) => document.getElementById(p.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+
   function openMenu() {
-    setAvailable(index.filter((i) => document.getElementById(i.id) || location.pathname !== "/").map((i) => i.id));
+    setAvailable(new Set(index.filter((i) => ALWAYS.has(i.id) || document.getElementById(i.id)).map((i) => i.id)));
     setOpen(true);
-    dialog.current?.showModal(); // modal: the rest of the page is inert (focus stays inside), Escape closes
+    dialog.current?.showModal(); // the page behind becomes inert; Escape closes
     document.documentElement.style.overflow = "hidden";
   }
-  function closeMenu() {
-    dialog.current?.close();
-  }
+  const closeMenu = () => dialog.current?.close();
 
   useEffect(() => {
     const d = dialog.current;
@@ -63,13 +84,12 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
     const onClose = () => {
       setOpen(false);
       document.documentElement.style.overflow = "";
-      opener.current?.focus(); // restore focus to the menu button
+      opener.current?.focus();
     };
     d.addEventListener("close", onClose);
     return () => d.removeEventListener("close", onClose);
   }, []);
 
-  // Close the menu if the viewport grows past the mobile breakpoint.
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
     const fn = () => mq.matches && dialog.current?.open && dialog.current.close();
@@ -77,27 +97,28 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
     return () => mq.removeEventListener("change", fn);
   }, []);
 
-  const items = index.filter((i) => !available || available.includes(i.id) || i.id === "work" || i.id === "contact");
+  const items = index.filter((i) => !available || available.has(i.id));
+  const href = (id: string) => `/#${id}`;
 
   return (
-    <header className="no-print pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-4">
+    <header className="no-print pointer-events-none fixed inset-x-3 top-2 z-[var(--z-nav)] flex justify-center md:inset-x-4 md:top-4">
       <div
         ref={pill}
-        data-condensed={condensed || undefined}
-        className={`glass glass-specular pointer-events-auto flex w-full items-center justify-between gap-2 rounded-full transition-[max-width,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          condensed ? "max-w-[860px] py-1.5 pl-5 pr-1.5" : "max-w-[1120px] py-2 pl-6 pr-2"
+        className={`glass glass-specular pointer-events-auto flex w-full max-w-[1200px] items-center justify-between gap-2 rounded-full pl-5 pr-1.5 transition-[padding] duration-[var(--dur-base)] ease-[var(--ease-out)] motion-reduce:transition-none ${
+          condensed ? "py-1" : "py-1 md:py-2"
         }`}
       >
-        <Link href="/" className="flex min-h-11 items-center whitespace-nowrap font-semibold tracking-tight">
+        <Link href="/" className="flex min-h-11 items-center whitespace-nowrap text-base font-semibold tracking-tight">
           {name}
         </Link>
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {primary.map((l) => (
-              <li key={l.href}>
+              <li key={l.id}>
                 <Link
-                  href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] text-content transition-colors hover:text-accent"
+                  href={href(l.id)}
+                  aria-current={current === l.id ? "true" : undefined}
+                  className="nav-link inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-content"
                 >
                   {l.label}
                 </Link>
@@ -107,7 +128,7 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
         </nav>
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <a href={`mailto:${email}`} className="btn btn-primary hidden min-h-10 px-4 text-[0.9375rem] md:inline-flex">
+          <a href={`mailto:${email}`} className="btn btn-primary btn-pill hidden !min-h-11 px-5 md:inline-flex">
             Email me
           </a>
           <button
@@ -117,9 +138,12 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls="site-menu"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-medium md:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full px-3 font-medium md:hidden"
           >
             Menu
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+              <path d="M4 8h16M4 16h16" />
+            </svg>
           </button>
         </div>
       </div>
@@ -128,16 +152,14 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
         ref={dialog}
         id="site-menu"
         aria-label="Site index"
-        className="glass menu-sheet pointer-events-auto m-0 h-dvh max-h-none w-screen max-w-none p-0 text-content backdrop:bg-transparent open:flex open:flex-col"
+        className="menu-sheet pointer-events-auto m-0 h-dvh max-h-none w-screen max-w-none p-0 text-content backdrop:bg-transparent open:flex open:flex-col"
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("a")) closeMenu();
         }}
         onKeyDown={(e) => {
-          // Trap focus: the modal dialog makes the page inert, but Tab can still reach browser chrome.
+          // Explicit trap: showModal makes the page inert, but Tab could still reach browser chrome.
           if (e.key !== "Tab") return;
-          const f = Array.from(
-            e.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
-          );
+          const f = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
           const first = f[0];
           const last = f[f.length - 1];
           if (!first || !last) return;
@@ -150,18 +172,18 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
           }
         }}
       >
-        <div className="flex items-center justify-between px-6 pt-5">
+        <div className="flex h-[68px] items-center justify-between pl-8 pr-4">
           <span className="font-semibold">{name}</span>
-          <button type="button" onClick={closeMenu} className="inline-flex min-h-11 items-center rounded-full px-4 font-medium" autoFocus>
+          <button type="button" onClick={closeMenu} className="inline-flex min-h-11 min-w-11 items-center rounded-full px-3 font-medium" autoFocus>
             Close
           </button>
         </div>
-        <nav aria-label="Site index" className="flex-1 overflow-y-auto px-6 pb-10 pt-8">
-          <ul className="space-y-1">
+        <nav aria-label="Site index" className="flex-1 overflow-y-auto px-[var(--gutter)] pb-10 pt-4">
+          <ul className="border-t border-hairline">
             {items.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="flex min-h-12 items-baseline py-1">
-                  <span className="text-[2rem] font-semibold leading-tight tracking-tight">{l.label}</span>
+              <li key={l.id} className="border-b border-hairline">
+                <Link href={href(l.id)} className="t-h2 flex min-h-16 items-center">
+                  {l.label}
                 </Link>
               </li>
             ))}

@@ -39,3 +39,27 @@
 
 ## Not done yet (phase B)
 - SPEC.md pixel pass. The hero → anatomy morph (currently two phones). `next/og` image, favicon set and manifest. Playwright smoke tests in `@playwright/test` form. Lighthouse run. Analytics.
+
+
+---
+
+# Phase B (SPEC pass + Max's review fixes)
+
+## Done
+1. **Anatomy rear planes:** each is now a deliberate schematic (`components/anatomy/Schematics.tsx`). Every label comes from CONTRACT's verified Payecards facts. State is HomeView → HomeViewModel → 8 named service chips → isBusy/one shimmer. CONTRACT names 8 of the "~9" services, so I didn't invent a 9th. Services is REST/Push/KYC rows. Delivery is release build → App Store / Google Play, then Shorebird patch → over the air. The planes use SPEC's isometric angle (rotateX 52°, rotateZ −32°). The z-gap is relative to the plane width, and the schematic sits on the band of each plane that stays exposed. Copy fades in only after the stack is fully apart (p > 0.86), so it's never shown half-covered. Mobile gets one block per layer with a 4:3 plate (screenshot crop for 01). Reduced motion gets a flat stack offset 16px per plane. **Not done:** SPEC's SVG connector lines.
+2. **Manual dark toggle swaps screenshots.** `<Phone theme="auto">` renders a base `<picture>` (OS via media sources) plus lazy forced-dark and forced-light pictures, shown by CSS only when `html[data-theme]` disagrees with the OS. There's no JS and no flash, and nothing extra downloads in the default case. Verified in all 4 OS/manual combinations (`tests/theme.mjs`).
+3. **Unique link names:** work-card titles read "<title>: read the case study" (the visible "Read the case study" text is gone; SPEC's arrow circle replaces it). Experience links are "Case study" with a hidden ": <title>". Project and cert links already had hidden suffixes.
+4. **Benji card:** 4 phones at 30% width, overlapping 6%, bottom-aligned, floats at 0/1.2/2.4/3.6s. No island on the 16:9 screens (aspect < 2.0); the Rider keeps it.
+5. **SPEC pass:** device frame (cqw from the slot, manifest aspect, island ≥2.0, side buttons, tokens' `.float-shadow` with a positioned parent). Glass nav: 80px condense, `aria-current` underline, `--content`-only text on glass, pill CTA. Index menu: denser tint, h2 rows with hairlines, rise-in. Buttons: radius 12, 48/52px, label parallax, arrow; magnetic only on the hero and Contact "Email me". Chips: hairline + content-2, no fill (her version). Work cards: neumorphic rise in light, raised in dark, sheen, pointer-offset shadow, arrow circle, 7/5 + 5/7 grid. Timeline grid 160/32/1fr with Present badge. Proof strip, testimonials (mobile snap row region), skills, About band inset with `data-theme="dark"`, headshot box. Copy email is a mono address button plus a 44px copy icon. Form errors use `--negative`. Section rhythm uses `--section-y`. `globals.css` was rewritten on top of the tokens.
+   - Deviation: the work media area is 440px on desktop (SPEC says 360), and Payecards phones are 180/120px (SPEC says 200/150). At aspect 2.17, a 200px phone is ~445px tall and overflowed the card.
+6. **OG image:** `app/opengraph-image.tsx` (next/og, static at build) uses the light surface, the cut-out headshot, the name and the headline with the italic emphasis. Favicons: `app/icon.svg` (a Geist SemiBold "G" outline on the accent), `app/favicon.ico` (16/32/48), `app/apple-icon.png`, `public/icons/icon-{192,512,maskable-512}.png`. `app/manifest.ts` serves `/manifest.webmanifest`. Generator scripts are `scripts/make-icon-svg.py` and `scripts/make-icon-png.mjs`.
+7. **Formspree:** `.env.production` is picked up and the form renders. The test mocks every formspree.io request (`tests/form.mjs`); no real submission was sent. **Two real bugs fixed:**
+   - Validating on blur removed an error line, which moved the submit button between mousedown and mouseup and swallowed the click. Error lines now reserve their height.
+   - The form had no `action`, so a submit before hydration did a GET to the page and lost the input. It now has `action=formspree… method=post`, which also works without JS.
+8. **Resume:** the footer link is hidden at build time while `public/resume.pdf` is absent. `/resume` is now a `next.config` redirect decided at build time (to `/resume.pdf` if present, else `/#experience`). `app/resume/route.ts` was removed because public/ isn't in the Vercel server bundle.
+9. **Lighthouse** (local Chromium, production server): see the report. All budgets are met.
+
+## Needs
+- **John:** nothing. sections.ts, imageAlt and the Benji cover changes are wired.
+- **Anita:** please check the deviation in item 5 (work media 440, phones 180/120).
+- **Max/Gideon:** add `public/resume.pdf` (no phone number), then rebuild; the link and redirect switch on automatically.

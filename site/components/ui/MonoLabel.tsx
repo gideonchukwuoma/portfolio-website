@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** `[ 01 — INTERFACE ]`. Numbers only where the content is a real sequence (brief §3). */
+/** `[ 01 — INTERFACE ]` (SPEC §6): brackets and dash in --content-2, number and word in --content. */
 export function MonoLabel({
   n,
   children,
@@ -13,16 +13,22 @@ export function MonoLabel({
   as?: "span" | "p" | "div";
 }) {
   return (
-    <Tag className={`t-mono text-content-2 ${className}`}>
-      <span aria-hidden="true">[ </span>
+    <Tag className={`t-mono ${className}`}>
+      <span className="text-content-2" aria-hidden="true">
+        [{" "}
+      </span>
       {n ? (
         <>
-          <span className="text-accent">{n}</span>
-          <span aria-hidden="true"> — </span>
+          <span className="text-content">{n}</span>
+          <span className="text-content-2" aria-hidden="true">
+            {" "}—{" "}
+          </span>
         </>
       ) : null}
-      {children}
-      <span aria-hidden="true"> ]</span>
+      <span className="text-content">{children}</span>
+      <span className="text-content-2" aria-hidden="true">
+        {" "}]
+      </span>
     </Tag>
   );
 }

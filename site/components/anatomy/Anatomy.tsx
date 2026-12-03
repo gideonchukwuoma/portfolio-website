@@ -4,25 +4,31 @@ import { m, LazyMotion, domAnimation, useScroll, useTransform } from "motion/rea
 import type { AnatomyLayer } from "@/lib/content";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { useCoarsePointer, useMediaQuery, usePrefersReducedMotion } from "@/lib/a11y";
+import { schematics } from "./Schematics";
 
 /**
- * The signature: scroll lifts the Payecards phone apart into the four layers Gideon builds.
- * Desktop + fine pointer + motion allowed: pinned (≤150vh), planes separate on z via CSS 3D, driven by
- * Motion's useScroll writing one CSS variable (--p). Otherwise (touch, small screens, reduced motion, no JS):
- * a static labelled stack, nothing pinned. All text is real DOM in reading order either way.
+ * The signature: scroll lifts the Payecards phone apart into the four layers Gideon builds (SPEC §6).
+ * Desktop + fine pointer + motion allowed: pinned for 150vh, planes separate on z (CSS 3D) from one CSS variable
+ * (--p) written by Motion's useScroll. Desktop without motion: a flat offset stack. Touch / small screens:
+ * one block per layer with a 2D 4:3 plate. All text is real DOM in reading order in every mode.
  */
 export function Anatomy({
   layers,
   phone,
+  screen,
   snippets,
   title,
+  intro,
 }: {
   layers: AnatomyLayer[];
-  /** Server-rendered <Phone> for layer 01. */
+  /** Server-rendered <Phone> for plane 01 (desktop). */
   phone: ReactNode;
-  /** Server-rendered <Code> per layer index (null when hidden in production). */
+  /** Server-rendered bare <Screenshot> for the mobile 01 plate. */
+  screen: ReactNode;
+  /** Server-rendered <Code> per layer (null when hidden in production). */
   snippets: (ReactNode | null)[];
   title: ReactNode;
+  intro?: string;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -31,7 +37,7 @@ export function Anatomy({
   const pin = wide && !coarse && !reduced;
 
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-  const p = useTransform(scrollYProgress, [0.04, 0.9], [0, 1], { clamp: true });
+  const p = useTransform(scrollYProgress, [0.04, 0.92], [0, 1], { clamp: true });
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -44,49 +50,48 @@ export function Anatomy({
       >
         <div ref={track} className="anat-track">
           <div className="anat-sticky">
-            <div className="container-site grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-              <div>
-                <h2 id="anatomy-title" className="t-h2 lg:text-[clamp(2rem,1.2rem+2vw,3rem)]" data-reveal="">
-                  {title}
-                </h2>
-                <ol className="mt-10 space-y-7 lg:mt-8 lg:space-y-5">
-                  {layers.map((l, i) => (
-                    <li key={l.n} className={`anat-callout anat-vis-${i} max-w-[52ch]`} {...(pin ? {} : { "data-reveal": "" })}>
-                      <MonoLabel n={l.n} as="p">
-                        {l.label}
-                      </MonoLabel>
-                      <h3 className="mt-2 text-[1.125rem] font-semibold leading-snug tracking-tight lg:text-[1.1875rem]">
-                        {l.title}
-                      </h3>
-                      <p className="mt-1 text-[0.9688rem] leading-relaxed text-content-2 lg:text-[0.9375rem] lg:leading-normal">{l.body}</p>
-                      {snippets[i] ? <div className="mt-4 lg:sr-only">{snippets[i]}</div> : null}
-                    </li>
-                  ))}
+            <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
+              <div className="lg:col-span-5">
+                <div data-reveal="">
+                  <h2 id="anatomy-title" className="t-h2">
+                    {title}
+                  </h2>
+                  {intro ? <p className="mt-4 max-w-[44ch] text-content-2 lg:text-[1rem]">{intro}</p> : null}
+                </div>
+                <ol className="mt-10 space-y-12 lg:mt-8 lg:space-y-5">
+                  {layers.map((l, i) => {
+                    const Schem = schematics[i];
+                    return (
+                      <li key={l.n} className={`anat-callout anat-vis-${i}`} {...(pin ? {} : { "data-reveal": "" })}>
+                        <MonoLabel n={l.n} as="p">
+                          {l.label}
+                        </MonoLabel>
+                        <h3 className="mt-2 text-[1.25rem] font-semibold leading-snug tracking-tight">{l.title}</h3>
+                        <p className="t-small mt-2 max-w-[44ch] text-content-2 lg:text-[0.9375rem]">{l.body}</p>
+                        {/* Mobile / touch: a 2D plate per layer (SPEC §6). */}
+                        <div className="anat-plate mt-6 lg:hidden" aria-hidden="true">
+                          {i === 0 ? screen : Schem ? <div className="anat-sheet"><Schem /></div> : null}
+                        </div>
+                        {snippets[i] ? <div className="mt-4 lg:sr-only">{snippets[i]}</div> : null}
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
 
-              <div className="anat-scene relative mx-auto hidden w-[var(--anat-w)] lg:block" aria-hidden="true">
+              <div
+                className="anat-scene relative mx-auto hidden w-[var(--anat-w)] lg:col-span-6 lg:col-start-7 lg:block"
+                aria-hidden="true"
+              >
                 <div className="anat-rig">
-                  {layers.map((l, i) => (
-                    <div
-                      key={l.n}
-                      className={`anat-plane anat-vis-${i}`}
-                      data-i={i}
-                      style={{ "--i": i } as CSSProperties}
-                    >
-                      {i === 0 ? (
-                        phone
-                      ) : (
-                        <div className="anat-sheet">
-                          <MonoLabel n={l.n} as="p" className="anat-sheet-label">
-                            {l.label}
-                          </MonoLabel>
-                          <p className="text-[1.0625rem] font-semibold leading-snug tracking-tight">{l.title}</p>
-                          {snippets[i] ?? <p className="text-[0.875rem] leading-relaxed text-content-2">{l.body}</p>}
-                        </div>
-                      )}
-                    </div>
-                  ))}
+                  {layers.map((l, i) => {
+                    const Schem = schematics[i];
+                    return (
+                      <div key={l.n} className={`anat-plane anat-vis-${i}`} data-i={i} style={{ "--i": i } as CSSProperties}>
+                        {i === 0 ? phone : <div className="anat-sheet">{Schem ? <Schem /> : null}</div>}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

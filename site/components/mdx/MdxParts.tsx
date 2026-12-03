@@ -14,7 +14,7 @@ export function Shot({ app, id, darkId, alt, floatDelay = 0, inRow = false }: Sh
       floatDelay={floatDelay}
       theme="auto"
       sizes="(min-width: 1024px) 280px, 45vw"
-      className={inRow ? "w-full" : "w-[min(300px,70vw)]"}
+      width={inRow ? undefined : "min(300px, 70vw)"}
     />
   );
   return inRow ? phone : <div className="my-12 flex justify-center">{phone}</div>;

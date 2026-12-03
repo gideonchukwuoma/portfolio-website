@@ -1,13 +1,17 @@
-import { caseStudies } from "@/lib/content";
+import { caseStudies, workSection } from "@/lib/content";
 import { Section } from "@/components/ui/Section";
+import { Headline } from "@/components/ui/Headline";
 import { WorkCard } from "@/components/work/WorkCard";
+
+// SPEC §0 work grid: 7+5, then 5+7.
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
 
 export function Work() {
   return (
-    <Section id="work" className="!pb-16 lg:!pb-24" title="Selected work" intro="Four projects, from production fintech to an open-source payments SDK.">
-      <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
-        {caseStudies.map((s) => (
-          <WorkCard key={s.slug} study={s} />
+    <Section id="work" className="!pb-12 lg:!pb-16" title={<Headline headline={workSection.headline} title={workSection.title} />} intro={workSection.intro}>
+      <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
+        {caseStudies.map((s, i) => (
+          <WorkCard key={s.slug} study={s} className={SPANS[i % 4]} />
         ))}
       </div>
     </Section>

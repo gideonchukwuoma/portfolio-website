@@ -29,7 +29,7 @@ const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-124
   const seen = new Set();
   for (let i = 0; i < 25; i++) { await p.keyboard.press("Tab"); seen.add(await p.evaluate(() => !!document.activeElement?.closest("#site-menu"))); }
   console.log("focus stayed in menu over 25 tabs:", !seen.has(false));
-  await p.screenshot({ path: "/home/claude/portfolio/review/leo/menu-390-open.png" });
+  await p.screenshot({ path: "/home/claude/portfolio/review/leo/phaseB/menu-390-open.png" });
   await p.keyboard.press("Escape"); await p.waitForTimeout(200);
   console.log("closed:", !(await p.evaluate(() => document.querySelector("#site-menu").open)), "focus restored to:", await p.evaluate(() => document.activeElement?.textContent));
   await ctx.close();

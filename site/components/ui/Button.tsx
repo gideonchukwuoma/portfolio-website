@@ -7,33 +7,38 @@ type Props = {
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary";
+  /** Hero "Email me" and the Contact CTA only (SPEC §3). Off for touch and reduced motion via lib/pointer. */
+  magnetic?: boolean;
+  /** Trailing "→" that nudges on hover (secondary buttons). */
+  arrow?: boolean;
   className?: string;
   external?: boolean;
-  "aria-label"?: string;
 };
 
-/** Primary is magnetic (≤6px within 60px), off for touch and reduced motion via lib/pointer. */
-export function Button({ href, children, variant = "primary", className = "", external, ...rest }: Props) {
+export function Button({ href, children, variant = "primary", magnetic = false, arrow = false, className = "", external }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
-  usePointerLight(ref, { magnetic: variant === "primary" });
+  usePointerLight(ref, { magnetic });
   const cls = `btn btn-${variant} ${className}`;
-  const isPlain = external || href.startsWith("mailto:") || href.startsWith("http");
-  if (isPlain) {
+  const inner = (
+    <span className="btn-label">
+      {children}
+      {arrow ? (
+        <span className="btn-arrow" aria-hidden="true">
+          →
+        </span>
+      ) : null}
+    </span>
+  );
+  if (external || href.startsWith("mailto:") || href.startsWith("http")) {
     return (
-      <a
-        ref={ref}
-        href={href}
-        className={cls}
-        {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        {...rest}
-      >
-        {children}
+      <a ref={ref} href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {inner}
       </a>
     );
   }
   return (
-    <Link ref={ref} href={href} className={cls} {...rest}>
-      {children}
+    <Link ref={ref} href={href} className={cls}>
+      {inner}
     </Link>
   );
 }

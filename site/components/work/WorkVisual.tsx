@@ -1,33 +1,53 @@
+import type { CSSProperties } from "react";
 import type { CaseStudyMeta } from "@/lib/content";
 import { Phone } from "@/components/ui/Phone";
-import { Code } from "@/components/ui/Code";
 import { firstApprovedCode, flowSteps } from "@/lib/caseStudyExtras";
 
-/** Card / case-study hero visual: floating phones when there are shots, otherwise code or the flow. */
+/**
+ * The card / case-study hero visual (SPEC §5.1).
+ * - Two shots (Payecards): consumer in front, Business behind, offset right and up, scaled .94.
+ * - Three or more (Benji): one row, bottom-aligned, slightly overlapping, phase-offset floats.
+ * - No shots: a code panel (the first approved code block, or the numbered flow).
+ */
 export function WorkVisual({ study, size = "card" }: { study: CaseStudyMeta; size?: "card" | "page" }) {
   const n = study.cover.length;
-  if (n > 0) {
-    const w =
-      size === "page"
-        ? n >= 4
-          ? "w-[clamp(120px,21vw,230px)]"
-          : "w-[clamp(150px,28vw,290px)]"
-        : n >= 4
-          ? "w-[22%]"
-          : n === 3
-            ? "w-[28%]"
-            : "w-[38%]";
+  const page = size === "page";
+
+  if (n === 1 || n === 2) {
+    const [front, back] = study.cover;
+    const w = page ? "[--device-w:200px] md:[--device-w:280px]" : "[--device-w:120px] lg:[--device-w:180px]";
+    const sizes = page ? "(min-width: 768px) 280px, 200px" : "(min-width: 1024px) 180px, 120px";
     return (
-      <div className="flex w-full items-end justify-center gap-[3%] px-[4%]">
+      <div className="relative" style={back ? { translate: "-17% 0" } : undefined}>
+        {back ? (
+          <div className="absolute bottom-4 left-[34%] origin-bottom scale-[0.94]">
+            <Phone shot={back} float floatDelay={1.2} className={w} sizes={sizes} />
+          </div>
+        ) : null}
+        <div className="relative z-[1]">
+          <Phone shot={front!} float floatDelay={0} className={w} sizes={sizes} />
+        </div>
+      </div>
+    );
+  }
+
+  if (n >= 3) {
+    return (
+      <div className={`flex w-full items-end justify-center ${page ? "max-w-[960px] gap-[3%]" : "px-[2%]"}`}>
         {study.cover.map((s, i) => (
-          <Phone
+          <div
             key={`${s.app}/${s.id}`}
-            shot={s}
-            float
-            floatDelay={i * 1.2}
-            className={w}
-            sizes={size === "page" ? "(min-width: 1024px) 290px, 30vw" : "(min-width: 1024px) 200px, 40vw"}
-          />
+            className={page ? "w-[23%]" : `w-[30%] ${i > 0 ? "-ml-[6%]" : ""}`}
+            style={{ zIndex: n - i } as CSSProperties}
+          >
+            <Phone
+              shot={s}
+              float
+              floatDelay={i * 1.2}
+              buttons={page}
+              sizes={page ? "(min-width: 1024px) 220px, 23vw" : "(min-width: 1024px) 160px, 30vw"}
+            />
+          </div>
         ))}
       </div>
     );
@@ -36,10 +56,11 @@ export function WorkVisual({ study, size = "card" }: { study: CaseStudyMeta; siz
   const code = firstApprovedCode(study.slug);
   if (code) {
     return (
-      <div className="mx-auto w-full max-w-[520px] px-5" data-float-root="">
-        <div className="float" style={{ "--float-delay": "0s" } as React.CSSProperties}>
-          <Code lang={code.lang} code={code.code} approved compact className="shadow-[var(--shadow-key)]" />
-        </div>
+      <div className={`code-panel ${page ? "max-w-[640px]" : ""}`}>
+        <p className="t-mono mb-3 text-content-2">{code.lang}</p>
+        <pre className="overflow-x-auto">
+          <code>{code.code}</code>
+        </pre>
       </div>
     );
   }
@@ -47,19 +68,19 @@ export function WorkVisual({ study, size = "card" }: { study: CaseStudyMeta; siz
   const steps = flowSteps(study.slug);
   if (steps.length) {
     return (
-      <ol className="mx-auto w-full max-w-[460px] space-y-2 px-5" aria-label={`${study.title}: how a request flows`}>
-        {steps.map((s, i) => (
-          <li
-            key={i}
-            className="flex items-baseline gap-3 rounded-[var(--radius-control)] border border-hairline bg-surface-raised px-4 py-3 text-[0.9375rem]"
-          >
-            <span className="t-mono shrink-0 text-accent">{String(i + 1).padStart(2, "0")}</span>
-            <span>
-              <span className="font-semibold">{s.actor}</span> <span className="text-content-2">{s.action}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <div className={`code-panel ${page ? "max-w-[640px]" : ""}`}>
+        <p className="t-mono mb-3 text-content-2">How a ride request flows</p>
+        <ol className="space-y-2">
+          {steps.map((s, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="text-content-2">{String(i + 1).padStart(2, "0")}</span>
+              <span>
+                <span className="font-semibold">{s.actor}</span> <span className="text-content-2">{s.action}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     );
   }
 

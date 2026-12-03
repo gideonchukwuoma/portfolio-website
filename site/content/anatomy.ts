@@ -31,7 +31,7 @@ class HomeView extends StackedView<HomeViewModel> {
     label: "State",
     title: "ViewModels that own the screen",
     body:
-      "MVVM with Stacked. The Home ViewModel pulls about nine services from a locator and loads around eleven independent requests in parallel under a single busy state.",
+      "MVVM with Stacked. The Home ViewModel pulls eight services from a locator and loads around eleven independent requests in parallel under a single busy state.",
     snippet: {
       lang: "dart",
       approved: false,

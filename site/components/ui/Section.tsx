@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
+/** Section header per SPEC §0: (optional eyebrow) → H2 → intro (lead, 56ch) → content. */
 export function Section({
   id,
   title,
@@ -9,29 +10,24 @@ export function Section({
   children,
   className = "",
   tone = "default",
-  headingClassName = "",
 }: {
   id: string;
   title: ReactNode;
   intro?: ReactNode;
-  /** Optional small label above the heading. Use sparingly. */
   label?: ReactNode;
   children: ReactNode;
   className?: string;
-  tone?: "default" | "raised" | "dark";
-  headingClassName?: string;
+  tone?: "default" | "raised";
 }) {
-  const toneClass =
-    tone === "raised" ? "bg-surface-raised" : tone === "dark" ? "section-dark" : "";
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`py-24 lg:py-40 ${toneClass} ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`section-y ${tone === "raised" ? "bg-surface-raised" : ""} ${className}`}>
       <div className="container-site">
-        <Reveal className="mb-10 lg:mb-16">
+        <Reveal className="mb-12 lg:mb-16">
           {label ? <div className="mb-4">{label}</div> : null}
-          <h2 id={`${id}-title`} className={`t-h2 ${headingClassName}`}>
+          <h2 id={`${id}-title`} className="t-h2">
             {title}
           </h2>
-          {intro ? <p className="measure mt-4 text-content-2">{intro}</p> : null}
+          {intro ? <p className="t-lead mt-6 max-w-[56ch] text-content-2">{intro}</p> : null}
         </Reveal>
         {children}
       </div>

@@ -17,7 +17,7 @@ export function Experience() {
             meta: e.type,
             body: e.impact,
             current: e.end === "Present",
-            link: cs ? { href: `/work/${cs.slug}`, label: `Read the ${cs.title} case study` } : undefined,
+            link: cs ? { href: `/work/${cs.slug}`, label: "Case study", srSuffix: `: ${cs.title}` } : undefined,
           };
         })}
       />

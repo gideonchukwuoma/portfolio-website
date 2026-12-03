@@ -3,35 +3,41 @@ import type { CaseStudyMeta } from "@/lib/content";
 import { PointerArea } from "@/components/ui/PointerArea";
 import { WorkVisual } from "./WorkVisual";
 
-/** Tilt (±4°) on the outer wrapper, float on the inner device wrappers, so they never share a transform. */
-export function WorkCard({ study, wide = false }: { study: CaseStudyMeta; wide?: boolean }) {
+/** SPEC §5.1. Tilt on the outer card, float on the inner device wrappers. The title is the one link (stretched). */
+export function WorkCard({ study, className = "" }: { study: CaseStudyMeta; className?: string }) {
   return (
-    <PointerArea as="article" className={`lit tilt rise group flex flex-col overflow-hidden ${wide ? "" : ""}`}>
-      <div className="flex min-h-[300px] flex-1 items-center justify-center bg-[color-mix(in_srgb,var(--surface)_70%,var(--surface-raised))] pb-10 pt-12 lg:min-h-[400px]">
+    <PointerArea as="article" className={`work-card rise flex flex-col p-5 lg:p-8 ${className}`}>
+      <div className="work-media" data-float-root="">
         <WorkVisual study={study} />
       </div>
-      <div className="flex flex-col gap-3 p-6 lg:p-8">
-        <p className="t-mono text-content-2">
-          {study.client ? `${study.client} · ` : ""}
-          {study.period}
-        </p>
-        <h3 className="t-h3">
-          <Link href={`/work/${study.slug}`} className="after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:outline-none">
-            {study.title}
-          </Link>
-        </h3>
-        <p className="measure text-content-2">{study.summary}</p>
-        <ul className="mt-1 flex flex-wrap gap-2" aria-label="Stack">
-          {study.stack.slice(0, 5).map((t) => (
-            <li key={t} className="chip">
-              {t}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 font-medium text-accent" aria-hidden="true">
-          Read the case study
-        </p>
+      <div className="mt-6 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <p className="t-mono text-content-2">
+            {study.client ? `${study.client} · ` : ""}
+            {study.period}
+          </p>
+          <h3 className="t-h3 mt-2">
+            <Link
+              href={`/work/${study.slug}`}
+              className="after:absolute after:inset-0 after:z-[3] after:rounded-[inherit] after:content-[''] focus-visible:outline-none"
+            >
+              {study.title}
+              <span className="sr-only">: read the case study</span>
+            </Link>
+          </h3>
+          <p className="mt-2 line-clamp-2 text-content-2">{study.summary}</p>
+        </div>
+        <span className="work-arrow" aria-hidden="true">
+          →
+        </span>
       </div>
+      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Stack">
+        {study.stack.slice(0, 5).map((t) => (
+          <li key={t} className="chip">
+            {t}
+          </li>
+        ))}
+      </ul>
     </PointerArea>
   );
 }

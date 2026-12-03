@@ -81,7 +81,7 @@ export function ContactForm({ formId, email }: { formId: string; email: string }
         if (touched) setErrors(validate(read(e.currentTarget.form!)));
       },
       className:
-        "w-full rounded-[var(--radius-control)] border border-border bg-surface-raised px-4 py-3 text-content placeholder:text-content-2 aria-[invalid=true]:border-[#c0392b]",
+        "w-full rounded-[var(--radius-control)] border border-border bg-surface-raised px-4 py-3 text-content placeholder:text-content-2 aria-[invalid=true]:border-negative",
     };
     return (
       <div>
@@ -89,17 +89,25 @@ export function ContactForm({ formId, email }: { formId: string; email: string }
           {label}
         </label>
         {el === "input" ? <input type={type} autoComplete={autoComplete} {...common} /> : <textarea rows={5} {...common} />}
-        {err ? (
-          <p id={`${id}-err`} className="form-error mt-2 text-[0.9375rem]">
-            {err}
-          </p>
-        ) : null}
+        {/* The error line always reserves its space: validating on blur must never move the submit button
+            between mousedown and mouseup (that swallowed clicks). */}
+        <p id={`${id}-err`} className="form-error mt-2 min-h-[1.5rem] text-[0.9375rem] leading-6">
+          {err ?? ""}
+        </p>
       </div>
     );
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby={`${uid}-what`}>
+    <form
+      // Works before hydration / without JS too: a native POST straight to Formspree.
+      action={`https://formspree.io/f/${formId}`}
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+      className="space-y-3"
+      aria-describedby={`${uid}-what`}
+    >
       {field("name", "Name", "input", "text", "name")}
       {field("email", "Email", "input", "email", "email")}
       {field("message", "Message", "textarea")}

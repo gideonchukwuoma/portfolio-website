@@ -54,3 +54,27 @@ All content lives in `site/content/`. Checks run:
 - **wisperia:** `03_discover`
 
 No excluded images are referenced (`01_onboarding_6`, `auth_entry`, Business `08_banking` and the Business Dark onboarding set aren't used).
+
+---
+
+## Phase B (after Max's review)
+
+### For Leo: wire these up
+- **New file `site/content/sections.ts`** has three exports, each of type `{ title?: string; headline?: {before, emphasis, after}; intro: string }`. Render `emphasis` in the italic serif.
+  - `anatomySection`: `headline` ("Inside a *Payecards* screen.") plus an `intro`. Replaces the hard-coded copy in `app/page.tsx`.
+  - `workSection`: `title` "Selected work" plus an `intro`. Replaces the `intro` prop in `components/sections/Work.tsx`.
+  - `contactSection`: `headline` ("Let's build something people *trust*.") plus an `intro`. Replaces the copy in `components/sections/Contact.tsx`.
+- **`Project` has a new optional field `imageAlt?: string`** (added to `types.ts`). Use it as the alt for the project image. Wisperia has one; Suitess has no image.
+- **Benji cover changed:** `benji-rider` `04` → `03`, because `04` shows phone numbers.
+
+### For Anita: shot list changes
+- **Added:** `benji-rider/03`, `benji-crm/03`, `benji-crm/04`
+- **No longer used:**
+  - `payecards-business/07_my_users` (+ `_dark`)
+  - `benji-rider/04`, `benji-vendor/01`, `benji-vendor/08`
+- **Note on Benji phone numbers:** `benji-vendor/02` and `benji-rider/04` show phone numbers. `benji-vendor/08` shows a CAC number and a street address. None of the three is used.
+
+### Rule applied
+No screen appears twice on a page, counting the case-study hero (the `cover` shots).
+- **Payecards:** the first row (which repeated the covers) became wallet, cards and crypto, and the Outcome row was dropped to avoid repeating them.
+- **Benji:** the opening four-app row (which repeated the covers) was removed. The "one design language" row is now CRM `03` and `04`, since the vendor's Business Details screen is already the cover.

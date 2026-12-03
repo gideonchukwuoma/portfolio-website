@@ -49,7 +49,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <span aria-hidden="true">←&nbsp;</span>All work
         </Link>
         <p className="t-mono mt-8 text-content-2">{cs.title}</p>
-        <h1 className="t-h1 mt-4 max-w-[16ch]">
+        <h1 className="t-display mt-4 max-w-[18ch]">
           {before}
           <span className="em-serif">{emphasis}</span>
           {after}
@@ -86,7 +86,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         ) : null}
       </header>
 
-      <div className="py-12 lg:py-20">
+      <div className="container-site flex justify-center py-12 lg:py-20" data-float-root="">
         <WorkVisual study={cs} size="page" />
       </div>
 
@@ -97,7 +97,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <nav aria-label="Next case study" className="container-site pb-24 lg:pb-40">
         <Link href={`/work/${next.slug}`} className="lit group block p-8 lg:p-12">
           <span className="t-mono text-content-2">Next case study</span>
-          <span className="t-h2 mt-3 block">{next.title}</span>
+          <span className="t-h2 mt-3 block">
+            {next.title}
+            <span aria-hidden="true"> →</span>
+          </span>
           <span className="mt-3 block text-content-2">{next.summary}</span>
         </Link>
       </nav>

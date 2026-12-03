@@ -1,6 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import fs from "node:fs";
-import path from "node:path";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -22,7 +20,6 @@ const instrument = localFont({
 });
 
 const description = profile.positioning;
-const hasOg = fs.existsSync(path.join(process.cwd(), "public", "images", "og.png"));
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,9 +34,9 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title: siteTitle,
     description,
-    ...(hasOg ? { images: [{ url: "/images/og.png", width: 1200, height: 630, alt: siteTitle }] } : {}),
   },
-  twitter: { card: hasOg ? "summary_large_image" : "summary", title: siteTitle, description },
+  // The image comes from app/opengraph-image.tsx (built statically).
+  twitter: { card: "summary_large_image", title: siteTitle, description },
 };
 
 export const viewport: Viewport = {

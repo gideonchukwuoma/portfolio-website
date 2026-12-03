@@ -1,7 +1,8 @@
-import { anatomy, caseStudies } from "@/lib/content";
+import { anatomy, anatomySection, caseStudies } from "@/lib/content";
+import { Headline } from "@/components/ui/Headline";
 import { Hero } from "@/components/hero/Hero";
 import { Anatomy } from "@/components/anatomy/Anatomy";
-import { Phone } from "@/components/ui/Phone";
+import { Phone, Screenshot } from "@/components/ui/Phone";
 import { Code } from "@/components/ui/Code";
 import { Work } from "@/components/sections/Work";
 import { Proof } from "@/components/sections/Proof";
@@ -23,13 +24,11 @@ export default function Home() {
       <Hero />
       {heroShot ? (
         <Anatomy
-          title={
-            <>
-              Inside a <span className="em-serif">Payecards</span> screen.
-            </>
-          }
+          title={<Headline headline={anatomySection.headline} title={anatomySection.title} />}
+          intro={anatomySection.intro}
           layers={anatomy}
-          phone={<Phone shot={heroShot} decorative sizes="300px" />}
+          phone={<Phone shot={heroShot} decorative sizes="300px" shadow="none" />}
+          screen={<Screenshot shot={heroShot} decorative sizes="(min-width: 768px) 700px, 100vw" />}
           snippets={anatomy.map((l) =>
             l.snippet ? <Code key={l.n} lang={l.snippet.lang} code={l.snippet.code} approved={l.snippet.approved} /> : null
           )}

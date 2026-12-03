@@ -29,7 +29,7 @@ export type Experience = {
 export type Education = { institution: string; qualification: string; start: string; end: string; note?: string };
 export type SkillGroup = { group: string; items: string[] };
 export type Certification = { name: string; issuer: string; issued: string; expires?: string; verifyUrl: string };
-export type Project = { name: string; summary: string; stack: string[]; links: Link[]; image?: string };
+export type Project = { name: string; summary: string; stack: string[]; links: Link[]; image?: string; imageAlt?: string };
 export type Testimonial = { name: string; title: string | Todo; company?: string; companyUrl?: string; quote: string; featured: boolean; todo?: string };
 export type Proof = { value: string; label: string };
 

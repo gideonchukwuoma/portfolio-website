@@ -9,6 +9,7 @@ export const projects: Project[] = [
     links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wisperia" }],
     // Manifest key "<app>/<id>" (see CONTRACT image contract): Wisperia's Discover screen.
     image: "wisperia/03_discover",
+    imageAlt: "Wisperia Discover screen: a grid of quote cards tagged Wealth, Discipline, Stoicism and Productivity, with search and filter",
   },
   {
     name: "Suitess",
