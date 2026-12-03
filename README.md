@@ -6,9 +6,9 @@ Personal portfolio of Gideon Chukwuoma, Mobile Engineer (Flutter) for Android an
 
 ## Portfolio features
 
-- The hero introduces Gideon as a Mobile Engineer (Flutter). Its Payecards anatomy section uses scroll to separate Interface, State, Services, and Delivery. Mobile shows the complete interface screenshot and stacked diagrams.
-- Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The full-width Wisperia card links to its offline-first architecture write-up, Google Play listing, and public GitHub repository.
-- Opening a case study starts at the top. Browser Back and Forward restore each history entry's scroll position, and **All work** returns to Selected Work.
+- The hero introduces Gideon as a Mobile Engineer (Flutter) over a starfield and a rotating dotted Earth. The globe’s land data comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) and remains still with reduced motion. Its Payecards anatomy section uses scroll to separate Interface, State, Services, and Delivery. Mobile shows the complete interface screenshot and stacked diagrams. The hero’s **See the work** link eases into a slow scroll to Selected Work and jumps there immediately with reduced motion.
+- Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The full-width Wisperia card shows three app screens and links to its offline-first architecture write-up, which includes more screenshots, along with its Google Play listing and public GitHub repository.
+- Case studies ease into view and open at the top. Browser Back and Forward restore each history entry's scroll position, and **All work** returns to Selected Work.
 - Skills uses a responsive bento layout with project examples. More Work uses expandable rows, About blends the portrait into the section background, and featured testimonials support swipe and button navigation.
 - The site has a circular theme reveal, a back-to-top control with a scroll-progress ring, and desktop pointer effects. The skippable 3D intro plays on every full page load for about two seconds. Reduced motion bypasses the intro.
 - The Formspree contact form supports native submission without JavaScript. The footer includes GitHub, LinkedIn, email, AlatPayFlutter, and Wisperia, plus Google Developer Profile and Instagram from [Gideon's Linktree](https://linktr.ee/gideon.chukwuoma). WhatsApp is excluded to keep the phone number private.

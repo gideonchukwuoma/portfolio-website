@@ -6,8 +6,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { PointerRoot } from "@/lib/pointer";
-import { matches } from "@/lib/a11y";
-import { useScrollRestoration } from "@/lib/scroll-fx";
+import { useLenis, useScrollRestoration } from "@/lib/scroll-fx";
 
 function useVisibilityFlag() {
   useEffect(() => {
@@ -44,23 +43,6 @@ function useObservers(pathname: string) {
       revealIO.disconnect();
     };
   }, [pathname]);
-}
-
-function useLenis() {
-  useEffect(() => {
-    if (matches("(prefers-reduced-motion: reduce)") || matches("(pointer: coarse)")) return;
-    let destroyed = false;
-    let cleanup = () => {};
-    import("lenis").then(({ default: Lenis }) => {
-      if (destroyed) return;
-      const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -96 }, autoRaf: true });
-      cleanup = () => lenis.destroy();
-    });
-    return () => {
-      destroyed = true;
-      cleanup();
-    };
-  }, []);
 }
 
 export function ClientRuntime() {

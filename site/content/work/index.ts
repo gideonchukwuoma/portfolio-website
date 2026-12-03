@@ -96,6 +96,18 @@ export const caseStudies: CaseStudyMeta[] = [
         darkId: "03_discover_dark",
         alt: "Wisperia Discover screen showing a searchable grid of quotes with category tags",
       },
+      {
+        app: "wisperia",
+        id: "04_sort_filter",
+        darkId: "04_sort_filter_dark",
+        alt: "Wisperia sorting and category filter controls",
+      },
+      {
+        app: "wisperia",
+        id: "05_favorites",
+        darkId: "05_favorites_dark",
+        alt: "Wisperia Favorites screen for saving and revisiting quotes",
+      },
     ],
     order: 5,
   },

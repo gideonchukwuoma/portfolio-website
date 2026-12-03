@@ -43,7 +43,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   ];
 
   return (
-    <article>
+    <article key={cs.slug} className="case-study-page">
       <header className="container-site pb-12 pt-32 lg:pt-40">
         <Link href="/#work" scroll={false} className="link inline-flex min-h-11 items-center">
           <span aria-hidden="true">←&nbsp;</span>All work
