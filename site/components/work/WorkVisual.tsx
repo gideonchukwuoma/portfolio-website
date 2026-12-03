@@ -1,12 +1,11 @@
-import type { CSSProperties } from "react";
 import type { CaseStudyMeta } from "@/lib/content";
 import { Phone } from "@/components/ui/Phone";
 import { firstApprovedCode, flowSteps } from "@/lib/caseStudyExtras";
 
 /**
  * The card / case-study hero visual (SPEC §5.1).
- * - Two shots (Payecards): consumer in front, Business behind, offset right and up, scaled .94.
- * - Three or more (Benji): one row, bottom-aligned, slightly overlapping, phase-offset floats.
+ * - Two shots (Payecards): side by side, overlapping ~18%, the second offset down.
+ * - Three or more (Benji): one centred row, tops aligned, an even overlap, phase-offset floats.
  * - No shots: a code panel (the first approved code block, or the numbered flow).
  */
 export function WorkVisual({ study, size = "card" }: { study: CaseStudyMeta; size?: "card" | "page" }) {
@@ -14,38 +13,42 @@ export function WorkVisual({ study, size = "card" }: { study: CaseStudyMeta; siz
   const page = size === "page";
 
   if (n === 1 || n === 2) {
-    const [front, back] = study.cover;
-    const w = page ? "[--device-w:200px] md:[--device-w:280px]" : "[--device-w:120px] lg:[--device-w:180px]";
-    const sizes = page ? "(min-width: 768px) 280px, 200px" : "(min-width: 1024px) 180px, 120px";
+    // Payecards: the two apps side by side, overlapping ~18%, the second one offset down (SPEC §5.1, Max phase C).
+    const w = page ? "w-[200px] md:w-[260px]" : "w-[112px] lg:w-[165px]";
+    const sizes = page ? "(min-width: 768px) 260px, 200px" : "(min-width: 1024px) 165px, 112px";
+    // ~18% of the phone width.
+    const overlap = page ? "-ml-[36px] md:-ml-[47px]" : "-ml-[20px] lg:-ml-[30px]";
     return (
-      <div className="relative" style={back ? { translate: "-17% 0" } : undefined}>
-        {back ? (
-          <div className="absolute bottom-4 left-[34%] origin-bottom scale-[0.94]">
-            <Phone shot={back} float floatDelay={1.2} className={w} sizes={sizes} />
+      <div className="flex items-start justify-center">
+        {study.cover.map((s, i) => (
+          <div
+            key={`${s.app}/${s.id}`}
+            className={`${w} relative ${i > 0 ? `${overlap} mt-[10%]` : ""}`}
+            style={{ zIndex: n - i }}
+          >
+            <Phone shot={s} float floatDelay={i * 1.2} sizes={sizes} />
           </div>
-        ) : null}
-        <div className="relative z-[1]">
-          <Phone shot={front!} float floatDelay={0} className={w} sizes={sizes} />
-        </div>
+        ))}
       </div>
     );
   }
 
   if (n >= 3) {
+    // Benji: one centred row, tops aligned on a baseline, an even overlap, nothing touching the card edge.
     return (
-      <div className={`flex w-full items-end justify-center ${page ? "max-w-[960px] gap-[3%]" : "px-[2%]"}`}>
+      <div className={`flex w-full items-start justify-center ${page ? "max-w-[960px] gap-[3%]" : ""}`}>
         {study.cover.map((s, i) => (
           <div
             key={`${s.app}/${s.id}`}
-            className={page ? "w-[23%]" : `w-[30%] ${i > 0 ? "-ml-[6%]" : ""}`}
-            style={{ zIndex: n - i } as CSSProperties}
+            className={page ? "w-[23%]" : "w-[34%]"}
+            style={{ zIndex: n - i, ...(!page && i > 0 ? { marginLeft: "-12%" } : {}) }}
           >
             <Phone
               shot={s}
               float
               floatDelay={i * 1.2}
               buttons={page}
-              sizes={page ? "(min-width: 1024px) 220px, 23vw" : "(min-width: 1024px) 160px, 30vw"}
+              sizes={page ? "(min-width: 1024px) 220px, 23vw" : "(min-width: 1024px) 180px, 34vw"}
             />
           </div>
         ))}

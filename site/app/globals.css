@@ -322,16 +322,18 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
 .work-media {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center; /* every visual (phones, code panels) sits centred in the same fixed-height area */
   justify-content: center;
   height: 320px;
-  padding: 24px 16px;
+  padding: 24px 16px 36px; /* extra bottom room for the float shadow */
   border-radius: 12px;
   background: radial-gradient(80% 70% at 50% 100%, var(--surface-sunken), transparent);
   overflow: hidden;
 }
 /* Taller than SPEC's 360 so a 180px phone (≈390px tall at aspect 2.17) fits with room for its shadow. */
 @media (min-width: 1024px) { .work-media { height: 440px; } }
+/* No devices, no float shadow: symmetric padding so code panels sit exactly centred. */
+.work-media-flat { padding-block: 24px; }
 .work-arrow {
   display: inline-grid;
   place-items: center;
