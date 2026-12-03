@@ -8,6 +8,25 @@ import { usePathname } from "next/navigation";
 import { PointerRoot } from "@/lib/pointer";
 import { useLenis, useScrollRestoration } from "@/lib/scroll-fx";
 
+const buttonSelector = 'button, input:is([type="button"], [type="submit"], [type="reset"], [type="image"]), [role="button"], a.btn[href], summary';
+
+function useButtonHaptics() {
+  useEffect(() => {
+    if (typeof navigator.vibrate !== "function") return;
+
+    function onClick(event: MouseEvent) {
+      if (!event.isTrusted || event.button !== 0 || event.defaultPrevented || !(event.target instanceof Element)) return;
+      const control = event.target.closest(buttonSelector);
+      if (!control || control.matches(":disabled") || control.closest('[aria-disabled="true"], [inert]')) return;
+      navigator.vibrate(12);
+    }
+
+    // Capture also sees controls that intercept their click for scripted scrolling.
+    document.addEventListener("click", onClick, { capture: true, passive: true });
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+}
+
 function useVisibilityFlag() {
   useEffect(() => {
     const html = document.documentElement;
@@ -49,6 +68,7 @@ export function ClientRuntime() {
   const pathname = usePathname();
   useScrollRestoration(pathname);
   useVisibilityFlag();
+  useButtonHaptics();
   useObservers(pathname);
   useLenis();
   return <PointerRoot />;

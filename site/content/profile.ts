@@ -8,8 +8,7 @@ export const profile: Profile = {
   positioning:
     "Flutter engineer shipping Android and iOS apps since 2020, across delivery, mobility, payments and consumer apps.",
   eyebrow: "Flutter · Android & iOS · Since 2020",
-  location: "Enugu, Nigeria",
-  timezone: "WAT (UTC+1)",
+  location: "Remote, worldwide.",
   availability: "TODO: availability line",
   email: "gideon.dart@gmail.com",
   bookingUrl: null,

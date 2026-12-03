@@ -34,13 +34,15 @@ export default function Home() {
           )}
         />
       ) : null}
-      <Work />
-      <Proof />
-      <Experience />
-      <Education />
-      <Skills />
-      <Certifications />
-      <Projects />
+      <div className="work-grid-backdrop">
+        <Work />
+        <Proof />
+        <Experience />
+        <Education />
+        <Skills />
+        <Certifications />
+        <Projects />
+      </div>
       <About />
       <Testimonials />
       <Contact />

@@ -14,9 +14,11 @@ export function Hero() {
 
   return (
     <PointerArea as="section" id="top" aria-labelledby="hero-title" className="hero">
-      <div className="hero-field" aria-hidden="true" />
-      <div className="hero-stars" aria-hidden="true" />
-      <HeroEarth />
+      <div className="hero-backdrop" aria-hidden="true">
+        <div className="hero-field" />
+        <div className="hero-stars" />
+        <HeroEarth />
+      </div>
       <div className="container-site grid min-h-[min(100svh,960px)] items-center gap-12 pb-16 pt-[104px] lg:grid-cols-12 lg:gap-6 lg:pb-12 lg:pt-32">
         <div className="hero-copy lg:col-span-7">
           <MonoLabel as="p">{profile.eyebrow}</MonoLabel>
@@ -46,7 +48,7 @@ export function Hero() {
               </>
             ) : null}
             <span>
-              {profile.location}, {profile.timezone}
+              {profile.location}
             </span>
           </p>
         </div>

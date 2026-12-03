@@ -37,28 +37,14 @@ function Card({ t }: { t: Testimonial }) {
 
 export function Testimonials() {
   if (!testimonials.length) return null;
-  const featured = testimonials.filter((t) => t.featured).slice(0, 4);
-  const more = testimonials.filter((t) => !featured.includes(t));
+  const ordered = [...testimonials].sort((first, second) => Number(second.featured) - Number(first.featured));
   return (
     <Section id="testimonials" title="What people say">
-      <TestimonialStack cards={featured.map((t) => <Card key={t.name} t={t} />)} />
-      {more.length ? (
-        <details className="animated-disclosure group mt-8">
-          <summary className="btn btn-secondary cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span className="btn-label">
-              <span className="group-open:hidden">More testimonials ({more.length})</span>
-              <span className="hidden group-open:inline">Fewer testimonials</span>
-            </span>
-          </summary>
-          <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6">
-            {more.map((t) => (
-              <li key={t.name}>
-                <Card t={t} />
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
+      <TestimonialStack cards={ordered.map((t) => ({
+        name: t.name,
+        card: <Card t={t} />,
+        text: [present(t.title) ? t.title : "", t.company, t.quote].filter(Boolean).join("\n"),
+      }))} />
     </Section>
   );
 }

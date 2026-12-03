@@ -65,6 +65,12 @@ export const skills: SkillGroup[] = [
     blurb: "Working with designers and backend engineers to ship features.",
     illustration: "team",
     items: [
+      { name: "Team management" },
+      { name: "Team Leadership" },
+      { name: "Collaboration & mutual support" },
+      { name: "Adaptability" },
+      { name: "Time management & coordination" },
+      { name: "Conflict resolution & feedback" },
       { name: "Mentoring juniors and interns" },
       { name: "Cross-functional delivery with design and backend" },
     ],
