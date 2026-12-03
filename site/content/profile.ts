@@ -20,6 +20,8 @@ export const profile: Profile = {
     // X omitted until Gideon confirms the account is active (brief §2 Links)
   ],
   moreLinks: [
+    { label: "Google Developer Profile", href: "https://g.dev/egideons" },
+    { label: "Instagram", href: "https://www.instagram.com/egideonchuks" },
     { label: "AlatPayFlutter on pub.dev", href: "https://pub.dev/packages/alatpay_flutter" },
     { label: "Wisperia on Google Play", href: "https://play.google.com/store/apps/details?id=com.wisperia" },
   ],
