@@ -744,6 +744,20 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
   padding-block-end: var(--section-y);
 }
 
+.about-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse min(43rem, 73%) calc(var(--portrait-height) * 0.77) at center calc(var(--portrait-height) * 0.68),
+    color-mix(in srgb, var(--content) 13%, transparent),
+    transparent
+  );
+}
+
 .about-portrait {
   position: absolute;
   z-index: -1;
@@ -772,7 +786,39 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
   position: relative;
 }
 
+.about-identity {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.about-identity h2 {
+  max-inline-size: 13ch;
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.064em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+@keyframes about-portrait-recede {
+  from { opacity: 1; translate: none; }
+  to { opacity: 0.08; translate: 0 -2.5rem; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .about-portrait {
+      animation: about-portrait-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 2% exit 92%;
+    }
+  }
+}
+
 @media (min-width: 768px) {
+  .about-identity h2 { max-inline-size: 16ch; }
   .about-stage {
     --portrait-height: clamp(30rem, 57vw, 48rem);
     --portrait-overlap: clamp(6rem, 15vw, 13rem);

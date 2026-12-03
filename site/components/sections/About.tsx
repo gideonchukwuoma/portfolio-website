@@ -17,10 +17,12 @@ export function About() {
       <div className="container-site">
         <div className="about-copy mx-auto max-w-[42rem]">
           <Reveal>
-            <h2 id="about-title" className="t-h2 text-center">
-              About
-            </h2>
-            <div className="mt-6 space-y-4 text-content-2">
+            <header className="about-identity">
+              <p className="t-mono text-content-2">About</p>
+              <h2 id="about-title">{profile.name}</h2>
+              <p className="t-lead text-content-2">{profile.title}</p>
+            </header>
+            <div className="mt-9 space-y-4 text-content-2">
               {profile.about.map((p, i) => (
                 <p key={i} className={i === 0 ? "t-lead text-content" : ""}>
                   {p}
