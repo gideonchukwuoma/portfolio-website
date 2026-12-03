@@ -11,7 +11,7 @@ export function Work() {
     <Section id="work" className="!pb-12 lg:!pb-16" title={<Headline headline={workSection.headline} title={workSection.title} />} intro={workSection.intro}>
       <div className="grid gap-4 lg:grid-cols-12 lg:gap-6">
         {caseStudies.map((s, i) => (
-          <WorkCard key={s.slug} study={s} className={SPANS[i % 4]} />
+          <WorkCard key={s.slug} study={s} className={i === 4 ? "lg:col-span-12" : SPANS[i % SPANS.length]} />
         ))}
       </div>
     </Section>

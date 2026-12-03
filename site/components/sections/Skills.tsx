@@ -1,23 +1,36 @@
 import { skills } from "@/lib/content";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
+import styles from "./Skills.module.css";
 
-/** SPEC §5.4: grouped lists, no card chrome, no levels. */
 export function Skills() {
   return (
     <Section id="skills" title="Skills">
-      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((g, i) => (
-          <Reveal key={g.group} delay={(i % 3) * 50} className="border-t border-hairline pt-4">
-            <h3 className="t-mono text-content-2">{g.group}</h3>
-            <ul className="mt-4 space-y-2">
-              {g.items.map((s) => (
-                <li key={s}>{s}</li>
+      <ul className={styles.grid}>
+        {skills.map(({ group, blurb, illustration, items }, index) => (
+          <Reveal key={group} as="li" delay={(index % 3) * 50} className={styles.card}>
+            <div className={styles.heading}>
+              <div>
+                <h3 className="t-h3">{group}</h3>
+                <p className="mt-2 t-small text-content-2">{blurb}</p>
+              </div>
+              <div className={styles.illustration} data-shape={illustration} aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+            <ul className={styles.items}>
+              {items.map(({ name, usedIn }) => (
+                <li key={name}>
+                  <span className="font-medium">{name}</span>
+                  {usedIn?.length ? <span className="block t-small text-content-2">{usedIn.join(" · ")}</span> : null}
+                </li>
               ))}
             </ul>
           </Reveal>
         ))}
-      </div>
+      </ul>
     </Section>
   );
 }

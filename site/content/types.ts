@@ -3,7 +3,7 @@ export type Todo = `TODO:${string}`;
 export type Link = { label: string; href: string };
 
 export type Profile = {
-  name: string; fullName: string;
+  name: string; fullName: string; title: string;
   headline: { before: string; emphasis: string; after: string }; // emphasis = the italic serif word(s)
   positioning: string;            // one sentence under the H1
   eyebrow: string;                // mono label above H1
@@ -13,7 +13,8 @@ export type Profile = {
   email: string;
   bookingUrl: string | null;
   resumeHref: string;             // "/resume"
-  socials: Link[];                // GitHub, LinkedIn, X
+  socials: Link[];
+  moreLinks: Link[];
   about: string[];                // paragraphs
   now: { label: string; text: string }[];
 };
@@ -27,9 +28,14 @@ export type Experience = {
 };
 
 export type Education = { institution: string; qualification: string; start: string; end: string; note?: string };
-export type SkillGroup = { group: string; items: string[] };
+export type SkillGroup = {
+  group: string;
+  blurb: string;
+  illustration: "mobile" | "architecture" | "integrations" | "web" | "quality" | "team";
+  items: { name: string; usedIn?: string[] }[];
+};
 export type Certification = { name: string; issuer: string; issued: string; expires?: string; verifyUrl: string };
-export type Project = { name: string; summary: string; stack: string[]; links: Link[]; image?: string; imageAlt?: string };
+export type Project = { name: string; year?: string; summary: string; stack: string[]; links: Link[]; image?: string; imageAlt?: string };
 export type Testimonial = { name: string; title: string | Todo; company?: string; companyUrl?: string; quote: string; featured: boolean; todo?: string };
 export type Proof = { value: string; label: string };
 
@@ -41,7 +47,7 @@ export type Shot = {                // refers to an image processed by Anita
 };
 
 export type CaseStudyMeta = {
-  slug: "payecards" | "benji" | "green-wheels" | "alatpay-flutter";
+  slug: "payecards" | "benji" | "green-wheels" | "alatpay-flutter" | "wisperia";
   title: string;
   headline: { before: string; emphasis: string; after: string };
   summary: string;                // one line for the card

@@ -1,32 +1,78 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
+import { matches, reducedMotionNow } from "@/lib/a11y";
 
 type Mode = "system" | "light" | "dark";
 const next: Record<Mode, Mode> = { system: "light", light: "dark", dark: "system" };
 const label: Record<Mode, string> = { system: "Theme: match system", light: "Theme: light", dark: "Theme: dark" };
 
-/** Follows the OS by default; the manual choice sets data-theme on <html> and is saved (try/catch'd). */
+function readMode(): Mode {
+  const theme = document.documentElement.dataset.theme;
+  return theme === "light" || theme === "dark" ? theme : "system";
+}
+
+function subscribe(listener: () => void) {
+  window.addEventListener("portfolio:theme-change", listener);
+  return () => window.removeEventListener("portfolio:theme-change", listener);
+}
+
+function saveMode(mode: Mode) {
+  const html = document.documentElement;
+  if (mode === "system") html.removeAttribute("data-theme");
+  else html.dataset.theme = mode;
+  try {
+    if (mode === "system") localStorage.removeItem("theme");
+    else localStorage.setItem("theme", mode);
+  } catch {
+    /* The current document still keeps the selection. */
+  }
+  window.dispatchEvent(new Event("portfolio:theme-change"));
+}
+
+let activeTransition: ViewTransition | undefined;
+
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [mode, setMode] = useState<Mode>("system");
+  const mode = useSyncExternalStore<Mode>(subscribe, readMode, () => "system");
 
-  useEffect(() => {
-    const t = document.documentElement.getAttribute("data-theme");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync with the pre-paint script
-    if (t === "light" || t === "dark") setMode(t);
-  }, []);
+  function cycle(event: MouseEvent<HTMLButtonElement>) {
+    const current = readMode();
+    const modeAfter = next[current];
+    const systemTheme = matches("(prefers-color-scheme: dark)") ? "dark" : "light";
+    const before = current === "system" ? systemTheme : current;
+    const after = modeAfter === "system" ? systemTheme : modeAfter;
 
-  function cycle() {
-    const n = next[mode];
-    setMode(n);
-    const html = document.documentElement;
-    if (n === "system") html.removeAttribute("data-theme");
-    else html.setAttribute("data-theme", n);
-    try {
-      if (n === "system") localStorage.removeItem("theme");
-      else localStorage.setItem("theme", n);
-    } catch {
-      /* storage unavailable: the choice lasts for this page view */
+    if (activeTransition) {
+      activeTransition.skipTransition();
+      saveMode(modeAfter);
+      return;
     }
+    if (before === after || reducedMotionNow() || !document.startViewTransition) {
+      saveMode(modeAfter);
+      return;
+    }
+
+    const html = document.documentElement;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.detail === 0 ? rect.left + rect.width / 2 : event.clientX;
+    const y = event.detail === 0 ? rect.top + rect.height / 2 : event.clientY;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    html.style.setProperty("--theme-reveal-origin", `${x}px ${y}px`);
+    html.style.setProperty("--theme-reveal-radius", `${radius}px`);
+    html.setAttribute("data-theme-reveal", "");
+
+    const transition = document.startViewTransition(() => {
+      if (readMode() === current) flushSync(() => saveMode(modeAfter));
+    });
+    activeTransition = transition;
+    const cleanup = () => {
+      if (activeTransition !== transition) return;
+      activeTransition = undefined;
+      html.removeAttribute("data-theme-reveal");
+      html.style.removeProperty("--theme-reveal-origin");
+      html.style.removeProperty("--theme-reveal-radius");
+    };
+    void transition.finished.then(cleanup, cleanup);
   }
 
   return (

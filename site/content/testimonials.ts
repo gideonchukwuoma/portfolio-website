@@ -1,10 +1,10 @@
 import type { Testimonial } from "./types";
 
-// Quotes are verbatim from the brief, in its order. Don't edit wording without the person's approval.
+// Wording and titles follow the brief and the latest handoff.
 export const testimonials: Testimonial[] = [
   {
     name: "David Anigbo",
-    title: "TODO: David Anigbo's job title",
+    title: "CEO",
     company: "BOMACH Group",
     companyUrl: "https://bomachgroup.com/",
     quote: "Very committed, disciplined and experienced developer. You can trust him to keep to his work and deliver on time.",
@@ -12,7 +12,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Emmanuel Umeh",
-    title: "TODO: Emmanuel Umeh's job title",
+    title: "CTO",
     company: "Webxiel",
     companyUrl: "https://webxiel.io/",
     quote: "Very experienced, easy to work with and committed fellow.",
@@ -27,12 +27,11 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Gospel Obi Okwuchukwu",
-    title: "TODO: Gospel Obi Okwuchukwu's job title",
+    title: "CEO",
     company: "Teranium",
     companyUrl: "https://teranium.co/",
-    quote: "Working with him was a one of a kind experience.",
+    quote: "Working with him was a one-of-a-kind experience.",
     featured: true,
-    todo: "TODO: Gospel to approve the wording (\"a one-of-a-kind experience\") or send a more specific line. Quote kept exactly as given until then.",
   },
   {
     name: "Divine Chukwunyem",

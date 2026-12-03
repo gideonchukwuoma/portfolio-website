@@ -45,7 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <article>
       <header className="container-site pb-12 pt-32 lg:pt-40">
-        <Link href="/#work" className="link inline-flex min-h-11 items-center">
+        <Link href="/#work" scroll={false} className="link inline-flex min-h-11 items-center">
           <span aria-hidden="true">←&nbsp;</span>All work
         </Link>
         <p className="t-mono mt-8 text-content-2">{cs.title}</p>
@@ -95,7 +95,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </div>
 
       <nav aria-label="Next case study" className="container-site pb-24 lg:pb-40">
-        <Link href={`/work/${next.slug}`} className="lit group block p-8 lg:p-12">
+        <Link href={`/work/${next.slug}`} scroll={false} className="lit group block p-8 lg:p-12">
           <span className="t-mono text-content-2">Next case study</span>
           <span className="t-h2 mt-3 block">
             {next.title}

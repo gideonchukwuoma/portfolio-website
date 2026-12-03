@@ -33,8 +33,8 @@ export function Anatomy({
   const track = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
   const coarse = useCoarsePointer();
-  const wide = useMediaQuery("(min-width: 1024px)");
-  const pin = wide && !coarse && !reduced;
+  const canPin = useMediaQuery("(min-width: 1024px) and (min-height: 760px)");
+  const pin = canPin && !coarse && !reduced;
 
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
   const p = useTransform(scrollYProgress, [0.04, 0.92], [0, 1], { clamp: true });
@@ -69,7 +69,7 @@ export function Anatomy({
                         <h3 className="mt-2 text-[1.25rem] font-semibold leading-snug tracking-tight">{l.title}</h3>
                         <p className="t-small mt-2 max-w-[44ch] text-content-2 lg:text-[0.9375rem]">{l.body}</p>
                         {/* Mobile / touch: a 2D plate per layer (SPEC §6). */}
-                        <div className="anat-plate mt-6 lg:hidden" aria-hidden="true">
+                        <div className={`anat-plate mt-6${i === 0 ? " anat-plate-interface" : ""}`} aria-hidden="true">
                           {i === 0 ? screen : Schem ? <div className="anat-sheet"><Schem /></div> : null}
                         </div>
                         {snippets[i] ? <div className="mt-4 lg:sr-only">{snippets[i]}</div> : null}

@@ -11,7 +11,7 @@ export const anatomySection: SectionCopy = {
 export const workSection: SectionCopy = {
   title: "Selected work",
   intro:
-    "Two fintech apps at Payecards, the four-app Benji delivery platform, the Green Wheels ride-hailing pair, and an open-source payments SDK.",
+    "Consumer and business apps at Payecards, a four-app delivery platform, a ride-hailing pair, an open-source payment SDK, and an offline-first quotes app.",
 };
 
 export const contactSection: SectionCopy = {
