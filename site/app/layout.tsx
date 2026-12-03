@@ -11,6 +11,7 @@ import { Footer } from "@/components/sections/Footer";
 import { ClientRuntime } from "@/components/ClientRuntime";
 import { PortfolioIntro } from "@/components/ui/PortfolioIntro";
 import { ScrollTop } from "@/components/ui/ScrollTop";
+import { Analytics } from "@vercel/analytics/next";
 
 // Instrument Serif italic, self-hosted from @fontsource (no network font calls).
 const instrument = localFont({
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ClientRuntime />
         <PortfolioIntro />
         <ScrollTop />
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }}
