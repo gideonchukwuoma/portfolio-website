@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 
 type TestimonialCard = { name: string; card: ReactNode; text: string };
 type Viewer = "all" | number | null;
@@ -13,10 +14,13 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
   const [active, setActive] = useState(0);
   const [viewer, setViewer] = useState<Viewer>(null);
 
-  useEffect(() => {
+  function openViewer(selection: Exclude<Viewer, null>) {
     const element = dialog.current;
-    if (viewer !== null && element && !element.open) element.showModal();
-  }, [viewer]);
+    if (!element || element.open) return;
+    // Mount the selected content before the dialog places focus. Keep it through the exit transition.
+    flushSync(() => setViewer(selection));
+    element.showModal();
+  }
 
   function cycle(step: number) {
     setActive((index) => (index + step + cards.length) % cards.length);
@@ -83,11 +87,11 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
         {cards.map(({ name, card }, index) => {
           const depth = (index - active + cards.length) % cards.length;
           return (
-            <li key={name} inert={depth > 0} data-depth={depth} style={{ "--depth": depth } as CSSProperties}>
+            <li key={name} inert={depth > 0} aria-hidden={depth > 0 || undefined} data-depth={depth} style={{ "--depth": depth } as CSSProperties}>
               {card}
               <button type="button" className="testimonial-card-open" aria-label={`Read testimonial by ${name}`}
                 onClick={(event) => {
-                  if (event.detail === 0 || !suppressClick.current) setViewer(index);
+                  if (event.detail === 0 || !suppressClick.current) openViewer(index);
                 }}
               />
             </li>
@@ -100,7 +104,7 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
         <span className="t-mono text-content-2" aria-live="polite" aria-atomic="true">{active + 1} / {cards.length}</span>
         <button type="button" className="btn btn-secondary" aria-label="Next testimonial" aria-controls={id}
           onClick={() => cycle(1)}><span aria-hidden="true">→</span></button>
-        <button type="button" className="btn btn-secondary testimonial-view-all" onClick={() => setViewer("all")}>
+        <button type="button" className="btn btn-secondary testimonial-view-all" onClick={() => openViewer("all")}>
           <svg viewBox="0 0 20 20" width={16} height={16} fill="none" stroke="currentColor" aria-hidden="true">
             <rect x="2" y="2" width="6" height="6" rx="1" /><rect x="12" y="2" width="6" height="6" rx="1" />
             <rect x="2" y="12" width="6" height="6" rx="1" /><rect x="12" y="12" width="6" height="6" rx="1" />
@@ -108,7 +112,7 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
           View all
         </button>
       </div>
-      <dialog ref={dialog} className="testimonial-viewer" aria-labelledby={`${id}-title`} onClose={() => setViewer(null)}>
+      <dialog ref={dialog} className="testimonial-viewer" aria-labelledby={`${id}-title`}>
         {viewer !== null ? (
           <>
             <div className="testimonial-viewer-toolbar">
