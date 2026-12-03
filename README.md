@@ -4,10 +4,21 @@ Personal portfolio of Gideon Chukwuoma, Mobile Engineer (Flutter) for Android an
 
 > The previous HTML/CSS site (2023) lives on the `master` branch. This `redesign` branch is the rebuild.
 
+## Portfolio features
+
+- The hero introduces Gideon as a Mobile Engineer (Flutter). Its Payecards anatomy section uses scroll to separate Interface, State, Services, and Delivery. Mobile shows the complete interface screenshot and stacked diagrams.
+- Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The full-width Wisperia card links to its offline-first architecture write-up, Google Play listing, and public GitHub repository.
+- Opening a case study starts at the top. Browser Back and Forward restore each history entry's scroll position, and **All work** returns to Selected Work.
+- Skills uses a responsive bento layout with project examples. More Work uses expandable rows, About blends the portrait into the section background, and featured testimonials support swipe and button navigation.
+- The site has a circular theme reveal, a back-to-top control with a scroll-progress ring, and desktop pointer effects. The skippable 3D intro plays once per browser session for about two seconds. Reduced motion bypasses the intro.
+- The Formspree contact form supports native submission without JavaScript. The footer includes GitHub, LinkedIn, email, AlatPayFlutter, and Wisperia, plus Google Developer Profile and Instagram from [Gideon's Linktree](https://linktr.ee/gideon.chukwuoma). WhatsApp is excluded to keep the phone number private.
+
 ## Stack
+
 Next.js (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion · Lenis · MDX · Formspree · Vercel
 
 ## Repository layout
+
 | Path | What it is |
 |---|---|
 | `site/` | The Next.js app. **Set Vercel's Root Directory to `site`.** |
@@ -19,23 +30,37 @@ Next.js (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion · Leni
 | `docs/` | Redesign brief, approved plan, screenshot runbook, team notes. |
 
 ## Develop
+
 ```bash
 cd site
 npm ci
 npm run dev        # http://localhost:3000
-npm run build      # production build (must pass with zero type errors)
+npm run build      # production build and generated route types
+npm run typecheck
+npm run lint
 ```
 
+## Verify navigation
+
+From `site/`, start the production build with `npm run start -- --port 3100`. In a second terminal, install Playwright Chromium with `npx playwright install chromium` and run `node tests/scroll.mjs`. The check covers case-study entry, Back, Forward, and the All work anchor at desktop and mobile widths. Use `TEST_BASE_URL` for a different server or `CHROME_PATH` for an existing compatible Chromium executable.
+
+The reconstructed build scored 100 for performance and accessibility in a local mobile Lighthouse run. Desktop and mobile Chromium checks covered the intro, testimonials, and back-to-top control, with no WCAG A/AA violations reported by axe. The intro still delays first-visit access by about two seconds if the visitor lets it finish.
+
 ## Update screenshots
+
 1. Put raw PNGs in `assets-raw/work/<app>/raw/ios/` (see `docs/SCREENSHOTS_RUNBOOK.md`).
 2. `cd tools && npm install && node process-images.mjs` (only changed files are rebuilt; `--force` rebuilds all).
 3. Reference them from `site/content/` as `{ app, id, darkId?, alt }`.
 
 ## Content rules
+
 - Never invent metrics, clients, dates or testimonials. Unknown values use `TODO:`; the site hides them in production.
 - Code snippets from employer codebases stay `approved: false` (hidden in production) until approved.
 
-## Environment
+## Environment and deployment
+
 `site/.env.production` holds public values: `NEXT_PUBLIC_FORMSPREE_ID` (contact form) and `NEXT_PUBLIC_SITE_URL`.
 
-The canonical URL defaults to `https://gideonchukwuoma.com`. Preview `redesign` on Vercel before merging into `master`. The resume link appears when `site/public/resume.pdf` exists.
+The canonical URL defaults to `https://gideonchukwuoma.com`. The app prerenders the share image and generates the sitemap and robots metadata from the site URL. The resume link appears when `site/public/resume.pdf` exists. Use a public copy with the phone number removed.
+
+Set Vercel's Root Directory to `site` and use Node.js 22. Verify the `redesign` preview, including the case-study routes, native contact form, and social metadata, before merging into `master`. The legacy `master` branch needs the redesign merge to supply the `site/` build directory.
