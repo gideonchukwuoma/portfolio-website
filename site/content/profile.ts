@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: "Gideon Chukwuoma",
   fullName: "Gideon Chimemerie Chukwuoma",
   title: "Mobile Engineer (Flutter)",
-  headline: { before: "Small screens. ", emphasis: "Serious engineering", after: "." },
+  headline: { before: "Production mobile apps you can ", emphasis: "take apart", after: "." },
   positioning:
     "Flutter engineer shipping Android and iOS apps since 2020, across delivery, mobility, payments and consumer apps.",
   eyebrow: "Flutter · Android & iOS · Since 2020",
