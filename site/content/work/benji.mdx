@@ -1,0 +1,71 @@
+Benji is a delivery and e-commerce platform built at BOMACH Group. It's four Flutter apps that work as one system: customers shop and send packages, vendors run their stores, riders deliver, and the operations team manages it all from a CRM. All four ship on Google Play and the App Store, alongside the benjiexpress.com web app.
+
+<ShotRow>
+  <Shot app="benji" id="02" alt="Benji customer app: shopping home with today's deals, categories and recommended businesses" />
+  <Shot app="benji-vendor" id="07" alt="Benji Vendor app: a business profile with open status and its product list" />
+  <Shot app="benji-rider" id="04" alt="Benji Rider app: a completed order with pickup and delivery details" />
+  <Shot app="benji-crm" id="01" alt="Benji CRM dashboard with counts of vendors, third-party vendors and riders" />
+</ShotRow>
+
+<Step n="01" title="Problem">
+
+A delivery platform has four kinds of user, and each needs a different app. A customer, a vendor, a rider and an operations manager look at the same order from four sides. If the apps don't agree on how an order, a business or a package looks and moves, the platform falls apart at the hand-offs.
+
+</Step>
+
+<Step n="02" title="Role">
+
+I was a full-time Mobile Application Developer at BOMACH Group, on-site in Enugu, from June 2023 to June 2024. I built the UI for all four apps, integrated the third-party APIs, built and maintained benjiexpress.com, and mentored junior developers on Flutter architecture and state management.
+
+</Step>
+
+<Step n="03" title="Stack">
+
+Flutter and Dart for all four apps. Monnify for payments. Google Maps and Places for choosing pickup and delivery locations and for tracking. Releases on Google Play and the App Store.
+
+</Step>
+
+<Step n="04" title="Decisions">
+
+### Four apps, one design language
+
+The same building blocks appear in every app: the business card with its open/closed toggle, the product row, the order status tabs and the red primary button. A vendor's store looks the same in the vendor app as it does to the customer, so people on both sides of an order recognise what they're looking at.
+
+<ShotRow>
+  <Shot app="benji-vendor" id="08" alt="Benji Vendor dashboard: welcome card, send a package, orders awaiting confirmation and the vendor's businesses" />
+  <Shot app="benji-vendor" id="01" alt="Benji Vendor business profile on the Orders tab, with pending, dispatched and delivered filters" />
+</ShotRow>
+
+### Maps where the booking happens
+
+Errands and deliveries start with an address, so Google Maps and Places sit inside the booking flow rather than on a separate screen. Senders pick a pickup point with Places suggestions or on the map, and customers can follow the delivery route on a map.
+
+<ShotRow>
+  <Shot app="benji" id="07" alt="Benji send-package flow: pickup address with location suggestions and a locate-on-map button" />
+  <Shot app="benji" id="10" alt="Benji tracking screen: the rider's route drawn on a map of Enugu with the rider's distance" />
+</ShotRow>
+
+### Payment after the vendor confirms
+
+Monnify handles payments. At checkout the customer sees the subtotal, delivery fee and total in one summary, and the app waits for the vendor to confirm the order before asking for payment, so nobody pays for stock that isn't there.
+
+<ShotRow>
+  <Shot app="benji" id="06" alt="Benji checkout: delivery location, product summary and a payment summary with subtotal, delivery fee and total" />
+</ShotRow>
+
+<Callout>
+The platform also has a web front: [benjiexpress.com](https://benjiexpress.com/), which I built and maintained.
+</Callout>
+
+</Step>
+
+<Step n="05" title="Outcome">
+
+All four apps were shipped to Google Play and the App Store. The screenshots on this page are the published store screenshots.
+
+- Benji: [Google Play](https://play.google.com/store/apps/details?id=com.benji.benjiexpress) · [App Store](https://apps.apple.com/ng/app/id6480300361)
+- Benji Vendor: [Google Play](https://play.google.com/store/apps/details?id=com.benji.vendor) · [App Store](https://apps.apple.com/ng/app/id6630377050)
+- Benji Rider: [Google Play](https://play.google.com/store/apps/details?id=com.benji.rider) · [App Store](https://apps.apple.com/ng/app/id6740141534)
+- Benji CRM: [Google Play](https://play.google.com/store/apps/details?id=com.benji.crm) · [App Store](https://apps.apple.com/ng/app/id6633432930)
+
+</Step>

@@ -1,0 +1,8 @@
+# Raw screenshots and headshot source. Never commit: includes excluded/sensitive captures.
+assets-raw/
+review/
+tools/node_modules/
+tools/venv/
+tools/build/
+.DS_Store
+_to_delete/

@@ -1,0 +1,75 @@
+Green Wheels is a two-sided ride-hailing product: a Rider app and a Driver app. Riders book a ride now, schedule one for later or rent a car; drivers receive those requests and accept them. I built both apps at Teranium as client work for Esse.
+
+<Callout>
+There are no app screenshots here. The client's backend has been retired, so the apps can't be run against live data any more. This page shows the design through the flow and the code instead. Both repositories are public on GitHub.
+</Callout>
+
+<Step n="01" title="Problem">
+
+A ride involves two people who never share a screen. The rider needs to know a request went through and a driver is coming. The driver needs to hear about a request quickly, see where to go and know what kind of trip it is. Instant rides, scheduled rides and rentals each behave differently, and both apps have to agree on all three.
+
+</Step>
+
+<Step n="02" title="Role">
+
+I was a full-time Mobile Application Developer at Teranium (hybrid, Enugu) and built the Rider and Driver apps between July 2024 and March 2025, working with product, design and the Node.js backend.
+
+</Step>
+
+<Step n="03" title="Stack">
+
+Flutter and Dart with GetX for state, routing and dependency injection. Google Maps, Places and Geocoding for addresses and routes. Geolocator for the device's position. Firebase Cloud Messaging for ride-request notifications. Paystack for payments. A Node.js backend. The Rider app has about 240 Dart files and the Driver app about 160.
+
+</Step>
+
+<Step n="04" title="Decisions">
+
+### One booking model, two apps
+
+Both apps share one idea of a trip: its type (instant, scheduled or rental), pickup, destination, time and status. The rider app creates it and the driver app responds to it, using the same design language, so a status means the same thing on both sides.
+
+The flow:
+
+1. **Rider** picks a pickup and destination with Places search or on the map, then chooses *ride now*, *schedule* or *rent*.
+2. **Backend** creates the request and notifies drivers through Firebase Cloud Messaging.
+3. **Driver** sees the request, with its type and route, and accepts or declines it.
+4. **Both apps** follow the trip as it moves through its statuses, with the driver's position from Geolocator shown on the map.
+5. **Rider** pays with Paystack.
+
+### Push for requests, location for the trip
+
+Ride requests arrive as push messages, so a driver hears about one even when the app isn't on screen. Once a trip is accepted, the driver app tracks the device's location and the map follows it. A GetX controller turns incoming messages into state the view can react to.
+
+<Code lang="dart" approved={false}>
+
+```dart
+// simplified
+class RideRequestController extends GetxController {
+  final request = Rxn<RideRequest>();
+
+  @override
+  void onInit() {
+    super.onInit();
+    FirebaseMessaging.onMessage.listen((message) {
+      request.value = RideRequest.fromData(message.data);
+    });
+  }
+}
+```
+
+</Code>
+
+### Payments as a step of the trip
+
+Paystack is built into the rider's trip flow, so paying is a step of the ride rather than a separate task.
+
+</Step>
+
+<Step n="05" title="Outcome">
+
+Two working Flutter apps that cover instant, scheduled and rental trips end to end, from booking through to payment, built for the client. The code for both is public:
+
+- [Rider app on GitHub](https://github.com/gideonchukwuoma/green-wheels)
+- [Driver app on GitHub](https://github.com/gideonchukwuoma/green-wheels-drivers)
+
+</Step>

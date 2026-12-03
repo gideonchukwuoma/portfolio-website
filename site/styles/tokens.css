@@ -1,0 +1,407 @@
+/* =============================================================================
+   tokens.css — Gideon Chukwuoma portfolio design tokens (owner: Anita)
+   Source of truth: docs/PHASE1_PLAN.md §3. Visual spec: site/docs-design/SPEC.md.
+   Contrast ratios below are computed by tools/contrast.mjs (WCAG 2.2, translucent
+   colours composited first). Re-run it after changing any colour:
+       node tools/contrast.mjs        (exits 1 on any failure)
+
+   Theme model
+   - :root                                light (default)
+   - @media (prefers-color-scheme: dark)  dark, unless <html data-theme="light">
+   - [data-theme="dark"|"light"]          manual toggle on <html>, OR a scoped band on
+                                          any element (e.g. the About section uses
+                                          data-theme="dark" inside the light theme).
+   The dark block appears twice (media + attribute). KEEP THEM IN SYNC.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   1. Theme-independent tokens
+   --------------------------------------------------------------------------- */
+:root {
+  /* Fonts — Leo loads Geist via the `geist` package (exposes --font-geist-*) and
+     Instrument Serif via @fontsource/instrument-serif. */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  /* Type scale — fluid between 390px and 1440px viewports (rem part keeps zoom working). */
+  --text-h1: clamp(2.75rem, 1.1714rem + 6.4762vw, 7rem);       /* 44 → 112 */
+  --text-display: clamp(2.25rem, 1.4143rem + 3.4286vw, 4.5rem); /* 36 → 72  closing statement, case-study H1 */
+  --text-h2: clamp(2rem, 1.4429rem + 2.2857vw, 3.5rem);        /* 32 → 56 */
+  --text-h3: clamp(1.375rem, 1.2357rem + 0.5714vw, 1.75rem);   /* 22 → 28 */
+  --text-lead: clamp(1.1875rem, 1.1179rem + 0.2857vw, 1.375rem); /* 19 → 22 positioning line */
+  --text-body: clamp(1.0625rem, 1.0393rem + 0.0952vw, 1.125rem); /* 17 → 18 */
+  --text-small: 0.875rem;                                       /* 14 */
+  --text-mono: clamp(0.75rem, 0.7268rem + 0.0952vw, 0.8125rem); /* 12 → 13 */
+
+  --leading-tight: 1.02;   /* H1 */
+  --leading-heading: 1.1;  /* H2/H3 */
+  --leading-body: 1.5;
+  --tracking-h1: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-mono: 0.04em; /* +4%, uppercase */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --measure: 68ch;
+
+  /* Spacing — 8px grid (4px half-step for optical tweaks only). */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-16: 128px;
+  --space-20: 160px;
+  --section-y: clamp(6rem, 4.5143rem + 6.0952vw, 10rem);   /* 96 → 160 */
+  --gutter: clamp(1.25rem, 0.9714rem + 1.1429vw, 2rem);     /* 20 → 32 page side padding */
+  --grid-gap: clamp(1rem, 0.7214rem + 1.1429vw, 1.75rem);   /* 16 → 28 column gutter (≈24 @1440 is fine) */
+  --content-max: 1200px;
+  --nav-offset: 88px; /* scroll-margin-top for anchors under the fixed nav pill */
+
+  /* Radii */
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-hero: 32px;
+  --radius-device: 48px;  /* at the 390px-wide device reference; scale with width, see SPEC §1 */
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);        /* entries, reveals */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);     /* crossfades, theme switch */
+  --ease-float: cubic-bezier(0.37, 0, 0.63, 1);      /* sine in-out, used by .float */
+  --dur-micro: 180ms;    /* hover, press, focus (150–250) */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-reveal: 600ms;   /* section reveals (400–700) */
+  --dur-slow: 700ms;
+  --stagger: 50ms;       /* children (40–60) */
+  --reveal-rise: 16px;   /* fade + rise distance (12–24) */
+  --spring-stiffness: 170; /* read by JS (motion/react) for pointer responses */
+  --spring-damping: 22;
+  --magnet-max: 6px;
+  --magnet-radius: 60px;
+  --tilt-max-card: 4deg;
+  --tilt-max-hero: 8deg;
+  --pointer-shadow-max: 12px;
+
+  /* Float (case-study + work-card devices only, never the hero). */
+  --float-amp: 5px;      /* 4–6px */
+  --float-period: 6s;    /* one full up-and-down cycle (5–7s) */
+  --float-delay: 0s;     /* per device: 0s, 1.2s, 2.4s, 3.6s */
+
+  /* Glass recipe (floating layer only: nav pill, index menu, mobile Contact pill, toasts, sheets). */
+  --glass-blur: 20px;
+  --glass-saturate: 160%;
+  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+
+  /* Z layers */
+  --z-float: 10;
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-toast: 70;
+}
+
+/* ---------------------------------------------------------------------------
+   2. Light theme (default)
+   Contrast (tools/contrast.mjs):                       on surface | on raised
+     content    #1D1D1F                                   15.43    |  16.83
+     content-2  #6B6B70 (plan had #6E6E73: 4.50 on tags)   4.86    |   5.30   (4.71 on accent-soft tag)
+     accent     #0060D1 (text, links, focus ring)          5.36    |   5.84   (5.19 on accent-soft tag)
+     border     #8A8B92 (control edges, ≥3:1)              3.11    |   3.39
+     positive   #16794A ("Present" badge text)             4.98    |   5.43
+     negative   #B42318 (form errors)                      6.03    |   6.57
+     on-accent  #FFFFFF on accent 5.84 · on accent-hover #0052B3 7.35
+     hairline   decorative only (1.19) — never the only edge of a control
+     glass      rgba(255,255,255,.78): content on worst case (black behind) 9.95;
+                accent CTA fill vs glass 3.45. content-2 is NOT allowed on glass.
+   --------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --surface: #F4F5F7;
+  --surface-raised: #FFFFFF;
+  --surface-sunken: #ECEDF0;               /* code blocks, timeline rail bg */
+  --content: #1D1D1F;
+  --content-2: #6B6B70;
+  --accent: #0060D1;
+  --accent-hover: #0052B3;
+  --accent-soft: rgba(0, 96, 209, 0.08);   /* tag / chip fill */
+  --accent-deco: #027DFD;                  /* Flutter blue: LARGE DECORATIVE FILLS ONLY (3.6:1, never text) */
+  --on-accent: #FFFFFF;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --border: #8A8B92;
+  --focus: #0060D1;
+  --positive: #16794A;
+  --negative: #B42318;                     /* form errors only */
+
+  /* Depth: ambient + key. Neumorphic rise pair only on light `surface` panels. */
+  --shadow-ambient: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-key: 0 24px 48px -12px rgba(16, 24, 40, 0.18);
+  --shadow-card: var(--shadow-ambient), var(--shadow-key);
+  --shadow-control: 0 1px 2px rgba(16, 24, 40, 0.08);
+  --shadow-device: 0 2px 4px rgba(16, 24, 40, 0.08), 0 40px 80px -24px rgba(16, 24, 40, 0.28);
+  --inner-highlight: inset 0 0 0 0 transparent; /* none in light */
+  --neu-light: rgba(255, 255, 255, 0.9);  /* top-left */
+  --neu-dark: rgba(16, 24, 40, 0.10);     /* bottom-right */
+  --contact-shadow: rgba(16, 24, 40, 0.30);
+
+  --glass-tint: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.70);   /* 1px inner highlight */
+  --glass-edge: rgba(0, 0, 0, 0.06);           /* outer hairline so the pill reads on white */
+  --glass-specular: rgba(255, 255, 255, 0.55); /* pointer-following edge sheen */
+  --glass-shadow: 0 8px 32px -8px rgba(16, 24, 40, 0.18);
+
+  /* Pointer sheen on raised cards */
+  --sheen: rgba(255, 255, 255, 0.55);
+  /* Ambient hero field: light on a surface, not neon. */
+  --holo-1: rgba(0, 96, 209, 0.10);
+  --holo-2: rgba(77, 163, 255, 0.08);
+  --holo-3: rgba(255, 255, 255, 0.70);
+
+  /* Device frame */
+  --device-frame: #1C1D21;   /* titanium-black bezel */
+  --device-rim: #3A3B41;     /* 1px outer rim highlight */
+  --device-button: #2A2B30;
+  --island: #000000;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Dark theme
+   Contrast (tools/contrast.mjs):                       on surface | on raised
+     content    #F2F2F4                                   17.14    |  15.87
+     content-2  #9A9AA2                                    6.86    |   6.35   (5.10 on accent-soft tag)
+     accent     #4DA3FF (text, links, focus ring)          7.30    |   6.76   (5.43 on accent-soft tag)
+     border     #6C6D76                                    3.73    |   3.45
+     positive   #4CC38A                                    8.65    |   8.01
+     negative   #FF8A80                                    8.40    |   7.77
+     on-accent  #0E0F12 on accent 7.30 · on accent-hover #7AB9FF 9.32
+     glass      rgba(23,24,28,.80): content on worst case (white behind) 8.41;
+                accent CTA vs glass 3.58. content-2 NOT allowed on glass.
+   Depth: drop shadows mostly disappear on near-black, so a 1px top inner
+   highlight + hairline border carry the edge, plus a small lift.
+   --------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #0E0F12;
+    --surface-raised: #17181C;
+    --surface-sunken: #0A0B0D;
+    --content: #F2F2F4;
+    --content-2: #9A9AA2;
+    --accent: #4DA3FF;
+    --accent-hover: #7AB9FF;
+    --accent-soft: rgba(77, 163, 255, 0.14);
+    --accent-deco: #027DFD;
+    --on-accent: #0E0F12;
+    --hairline: rgba(255, 255, 255, 0.08);
+    --border: #6C6D76;
+    --focus: #4DA3FF;
+    --positive: #4CC38A;
+    --negative: #FF8A80;
+    --shadow-ambient: 0 1px 2px rgba(0, 0, 0, 0.40);
+    --shadow-key: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+    --inner-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    --shadow-card: var(--inner-highlight), 0 0 0 1px var(--hairline), var(--shadow-ambient), var(--shadow-key);
+    --shadow-control: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    --shadow-device: 0 2px 4px rgba(0, 0, 0, 0.5), 0 40px 80px -24px rgba(0, 0, 0, 0.7);
+    --neu-light: transparent;
+    --neu-dark: transparent;
+    --contact-shadow: rgba(0, 0, 0, 0.65);
+    --glass-tint: rgba(23, 24, 28, 0.80);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-edge: rgba(0, 0, 0, 0.40);
+    --glass-specular: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6);
+    --sheen: rgba(255, 255, 255, 0.06);
+    --holo-1: rgba(77, 163, 255, 0.10);
+    --holo-2: rgba(0, 96, 209, 0.12);
+    --holo-3: rgba(255, 255, 255, 0.03);
+    --device-frame: #2A2B30;
+    --device-rim: #4A4B52;
+    --device-button: #34353B;
+    --island: #000000;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #0E0F12;
+  --surface-raised: #17181C;
+  --surface-sunken: #0A0B0D;
+  --content: #F2F2F4;
+  --content-2: #9A9AA2;
+  --accent: #4DA3FF;
+  --accent-hover: #7AB9FF;
+  --accent-soft: rgba(77, 163, 255, 0.14);
+  --accent-deco: #027DFD;
+  --on-accent: #0E0F12;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --border: #6C6D76;
+  --focus: #4DA3FF;
+  --positive: #4CC38A;
+  --negative: #FF8A80;
+  --shadow-ambient: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-key: 0 24px 48px -12px rgba(0, 0, 0, 0.55);
+  --inner-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: var(--inner-highlight), 0 0 0 1px var(--hairline), var(--shadow-ambient), var(--shadow-key);
+  --shadow-control: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --shadow-device: 0 2px 4px rgba(0, 0, 0, 0.5), 0 40px 80px -24px rgba(0, 0, 0, 0.7);
+  --neu-light: transparent;
+  --neu-dark: transparent;
+  --contact-shadow: rgba(0, 0, 0, 0.65);
+  --glass-tint: rgba(23, 24, 28, 0.80);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(0, 0, 0, 0.40);
+  --glass-specular: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6);
+  --sheen: rgba(255, 255, 255, 0.06);
+  --holo-1: rgba(77, 163, 255, 0.10);
+  --holo-2: rgba(0, 96, 209, 0.12);
+  --holo-3: rgba(255, 255, 255, 0.03);
+  --device-frame: #2A2B30;
+  --device-rim: #4A4B52;
+  --device-button: #34353B;
+  --island: #000000;
+}
+
+/* ---------------------------------------------------------------------------
+   4. Increased contrast (prefers-contrast: more)
+     light: content-2 #4A4A4F 8.08/8.81 · border #5E5F66 5.83/6.35 · accent #0052B3 6.74/7.35 (on-accent 7.35)
+     dark : content-2 #C2C2C9 10.82/10.01 · border #A0A1AA 7.46/6.90 · accent #7AB9FF 9.32/8.63 (on-accent 9.32)
+   Hairlines become real borders; glass becomes solid; sheen/holo off.
+   --------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme="light"] {
+    --content-2: #4A4A4F;
+    --border: #5E5F66;
+    --accent: #0052B3;
+    --accent-hover: #00449A;
+    --focus: #0052B3;
+    --hairline: #8A8B92;
+    --glass-tint: var(--surface-raised);
+    --glass-border: var(--border);
+    --sheen: transparent;
+    --holo-1: transparent;
+    --holo-2: transparent;
+    --holo-3: transparent;
+  }
+}
+/* Dark + more. Order and specificity matter: these blocks come after the light one
+   and win for dark roots and dark scoped bands. */
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --content-2: #C2C2C9;
+    --border: #A0A1AA;
+    --accent: #7AB9FF;
+    --accent-hover: #A3CFFF;
+    --focus: #7AB9FF;
+    --hairline: #6C6D76;
+  }
+}
+@media (prefers-contrast: more) {
+  [data-theme="dark"] {
+    --content-2: #C2C2C9;
+    --border: #A0A1AA;
+    --accent: #7AB9FF;
+    --accent-hover: #A3CFFF;
+    --focus: #7AB9FF;
+    --hairline: #6C6D76;
+    --glass-tint: var(--surface-raised);
+    --glass-border: var(--border);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   5. Reduced transparency → solid floating layer (designed state, not "off").
+   Also the fallback where backdrop-filter is unsupported.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-theme] {
+    --glass-filter: none;
+    --glass-tint: var(--surface-raised);
+    --glass-border: var(--hairline);
+    --glass-specular: transparent;
+    --holo-1: transparent;
+    --holo-2: transparent;
+    --holo-3: transparent;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  [data-theme] {
+    --glass-filter: none;
+    --glass-tint: var(--surface-raised);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   6. Float (case-study + work-card devices) and its paired contact shadow.
+   Usage:
+     <div class="float" style="--float-delay:1.2s"> <Device/> </div>
+     <div class="float-shadow" style="--float-delay:1.2s" aria-hidden="true"></div>
+   Each keyframe pass is half a period; `alternate` makes the full 6s cycle.
+   The delay is applied NEGATIVE so devices start mid-phase (no synced start).
+   Translate 0 = resting low point (shadow tight + dark); -amp = top (shadow soft).
+   Paused by Leo's code: ancestor [data-inview="false"] (off-screen), html[data-hidden]
+   (tab hidden); data-paused also works.
+   --------------------------------------------------------------------------- */
+@keyframes float {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, calc(var(--float-amp) * -1), 0); }
+}
+@keyframes floatShadow {
+  from { transform: translate3d(-50%, 0, 0) scale(1, 1); opacity: 1; }
+  to   { transform: translate3d(-50%, 0, 0) scale(0.88, 0.8); opacity: 0.6; }
+}
+
+.float {
+  animation: float calc(var(--float-period) / 2) var(--ease-float) calc(var(--float-delay) * -1) infinite alternate both;
+  will-change: transform;
+}
+.float-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 78%;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--contact-shadow), transparent);
+  filter: blur(6px);
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
+  animation: floatShadow calc(var(--float-period) / 2) var(--ease-float) calc(var(--float-delay) * -1) infinite alternate both;
+}
+.float[data-paused],
+[data-paused] .float,
+.float-shadow[data-paused],
+[data-paused] .float-shadow,
+[data-inview="false"] .float,
+[data-inview="false"] .float-shadow,
+[data-inview="false"].float,
+[data-inview="false"].float-shadow,
+html[data-hidden] .float,
+html[data-hidden] .float-shadow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .float-shadow {
+    animation: none;
+    will-change: auto;
+  }
+  :root {
+    --reveal-rise: 0px; /* reveals become crossfades */
+    --magnet-max: 0px;
+    --tilt-max-card: 0deg;
+    --tilt-max-hero: 0deg;
+  }
+}

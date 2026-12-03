@@ -1,29 +1,39 @@
-# [Responsive Portfolio Website](https://gideonchukwuoma.vercel.app)
+# Gideon Chukwuoma — Portfolio
 
-## Mobile View
+Personal portfolio of Gideon Chukwuoma, Flutter mobile engineer (Android & iOS, fintech and payments).
 
-<h3> Light Mode </h3>
+> The previous HTML/CSS site (2023) lives on the `master` branch. This `redesign` branch is the rebuild.
 
-![Mobile View Light Mode](https://user-images.githubusercontent.com/33707645/233819088-36924ea9-5f0f-4091-aff7-505091332d96.png)
+## Stack
+Next.js (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion · Lenis · MDX · Formspree · Vercel
 
+## Repository layout
+| Path | What it is |
+|---|---|
+| `site/` | The Next.js app. **Set Vercel's Root Directory to `site`.** |
+| `site/content/` | All copy: profile, experience, education, skills, projects, testimonials, anatomy layers, and case studies (`content/work/*.mdx`). |
+| `site/styles/tokens.css` | Design tokens (colors, type, spacing, motion) for light and dark themes. |
+| `site/public/work/` | Processed screenshots (AVIF/WebP, 480/960px) and `manifest.json`. |
+| `tools/` | Image pipeline (`process-images.mjs`) and contrast checker (`contrast.mjs`). |
+| `assets-raw/` | Raw screenshots and headshot source. **Git-ignored**; never served. |
+| `docs/` | Redesign brief, approved plan, screenshot runbook, team notes. |
 
-<h3> Dark Mode </h3>
+## Develop
+```bash
+cd site
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (must pass with zero type errors)
+```
 
-![Mobile View Dark Mode](https://user-images.githubusercontent.com/33707645/233819093-62914640-9d67-4f4a-b619-fd649ae1c3d2.png)
+## Update screenshots
+1. Put raw PNGs in `assets-raw/work/<app>/raw/ios/` (see `docs/SCREENSHOTS_RUNBOOK.md`).
+2. `cd tools && npm install && node process-images.mjs` (only changed files are rebuilt; `--force` rebuilds all).
+3. Reference them from `site/content/` as `{ app, id, darkId?, alt }`.
 
+## Content rules
+- Never invent metrics, clients, dates or testimonials. Unknown values use `TODO:`; the site hides them in production.
+- Code snippets from employer codebases stay `approved: false` (hidden in production) until approved.
 
-## Desktop View
-
-<h3> Light Mode </h3>
-
-![Desktop View Light Mode](https://user-images.githubusercontent.com/33707645/233849029-f0b00ef4-ca4d-4bf1-a456-3c1e64aefaf2.png)
-
-<h3> Dark Mode </h3>
-
-![Desktop View Dark Mode](https://user-images.githubusercontent.com/33707645/233849018-26d27191-15fe-4921-9457-b3fde78a7f5d.png)
-
-* Responsive Personal Portfolio Website Using HTML CSS & JavaScript
-* Smooth scrolling in each section.
-* Includes a light and dark mode.
-* Developed first with the Mobile First methodology, then for desktop.
-* Compatible with all mobile devices and with a beautiful and pleasant user interface.
+## Environment
+`site/.env.production` holds public values: `NEXT_PUBLIC_FORMSPREE_ID` (contact form) and `NEXT_PUBLIC_SITE_URL`.

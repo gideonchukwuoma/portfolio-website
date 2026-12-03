@@ -1,0 +1,105 @@
+Payecards is a fintech product with two Flutter apps. The consumer app (blue) holds multi-currency wallets, cards, transfers and crypto. Payecards Business (gold) adds what a company needs: a payment gateway, payroll, team users and business banking. I build and maintain both apps for Android and iOS.
+
+<ShotRow>
+  <Shot app="payecards" id="02_home" darkId="02_home_dark" alt="Payecards consumer home screen: total balance, quick actions for adding money, transfers and crypto, and a cashflow chart" />
+  <Shot app="payecards-business" id="01_home" darkId="01_home_dark" alt="Payecards Business home screen in the gold brand: balance, quick actions and cashflow" />
+</ShotRow>
+
+<Step n="01" title="Problem">
+
+Money apps have little room for error. A balance that loads late, an ID photo that uploads twice or a transfer screen that hides the fee all cost trust. Both apps also have to keep growing: new currencies, card types and business features arrive from design while the existing screens keep working.
+
+</Step>
+
+<Step n="02" title="Role">
+
+I'm a Mobile Application Developer on the team, full-time and remote for a UK company since May 2025. I turn finished UI designs into production features, working with the backend and design teams, and I review my teammates' code. I also contribute to the payecards.com website (Next.js and React).
+
+</Step>
+
+<Step n="03" title="Stack">
+
+Flutter and Dart, with Stacked for MVVM: views render state, ViewModels own it, and services come from a dependency locator. Firebase handles push messaging. Both apps ship to the App Store and Google Play, and Shorebird code push delivers small Dart fixes between store releases.
+
+Payecards Business uses the same architecture with its own brand. Its features include card acquiring, orders, payment links, customers, reports and wallets in the gateway, plus payroll management and team users and roles.
+
+<ShotRow>
+  <Shot app="payecards-business" id="02_gateway" alt="Payecards Business gateway screen listing card acquiring, orders, payment links, customers, reports and wallets" />
+  <Shot app="payecards-business" id="06_payroll_management" darkId="06_payroll_management_dark" alt="Payecards Business payroll screen with next payroll date, total payroll amount and employee list" />
+  <Shot app="payecards-business" id="07_my_users" darkId="07_my_users_dark" alt="Payecards Business team users screen showing a test user with an admin role" />
+</ShotRow>
+
+</Step>
+
+<Step n="04" title="Decisions">
+
+### Retaken KYC photos are purged, not piled up
+
+Users photograph the front and back of their ID during KYC. When someone retook a photo, the old file could stay on the device and in memory, which caused duplicate images and stale files. I refactored the capture ViewModel so a retake or reset always does the same four things: remove the saved KYC keys, delete the stored image files, clear the in-memory references, and tell the view to rebuild.
+
+<Code lang="dart" approved={false}>
+
+```dart
+// simplified
+Future<void> resetCapture() async {
+  await prefs.removeKycKeys();
+  await mediaStore.deleteMany(capturedFiles);
+  frontImage = null;
+  backImage = null;
+  notifyListeners();
+}
+```
+
+</Code>
+
+<Callout>
+The fix lives in one place. Every retake path goes through the same reset, so there's no second copy of the cleanup to forget.
+</Callout>
+
+### The dashboard loads in parallel, under one loading state
+
+The Home screen needs about eleven independent pieces of data: account, balance, wallets, cards, crypto balance, cashflow, transaction history, notifications and friends. With Stacked, the ViewModel starts them together with `Future.wait` inside `runBusyFuture`. The screen shows one shimmer, then everything at once, instead of a dozen spinners resolving in random order.
+
+When a push arrives or the app comes back to the foreground, the same data refreshes quietly in the background, with no shimmer, so the numbers stay current without the screen flashing.
+
+<Code lang="dart" approved={false}>
+
+```dart
+// simplified
+class HomeViewModel extends BaseViewModel {
+  final _wallets = locator<WalletService>();
+  final _cards = locator<CardService>();
+
+  Future<void> init() => runBusyFuture(Future.wait([
+        _wallets.fetchBalance(),
+        _cards.fetchCards(),
+        // ...the rest of the dashboard
+      ]));
+}
+```
+
+</Code>
+
+### A transfer flow that shows the numbers before you commit
+
+A cross-currency transfer goes amount → preview → success. The amount screen shows the rate and the converted value as you type. The preview repeats exactly what you send, what the recipient gets, the rate, the fee and the total before you confirm, and tracks the transfer's progress afterwards.
+
+<ShotRow>
+  <Shot app="payecards" id="04_transfer_enter_amount" darkId="04_transfer_enter_amount_dark" alt="Transfer step 1: entering an amount in US dollars, with the live rate and the converted euro amount" />
+  <Shot app="payecards" id="05_transfer_preview" darkId="05_transfer_preview_dark" alt="Transfer step 2: preview showing amount sent, amount received, exchange rate, fees and progress, using test data" />
+  <Shot app="payecards" id="06_success_screen" darkId="06_success_screen_dark" alt="Transfer step 3: success confirmation with a check mark and confetti" />
+</ShotRow>
+
+</Step>
+
+<Step n="05" title="Outcome">
+
+Both apps run on one architecture, so a feature built for one reads the same way in the other, and reviews go faster. The KYC fix removed the duplicate-image and stale-file bugs at the source. The dashboard has one predictable loading state and refreshes itself when a push arrives. Shorebird means a small fix can reach users without a full store cycle.
+
+<ShotRow>
+  <Shot app="payecards" id="03_main_wallet" darkId="03_main_wallet_dark" alt="Payecards main wallet listing balances in several currencies, using test data" />
+  <Shot app="payecards" id="07_cards" darkId="07_cards_dark" alt="Payecards cards screen with a virtual card and a physical card marked coming soon" />
+  <Shot app="payecards" id="08_buy_and_sell_crypto" darkId="08_buy_and_sell_crypto_dark" alt="Payecards buy-crypto screen converting US dollars to Bitcoin with the price and fee shown" />
+</ShotRow>
+
+</Step>

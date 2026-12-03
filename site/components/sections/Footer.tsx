@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { profile } from "@/lib/content";
+
+export function Footer() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="border-t border-hairline py-12 pb-28 md:pb-12">
+      <div className="container-site flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1">
+            {profile.socials.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} className="inline-flex min-h-11 items-center text-content-2 hover:text-content" target="_blank" rel="noopener noreferrer me">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center text-content-2 hover:text-content">
+                Email
+              </a>
+            </li>
+            <li>
+              <Link href={profile.resumeHref} prefetch={false} className="inline-flex min-h-11 items-center text-content-2 hover:text-content">
+                Resume (PDF)
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <p className="text-[0.9375rem] text-content-2">
+          © {year} {profile.name}. Built by Gideon with Next.js.
+        </p>
+      </div>
+    </footer>
+  );
+}
