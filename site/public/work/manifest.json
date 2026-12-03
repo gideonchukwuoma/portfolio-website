@@ -369,26 +369,6 @@
       960
     ]
   },
-  "payecards-business/07_my_users": {
-    "w": 1320,
-    "h": 2868,
-    "aspect": 2.1727,
-    "dominant": "#EFEFEA",
-    "variants": [
-      480,
-      960
-    ]
-  },
-  "payecards-business/07_my_users_dark": {
-    "w": 1320,
-    "h": 2868,
-    "aspect": 2.1727,
-    "dominant": "#171514",
-    "variants": [
-      480,
-      960
-    ]
-  },
   "wisperia/01_onboarding": {
     "w": 1320,
     "h": 2868,

@@ -4,10 +4,21 @@ Personal portfolio of Gideon Chukwuoma, Mobile Engineer (Flutter) for Android an
 
 > The previous HTML/CSS site (2023) lives on the `master` branch. This `redesign` branch is the rebuild.
 
+## Portfolio features
+
+- The hero introduces Gideon as a Mobile Engineer (Flutter) over a starfield and a rotating dotted Earth. Its headline reads “Production mobile apps you can *take apart*.” The globe’s land data comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) and remains still with reduced motion. Its Payecards anatomy section uses scroll to separate Interface, State, Services, and Delivery. Mobile shows the complete interface screenshot and stacked diagrams. The hero’s **See the work** link eases into a slow scroll to Selected Work and jumps there immediately with reduced motion.
+- Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The three projects with approved screenshot sets have keyboard-scrollable 3D galleries in Selected Work and on their case-study pages. The full-width Wisperia card shows three app screens and links to its offline-first architecture write-up, which includes more screenshots, along with its Google Play listing and public GitHub repository.
+- Case studies ease into view and open at the top. Browser Back and Forward restore each history entry's scroll position, and **All work** returns to Selected Work.
+- Skills uses a responsive bento layout with expandable project examples. More Work uses expandable cards with layered illustrations, Experience and Education use responsive timeline panels, About uses a wide monochrome portrait that fades behind the copy, and featured testimonials support swipe and button navigation.
+- The site has a circular theme reveal, a back-to-top control with a scroll-progress ring, and desktop pointer effects. The skippable 3D intro plays on every full page load for about two seconds. Reduced motion bypasses the intro.
+- The raised contact panel tilts on desktop hover and keeps the Formspree form usable without JavaScript. The footer includes GitHub, LinkedIn, email, [Google Developer Profile](https://me.developers.google.com/u/gideonchukwuoma), and [Instagram](https://www.instagram.com/gideon.chukwuoma/). App store and package links are on their case-study pages. WhatsApp is excluded to keep the phone number private.
+
 ## Stack
+
 Next.js (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion · Lenis · MDX · Formspree · Vercel
 
 ## Repository layout
+
 | Path | What it is |
 |---|---|
 | `site/` | The Next.js app. **Set Vercel's Root Directory to `site`.** |
@@ -19,23 +30,45 @@ Next.js (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion · Leni
 | `docs/` | Redesign brief, approved plan, screenshot runbook, team notes. |
 
 ## Develop
+
 ```bash
 cd site
 npm ci
 npm run dev        # http://localhost:3000
-npm run build      # production build (must pass with zero type errors)
+npm run build      # production build and generated route types
+npm run typecheck
+npm run lint
 ```
 
+## Verify navigation
+
+From `site/`, start the production build with `npm run start -- --port 3100`. In a second terminal, install Playwright Chromium with `npx playwright install chromium` and run `node tests/scroll.mjs`. The check covers case-study entry, Back, Forward, and the All work anchor at desktop and mobile widths. Use `TEST_BASE_URL` for a different server or `CHROME_PATH` for an existing compatible Chromium executable.
+
+The reconstructed build scored 100 for performance and accessibility in a local mobile Lighthouse run. Desktop and mobile Chromium checks covered the intro, testimonials, and back-to-top control, with no WCAG A/AA violations reported by axe. The intro still delays access after each full page load by about two seconds if the visitor lets it finish.
+
 ## Update screenshots
+
 1. Put raw PNGs in `assets-raw/work/<app>/raw/ios/` (see `docs/SCREENSHOTS_RUNBOOK.md`).
 2. `cd tools && npm install && node process-images.mjs` (only changed files are rebuilt; `--force` rebuilds all).
 3. Reference them from `site/content/` as `{ app, id, darkId?, alt }`.
 
+## Contributing
+
+Update this README with every portfolio change in the same commit. Document what changed and any updates to how to run, verify, or deploy the site.
+
 ## Content rules
+
 - Never invent metrics, clients, dates or testimonials. Unknown values use `TODO:`; the site hides them in production.
 - Code snippets from employer codebases stay `approved: false` (hidden in production) until approved.
 
-## Environment
+## Environment and deployment
+
 `site/.env.production` holds public values: `NEXT_PUBLIC_FORMSPREE_ID` (contact form) and `NEXT_PUBLIC_SITE_URL`.
 
-The canonical URL defaults to `https://gideonchukwuoma.com`. Preview `redesign` on Vercel before merging into `master`. The resume link appears when `site/public/resume.pdf` exists.
+The canonical URL defaults to `https://gideonchukwuoma.com`. The app prerenders the share image and generates the sitemap and robots metadata from the site URL. The resume link appears when `site/public/resume.pdf` exists. Use a public copy with the phone number removed.
+
+Set Vercel's Root Directory to `site` and use Node.js 22. Verify the `redesign` preview, including the case-study routes, native contact form, and social metadata, before merging into `master`. The legacy `master` branch needs the redesign merge to supply the `site/` build directory.
+
+### Covers
+
+The website share image uses a light background and the same mobile-engineering positioning as the portfolio. Run `node tools/make-covers.mjs <output-directory>` from the repo root to generate the dark LinkedIn, Facebook, X, YouTube, and generic covers. All covers use `gideonchukwuoma.com`.

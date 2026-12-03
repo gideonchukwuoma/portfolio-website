@@ -1,6 +1,54 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import type Lenis from "lenis";
+import { coarseNow, reducedMotionNow } from "@/lib/a11y";
+
+let lenis: Lenis | undefined;
+
+export function useLenis() {
+  useEffect(() => {
+    if (reducedMotionNow()) return;
+    let disposed = false;
+    let instance: Lenis | undefined;
+    import("lenis").then(({ default: Lenis }) => {
+      if (disposed) return;
+      const coarse = coarseNow();
+      instance = new Lenis({
+        lerp: 0.1,
+        autoRaf: true,
+        smoothWheel: !coarse,
+        anchors: coarse ? false : { offset: -96 },
+      });
+      lenis = instance;
+    });
+    return () => {
+      disposed = true;
+      instance?.destroy();
+      if (lenis === instance) lenis = undefined;
+    };
+  }, []);
+}
+
+export function scrollToAnchor(anchor: HTMLElement, hash: string) {
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  const focusAnchor = () => {
+    anchor.tabIndex = -1;
+    anchor.focus({ preventScroll: true });
+  };
+
+  if (!lenis || reducedMotionNow()) {
+    anchor.scrollIntoView({ behavior: "instant" });
+    focusAnchor();
+    return;
+  }
+
+  lenis.scrollTo(anchor, {
+    duration: 2,
+    easing: (progress) => (1 - Math.cos(Math.PI * progress)) / 2,
+    onComplete: focusAnchor,
+  });
+}
 
 const entryField = "__portfolioScrollEntry";
 let entrySequence = 0;

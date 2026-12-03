@@ -9,7 +9,7 @@ import { siteTitle, siteUrl } from "@/lib/site";
 import { GlassNav } from "@/components/ui/GlassNav";
 import { Footer } from "@/components/sections/Footer";
 import { ClientRuntime } from "@/components/ClientRuntime";
-import { FirstVisitLoader } from "@/components/ui/FirstVisitLoader";
+import { PortfolioIntro } from "@/components/ui/PortfolioIntro";
 import { ScrollTop } from "@/components/ui/ScrollTop";
 
 // Instrument Serif italic, self-hosted from @fontsource (no network font calls).
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <ClientRuntime />
-        <FirstVisitLoader />
+        <PortfolioIntro />
         <ScrollTop />
         <script
           type="application/ld+json"

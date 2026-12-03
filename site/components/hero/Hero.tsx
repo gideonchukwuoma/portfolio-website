@@ -5,8 +5,9 @@ import { MonoLabel } from "@/components/ui/MonoLabel";
 import { Phone } from "@/components/ui/Phone";
 import { PointerArea } from "@/components/ui/PointerArea";
 import { Headline } from "@/components/ui/Headline";
+import { HeroEarth } from "./HeroEarth";
 
-/** Static, readable and usable before JS. JS only adds pointer light/tilt (CSS reads --lx/--ly). */
+/** Static, readable and usable before JS. JavaScript adds pointer effects and animated scrolling. */
 export function Hero() {
   const shot = caseStudies.find((c) => c.slug === "payecards")?.cover[0];
   const availability = shown(profile.availability);
@@ -14,6 +15,8 @@ export function Hero() {
   return (
     <PointerArea as="section" id="top" aria-labelledby="hero-title" className="hero">
       <div className="hero-field" aria-hidden="true" />
+      <div className="hero-stars" aria-hidden="true" />
+      <HeroEarth />
       <div className="container-site grid min-h-[min(100svh,960px)] items-center gap-12 pb-16 pt-[104px] lg:grid-cols-12 lg:gap-6 lg:pb-12 lg:pt-32">
         <div className="hero-copy lg:col-span-7">
           <MonoLabel as="p">{profile.eyebrow}</MonoLabel>
@@ -25,7 +28,7 @@ export function Hero() {
             <Button href={`mailto:${profile.email}`} magnetic>
               Email me
             </Button>
-            <Button href="#work" variant="secondary" arrow>
+            <Button href="#work" variant="secondary" arrow slowScroll>
               See the work
             </Button>
             {profile.bookingUrl ? (

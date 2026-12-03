@@ -34,14 +34,15 @@ export function WorkVisual({ study, size = "card" }: { study: CaseStudyMeta; siz
   }
 
   if (n >= 3) {
-    // Benji: one centred row, tops aligned on a baseline, an even overlap, nothing touching the card edge.
+    // Keep Wisperia’s three screens fully visible and preserve Benji’s compact four-phone layout.
+    const spaced = page || study.slug === "wisperia";
     return (
-      <div className={`flex w-full items-start justify-center ${page ? "max-w-[960px] gap-[3%]" : ""}`}>
+      <div className={`flex w-full items-start justify-center ${page ? "max-w-[960px] gap-[3%]" : spaced ? "max-w-[560px] gap-[3%]" : ""}`}>
         {study.cover.map((s, i) => (
           <div
             key={`${s.app}/${s.id}`}
-            className={page ? "w-[23%]" : "w-[34%]"}
-            style={{ zIndex: n - i, ...(!page && i > 0 ? { marginLeft: "-12%" } : {}) }}
+            className={page ? "w-[23%]" : spaced ? "w-[31%]" : "w-[34%]"}
+            style={{ zIndex: n - i, ...(!spaced && i > 0 ? { marginLeft: "-12%" } : {}) }}
           >
             <Phone
               shot={s}

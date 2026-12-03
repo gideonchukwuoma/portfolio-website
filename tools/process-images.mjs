@@ -23,7 +23,7 @@ const AVIF = { quality: 50, effort: 6, chromaSubsampling: "4:2:0" };
 const WEBP = { quality: 78, effort: 6, smartSubsample: true };
 
 // Contract rule 5: never process these, even if they reappear in assets-raw.
-const EXCLUDE = [/01_onboarding_6/i, /auth_entry/i, /08_banking/i, /payecards business dark/i];
+const EXCLUDE = [/01_onboarding_6/i, /auth_entry/i, /08_banking/i, /07_my_users/i, /payecards business dark/i];
 
 const SOURCES = [
   { app: "payecards", dir: "work/payecards/raw/ios" },

@@ -1,31 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "./FirstVisitLoader.module.css";
+import styles from "./PortfolioIntro.module.css";
 
-const SESSION_KEY = "portfolio-intro-seen";
 const INTRO_DURATION = 2000;
 
-let seenInDocument = false;
-
-function hasSeenIntro() {
-  try {
-    return seenInDocument || sessionStorage.getItem(SESSION_KEY) === "1";
-  } catch {
-    return seenInDocument;
-  }
-}
-
-function rememberIntro() {
-  seenInDocument = true;
-  try {
-    sessionStorage.setItem(SESSION_KEY, "1");
-  } catch {
-    // Navigation within this document still skips the intro if storage is blocked.
-  }
-}
-
-export function FirstVisitLoader() {
+export function PortfolioIntro() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const finishedRef = useRef(false);
 
@@ -37,12 +17,11 @@ export function FirstVisitLoader() {
     const finish = () => {
       if (finishedRef.current) return;
       finishedRef.current = true;
-      rememberIntro();
       if (dialog.open) dialog.close();
       window.dispatchEvent(new Event("loader:done"));
     };
 
-    if (motion.matches || hasSeenIntro() || typeof dialog.showModal !== "function") {
+    if (motion.matches || typeof dialog.showModal !== "function") {
       finish();
       return;
     }

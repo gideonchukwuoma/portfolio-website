@@ -19,6 +19,7 @@ export { anatomySection, workSection, contactSection } from "../content/sections
 
 export { anatomy } from "../content/anatomy";
 import { caseStudies as studies } from "../content/work";
+export { projectScreenshots } from "../content/work/screenshots";
 
 export const caseStudies: CaseStudyMeta[] = [...studies].sort((a, b) => a.order - b.order);
 
