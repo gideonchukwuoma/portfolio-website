@@ -32,46 +32,111 @@ html[data-theme-reveal]::view-transition-new(root) {
   transform-origin: center;
 }
 
-.testimonial-slides {
-  position: relative;
+.testimonial-stack { max-width: 45rem; margin-inline: auto; }
+.testimonial-count { margin: 0 0 1rem; }
+.testimonial-deck {
+  --step: clamp(3px, 1vw, 8px);
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(85%, 42rem);
-  gap: clamp(0.75rem, 2vw, 1.5rem);
-  overflow-x: auto;
-  padding-block: 4px 0.75rem;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-inline: contain;
+  isolation: isolate;
+  touch-action: pan-y;
+  padding: 0 0.65rem 2rem;
 }
-
-.testimonial-slides > li {
-  scroll-snap-align: start;
+.testimonial-deck > li {
+  position: relative;
+  grid-area: 1 / 1;
   min-width: 0;
+  z-index: calc(10 - var(--depth));
+  transform: translate(calc(var(--depth) * var(--step)), calc(var(--depth) * 7px))
+    rotate(calc(var(--depth) * 1.1deg)) scale(calc(1 - var(--depth) * 0.025));
 }
-
-.testimonial-slides > li:last-child { scroll-snap-align: end; }
+.testimonial-deck > li:not([data-depth="0"]) { pointer-events: none; user-select: none; }
+html:not(.js) .testimonial-deck > li:not([data-depth="0"]) { display: none; }
+.testimonial-deck > li:is([data-depth="4"], [data-depth="5"]) { opacity: 0; }
+.testimonial-deck > li[data-depth="0"] {
+  transform: translateX(var(--drag-x, 0px)) rotate(var(--drag-rotation, 0deg));
+}
+.testimonial-deck figure {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+.testimonial-deck figure a { position: relative; z-index: 2; }
+.testimonial-card-open {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+html.js .testimonial-card-open { display: block; }
 .testimonial-controls { display: none; }
 html.js .testimonial-controls {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   align-items: center;
-  margin-top: 0.75rem;
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+.testimonial-controls button { min-width: 44px; padding-inline: 0.75rem; }
+.testimonial-view-all { gap: 0.5rem; }
+
+.testimonial-viewer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background: var(--surface);
+  color: var(--content);
+  overflow: auto;
+}
+.testimonial-viewer::backdrop { background: var(--surface); }
+.testimonial-viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.testimonial-viewer-toolbar > div { display: flex; gap: 0.6rem; }
+.testimonial-viewer > figure { max-width: 46rem; min-height: 16rem; margin: 10vh auto 0; }
+.testimonial-viewer-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+
+.footer-wordmark {
+  width: 100%;
+  margin-top: clamp(2rem, 6vw, 5rem);
+  color: var(--content);
+  font-size: clamp(1.75rem, 8.7vw, 8rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.075em;
+  text-align: center;
 }
 
-.testimonial-controls button { min-width: 44px; padding-inline: 0.75rem; }
+@keyframes footer-wordmark-enter {
+  from { clip-path: inset(100% 0 0); translate: 0 16%; opacity: 0.25; }
+  to { clip-path: inset(0); translate: none; opacity: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-wordmark {
+      animation: footer-wordmark-enter auto both var(--ease-out);
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .back-to-top:not([hidden]) svg { animation: back-to-top-breathe 3s ease-in-out infinite; }
   .back-to-top:hover svg, .back-to-top:focus-visible svg { animation-play-state: paused; }
 
-  html.js .testimonial-slides > li {
-    transform: scale(0.96);
-    transform-origin: center;
-    transition: transform 220ms ease-out;
-  }
-
-  html.js .testimonial-slides > li[data-current],
-  html.js .testimonial-slides > li:focus-within { transform: scale(1); }
+  .testimonial-deck > li { transition: transform 460ms cubic-bezier(0.2, 1.55, 0.45, 1), opacity 250ms ease; }
+  .testimonial-deck[data-dragging] > li[data-depth="0"] { transition: none; }
 
   @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
     .animated-disclosure::details-content {

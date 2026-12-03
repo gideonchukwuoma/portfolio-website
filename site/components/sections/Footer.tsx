@@ -35,8 +35,11 @@ export function Footer() {
           </ul>
         </nav>
         <p className="text-[0.9375rem] text-content-2">
-          © {year} {profile.name}. Built by Gideon with Next.js.
+          © {year} {profile.name}
         </p>
+      </div>
+      <div className="container-site">
+        <p className="footer-wordmark" aria-hidden="true">{profile.name}</p>
       </div>
     </footer>
   );

@@ -7,8 +7,7 @@ export type Profile = {
   headline: { before: string; emphasis: string; after: string }; // emphasis = the italic serif word(s)
   positioning: string;            // one sentence under the H1
   eyebrow: string;                // mono label above H1
-  location: string;               // "Enugu, Nigeria"
-  timezone: string;               // "WAT (UTC+1)"
+  location: string;               // Public location or remote-work label
   availability: string | Todo;    // hero status line; hide if Todo
   email: string;
   bookingUrl: string | null;

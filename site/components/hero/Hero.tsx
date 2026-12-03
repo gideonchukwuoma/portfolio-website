@@ -48,7 +48,7 @@ export function Hero() {
               </>
             ) : null}
             <span>
-              {profile.location}, {profile.timezone}
+              {profile.location}
             </span>
           </p>
         </div>

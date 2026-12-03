@@ -1037,3 +1037,70 @@ html[data-hidden] .float-shadow { animation-play-state: paused; }
     }
   }
 }
+
+@property --work-fan {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@keyframes work-fan-in {
+  from { --work-fan: 0; }
+  to { --work-fan: 1; }
+}
+
+@keyframes timeline-panel-enter {
+  from { translate: 0 1.1rem; scale: 0.975; }
+  to { translate: none; scale: 1; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .work-card .work-media {
+      perspective: 900px;
+      animation: work-fan-in linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 100%;
+    }
+
+    .work-card [data-work-device] {
+      --fan-side: 1;
+      transform: translate3d(
+          calc(var(--fan-side) * (1 - var(--work-fan)) * 21px),
+          calc((1 - var(--work-fan)) * 15px),
+          calc((1 - var(--work-fan)) * -36px)
+        )
+        rotateY(calc(var(--fan-side) * (1 - var(--work-fan)) * 16deg));
+    }
+
+    .work-card [data-work-device]:first-child { --fan-side: -1; }
+    .work-card [data-work-device]:nth-child(2):not(:last-child) { --fan-side: 0; }
+
+    :is(#experience, #education) .timeline-panel {
+      animation: timeline-panel-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 92%;
+    }
+  }
+}
+
+.work-grid-backdrop {
+  position: relative;
+  isolation: isolate;
+}
+
+.work-grid-backdrop::before {
+  --grid-fade: clamp(7rem, 22vw, 20rem);
+  --grid-line: color-mix(in srgb, var(--border) 14%, transparent);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-position: center top;
+  background-size: clamp(1.7rem, 4vw, 3.5rem) clamp(1.7rem, 4vw, 3.5rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--grid-fade), #000 calc(100% - var(--grid-fade)), transparent);
+}
