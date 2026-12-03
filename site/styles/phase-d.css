@@ -21,6 +21,7 @@ html[data-theme-reveal]::view-transition-new(root) {
   color: var(--accent);
   border-radius: 50%;
   padding: 0;
+  cursor: pointer;
 }
 
 .back-to-top:not([hidden]) { display: grid; place-items: center; }
