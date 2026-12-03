@@ -740,7 +740,6 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
   --portrait-overlap: clamp(4rem, 23vw, 7rem);
   position: relative;
   isolation: isolate;
-  overflow: clip;
   padding-block-start: calc(var(--portrait-height) - var(--portrait-overlap));
   padding-block-end: var(--section-y);
 }
@@ -753,17 +752,20 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
   width: min(70%, 1120px);
   height: var(--portrait-height);
   margin-inline: auto;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 59%, rgba(0, 0, 0, 0.7) 70%, rgba(0, 0, 0, 0.19) 89%, transparent 100%);
 }
 
 .about-portrait img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
+  width: min(100%, calc(var(--portrait-height) * 0.8));
+  height: auto;
+  margin-inline: auto;
+  transform: scale(1.09);
+  transform-origin: center top;
   filter: grayscale(1);
+  mask-image:
+    linear-gradient(to bottom, #000 50%, rgb(0 0 0 / 82%) 64%, rgb(0 0 0 / 22%) 83%, transparent 98%),
+    linear-gradient(to right, transparent, #000 11%, #000 89%, transparent);
+  mask-composite: intersect;
 }
 
 .about-copy {
