@@ -109,10 +109,12 @@ html.js .testimonial-controls {
 
 .footer-wordmark {
   width: 100%;
-  margin-top: clamp(2rem, 6vw, 5rem);
-  color: var(--content);
+  margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+  color: transparent;
+  -webkit-text-stroke: clamp(1.25px, 0.15vw, 2.4px) color-mix(in srgb, var(--content) 64%, transparent);
+  mask-image: linear-gradient(to bottom, #000 22%, rgb(0 0 0 / 75%) 50%, transparent 100%);
   font-size: clamp(1.75rem, 8.7vw, 8rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.075em;
   text-align: center;
@@ -135,6 +137,40 @@ html.js .testimonial-controls {
 @media (prefers-reduced-motion: no-preference) {
   .back-to-top:not([hidden]) svg { animation: back-to-top-breathe 3s ease-in-out infinite; }
   .back-to-top:hover svg, .back-to-top:focus-visible svg { animation-play-state: paused; }
+
+  @supports (transition-behavior: allow-discrete) {
+    .testimonial-viewer {
+      opacity: 0;
+      scale: 0.94;
+      transition:
+        scale 240ms cubic-bezier(0.4, 0, 0.65, 1),
+        opacity 210ms ease-in,
+        display 240ms allow-discrete,
+        overlay 240ms allow-discrete;
+    }
+
+    .testimonial-viewer[open] {
+      opacity: 1;
+      scale: 1;
+      transition-duration: 360ms, 240ms, 360ms, 360ms;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-out, linear, linear;
+    }
+
+    .testimonial-viewer:not([open]) { pointer-events: none; }
+
+    .testimonial-viewer::backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease, display 240ms allow-discrete, overlay 240ms allow-discrete;
+    }
+
+    .testimonial-viewer[open]::backdrop { opacity: 1; pointer-events: auto; }
+
+    @starting-style {
+      .testimonial-viewer[open] { opacity: 0; scale: 0.94; }
+      .testimonial-viewer[open]::backdrop { opacity: 0; }
+    }
+  }
 
   .testimonial-deck > li { transition: transform 460ms cubic-bezier(0.2, 1.55, 0.45, 1), opacity 250ms ease; }
   .testimonial-deck[data-dragging] > li[data-depth="0"] { transition: none; }
