@@ -730,12 +730,44 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
 @media (min-width: 768px) { .section-dark { margin-inline: 12px; border-radius: var(--radius-hero); } }
 :root[data-theme="dark"] .section-dark { background: var(--surface-raised); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .section-dark { background: var(--surface-raised); } }
-.headshot {
+.about-stage {
+  --portrait-height: clamp(17rem, 74vw, 29rem);
+  --portrait-overlap: clamp(4rem, 23vw, 7rem);
   position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-card);
+  isolation: isolate;
+  overflow: clip;
+  padding-block-start: calc(var(--portrait-height) - var(--portrait-overlap));
+  padding-block-end: var(--section-y);
+}
+
+.about-portrait {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 0;
+  inset-inline: 0;
+  width: min(70%, 1120px);
+  height: var(--portrait-height);
+  margin-inline: auto;
   overflow: hidden;
-  mask-image: linear-gradient(#000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 33%, rgba(0, 0, 0, 0.74) 54%, rgba(0, 0, 0, 0.2) 79%, transparent 100%);
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+
+.about-copy {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .about-stage {
+    --portrait-height: clamp(30rem, 57vw, 48rem);
+    --portrait-overlap: clamp(6rem, 15vw, 13rem);
+  }
 }
 
 .form-error { color: var(--negative); }
