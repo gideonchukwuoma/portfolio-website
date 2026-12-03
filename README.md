@@ -10,7 +10,7 @@ Personal portfolio of Gideon Chukwuoma, Mobile Engineer (Flutter) for Android an
 - Selected Work has five case studies covering Payecards, Benji, Green Wheels, AlatPayFlutter, and Wisperia. The full-width Wisperia card links to its offline-first architecture write-up, Google Play listing, and public GitHub repository.
 - Opening a case study starts at the top. Browser Back and Forward restore each history entry's scroll position, and **All work** returns to Selected Work.
 - Skills uses a responsive bento layout with project examples. More Work uses expandable rows, About blends the portrait into the section background, and featured testimonials support swipe and button navigation.
-- The site has a circular theme reveal, a back-to-top control with a scroll-progress ring, and desktop pointer effects. The skippable 3D intro plays once per browser session for about two seconds. Reduced motion bypasses the intro.
+- The site has a circular theme reveal, a back-to-top control with a scroll-progress ring, and desktop pointer effects. The skippable 3D intro plays on every full page load for about two seconds. Reduced motion bypasses the intro.
 - The Formspree contact form supports native submission without JavaScript. The footer includes GitHub, LinkedIn, email, AlatPayFlutter, and Wisperia, plus Google Developer Profile and Instagram from [Gideon's Linktree](https://linktr.ee/gideon.chukwuoma). WhatsApp is excluded to keep the phone number private.
 
 ## Stack
@@ -44,7 +44,7 @@ npm run lint
 
 From `site/`, start the production build with `npm run start -- --port 3100`. In a second terminal, install Playwright Chromium with `npx playwright install chromium` and run `node tests/scroll.mjs`. The check covers case-study entry, Back, Forward, and the All work anchor at desktop and mobile widths. Use `TEST_BASE_URL` for a different server or `CHROME_PATH` for an existing compatible Chromium executable.
 
-The reconstructed build scored 100 for performance and accessibility in a local mobile Lighthouse run. Desktop and mobile Chromium checks covered the intro, testimonials, and back-to-top control, with no WCAG A/AA violations reported by axe. The intro still delays first-visit access by about two seconds if the visitor lets it finish.
+The reconstructed build scored 100 for performance and accessibility in a local mobile Lighthouse run. Desktop and mobile Chromium checks covered the intro, testimonials, and back-to-top control, with no WCAG A/AA violations reported by axe. The intro still delays access after each full page load by about two seconds if the visitor lets it finish.
 
 ## Update screenshots
 
