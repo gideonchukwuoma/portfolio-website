@@ -3,11 +3,14 @@ import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
+import "@/styles/phase-d.css";
 import { profile } from "@/lib/content";
 import { siteTitle, siteUrl } from "@/lib/site";
 import { GlassNav } from "@/components/ui/GlassNav";
 import { Footer } from "@/components/sections/Footer";
 import { ClientRuntime } from "@/components/ClientRuntime";
+import { FirstVisitLoader } from "@/components/ui/FirstVisitLoader";
+import { ScrollTop } from "@/components/ui/ScrollTop";
 
 // Instrument Serif italic, self-hosted from @fontsource (no network font calls).
 const instrument = localFont({
@@ -54,7 +57,7 @@ const personLd = {
   "@type": "Person",
   name: profile.name,
   alternateName: profile.fullName,
-  jobTitle: "Flutter & Mobile Engineer",
+  jobTitle: profile.title,
   url: siteUrl,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Enugu", addressCountry: "NG" },
@@ -82,6 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <ClientRuntime />
+        <FirstVisitLoader />
+        <ScrollTop />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }}

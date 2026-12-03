@@ -27,6 +27,7 @@ const bodies: Record<CaseStudyMeta["slug"], () => Promise<MdxModule>> = {
   payecards: () => import("../content/work/payecards.mdx"),
   benji: () => import("../content/work/benji.mdx"),
   "green-wheels": () => import("../content/work/green-wheels.mdx"),
+  wisperia: () => import("../content/work/wisperia.mdx"),
   "alatpay-flutter": () => import("../content/work/alatpay-flutter.mdx"),
 };
 

@@ -13,7 +13,7 @@ export function Footer() {
       <div className="container-site flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
-            {profile.socials.map((s) => (
+            {[...profile.socials, ...profile.moreLinks].map((s) => (
               <li key={s.href}>
                 <a href={s.href} className="inline-flex min-h-11 items-center text-content-2 hover:text-content" rel="noopener me">
                   {s.label}

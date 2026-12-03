@@ -76,4 +76,27 @@ export const caseStudies: CaseStudyMeta[] = [
     cover: [],
     order: 4,
   },
+  {
+    slug: "wisperia",
+    title: "Wisperia",
+    headline: { before: "A daily quote, ", emphasis: "offline", after: "." },
+    summary: "An offline-first Flutter app for discovering, saving and sharing curated quotes.",
+    period: "Jun 2026 – Nov 2026",
+    role: "Solo developer",
+    stack: ["Flutter", "Riverpod", "GoRouter", "Isar", "Dio"],
+    platforms: ["Android", "iOS"],
+    links: [
+      { label: "Wisperia on Google Play", href: "https://play.google.com/store/apps/details?id=com.wisperia" },
+      { label: "Wisperia on GitHub", href: "https://github.com/gideonchukwuoma/wisperia" },
+    ],
+    cover: [
+      {
+        app: "wisperia",
+        id: "03_discover",
+        darkId: "03_discover_dark",
+        alt: "Wisperia Discover screen showing a searchable grid of quotes with category tags",
+      },
+    ],
+    order: 5,
+  },
 ];

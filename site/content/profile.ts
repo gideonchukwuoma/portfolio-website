@@ -3,9 +3,10 @@ import type { Profile } from "./types";
 export const profile: Profile = {
   name: "Gideon Chukwuoma",
   fullName: "Gideon Chimemerie Chukwuoma",
-  headline: { before: "Production fintech apps you can ", emphasis: "take apart", after: "." },
+  title: "Mobile Engineer (Flutter)",
+  headline: { before: "Production mobile apps you can ", emphasis: "take apart", after: "." },
   positioning:
-    "Flutter engineer shipping Android and iOS apps since 2020, for fintech, payments, delivery and mobility.",
+    "Flutter engineer shipping Android and iOS apps since 2020, across delivery, mobility, payments and consumer apps.",
   eyebrow: "Flutter · Android & iOS · Since 2020",
   location: "Enugu, Nigeria",
   timezone: "WAT (UTC+1)",
@@ -18,8 +19,12 @@ export const profile: Profile = {
     { label: "LinkedIn", href: "https://linkedin.com/in/gideonchukwuoma" },
     // X omitted until Gideon confirms the account is active (brief §2 Links)
   ],
+  moreLinks: [
+    { label: "AlatPayFlutter on pub.dev", href: "https://pub.dev/packages/alatpay_flutter" },
+    { label: "Wisperia on Google Play", href: "https://play.google.com/store/apps/details?id=com.wisperia" },
+  ],
   about: [
-    "I'm a Flutter engineer based in Enugu, Nigeria. I've been building Android and iOS apps since 2020, and most of my work has been in fintech, payments and delivery.",
+    "I'm a Flutter engineer based in Enugu, Nigeria. I've been building Android and iOS apps since 2020, across delivery, mobility and payments. I also built Wisperia, an offline-first daily quotes app.",
     "Today I build the Payecards and Payecards Business apps with Stacked (MVVM). Before that I built the UI for the four apps in the Benji delivery platform at BOMACH Group, and the Green Wheels rider and driver apps at Teranium.",
     "I like taking finished designs to production with the backend and design teams, reviewing code, and mentoring junior developers on architecture and state management. I also published AlatPayFlutter, an open-source payment SDK on pub.dev.",
   ],

@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { PointerRoot } from "@/lib/pointer";
 import { matches } from "@/lib/a11y";
+import { useScrollRestoration } from "@/lib/scroll-fx";
 
 function useVisibilityFlag() {
   useEffect(() => {
@@ -64,6 +65,7 @@ function useLenis() {
 
 export function ClientRuntime() {
   const pathname = usePathname();
+  useScrollRestoration(pathname);
   useVisibilityFlag();
   useObservers(pathname);
   useLenis();

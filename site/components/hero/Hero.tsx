@@ -15,7 +15,7 @@ export function Hero() {
     <PointerArea as="section" id="top" aria-labelledby="hero-title" className="hero">
       <div className="hero-field" aria-hidden="true" />
       <div className="container-site grid min-h-[min(100svh,960px)] items-center gap-12 pb-16 pt-[104px] lg:grid-cols-12 lg:gap-6 lg:pb-12 lg:pt-32">
-        <div className="lg:col-span-7">
+        <div className="hero-copy lg:col-span-7">
           <MonoLabel as="p">{profile.eyebrow}</MonoLabel>
           <h1 id="hero-title" className="t-h1 mt-6">
             <Headline headline={profile.headline} />

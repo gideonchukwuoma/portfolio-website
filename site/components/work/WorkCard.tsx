@@ -19,6 +19,8 @@ export function WorkCard({ study, className = "" }: { study: CaseStudyMeta; clas
           <h3 className="t-h3 mt-2">
             <Link
               href={`/work/${study.slug}`}
+              scroll={false}
+              data-cursor-label="Read case study"
               className="after:absolute after:inset-0 after:z-[3] after:rounded-[inherit] after:content-[''] focus-visible:outline-none"
             >
               {study.title}

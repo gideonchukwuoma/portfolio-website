@@ -1,0 +1,33 @@
+Wisperia is a Flutter app for finding and revisiting daily quotes. I built it independently and published it on Google Play.
+
+<Step n="01" title="Problem">
+
+I wanted readers to be able to open their daily quote, browse by topic and save their favorites even when they had no connection.
+
+</Step>
+
+<Step n="02" title="Role">
+
+I designed and built the app from its first Flutter scaffold through the Android release. I also built the iOS interface with platform-specific navigation and controls.
+
+</Step>
+
+<Step n="03" title="Architecture">
+
+Isar stores the curated quote collection locally. Riverpod manages feature and app state, and GoRouter handles navigation. The UI reads through view models and repositories, keeping the screens independent of the storage layer.
+
+</Step>
+
+<Step n="04" title="Decisions">
+
+The app seeds its quote database on first launch, so browsing, searching and favorites work offline. Discover supports search by quote or author, with filters for categories.
+
+Quote images are rendered on the device. Readers can choose a template and share a quote as an image.
+
+</Step>
+
+<Step n="05" title="Outcome">
+
+The Google Play release includes a daily quote, a calendar of previous quotes, a Discover grid and a saved favorites view.
+
+</Step>

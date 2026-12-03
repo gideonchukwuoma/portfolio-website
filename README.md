@@ -1,6 +1,6 @@
 # Gideon Chukwuoma — Portfolio
 
-Personal portfolio of Gideon Chukwuoma, Flutter mobile engineer (Android & iOS, fintech and payments).
+Personal portfolio of Gideon Chukwuoma, Mobile Engineer (Flutter) for Android and iOS.
 
 > The previous HTML/CSS site (2023) lives on the `master` branch. This `redesign` branch is the rebuild.
 
@@ -21,7 +21,7 @@ Next.js (App Router) · TypeScript (strict) · Tailwind CSS v4 · Motion · Leni
 ## Develop
 ```bash
 cd site
-npm install
+npm ci
 npm run dev        # http://localhost:3000
 npm run build      # production build (must pass with zero type errors)
 ```
@@ -37,3 +37,5 @@ npm run build      # production build (must pass with zero type errors)
 
 ## Environment
 `site/.env.production` holds public values: `NEXT_PUBLIC_FORMSPREE_ID` (contact form) and `NEXT_PUBLIC_SITE_URL`.
+
+The canonical URL defaults to `https://gideonchukwuoma.com`. Preview `redesign` on Vercel before merging into `master`. The resume link appears when `site/public/resume.pdf` exists.

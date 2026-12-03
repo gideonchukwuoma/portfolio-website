@@ -1,0 +1,86 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+
+const entryField = "__portfolioScrollEntry";
+let entrySequence = 0;
+
+function entryKey() {
+  const state = window.history.state;
+  const existing: string | undefined = state?.[entryField];
+  if (existing) return existing;
+  const key = crypto.randomUUID?.() ?? `${Date.now()}-${++entrySequence}`;
+  window.history.replaceState({ ...state, [entryField]: key }, "");
+  return key;
+}
+
+function scrollToDestination(position?: number) {
+  if (position !== undefined) {
+    window.scrollTo({ top: position, behavior: "instant" });
+    return;
+  }
+  const hash = window.location.hash.slice(1);
+  let id = hash;
+  try {
+    id = decodeURIComponent(hash);
+  } catch {
+    // A literal percent character can occur in a manually entered hash.
+  }
+  const anchor = hash ? document.getElementById(id) : null;
+  if (anchor) anchor.scrollIntoView({ behavior: "instant" });
+  else window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/** Keep a distinct position for each history entry, including repeated visits to the same route. */
+export function useScrollRestoration(pathname: string) {
+  const positions = useRef(new Map<string, number>());
+  const renderedPath = useRef<string>(null);
+  const activeEntry = useRef<string>(null);
+  const popFrame = useRef(0);
+
+  useLayoutEffect(() => {
+    const mode = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    const remember = () => {
+      if (location.pathname !== renderedPath.current) return;
+      const key = entryKey();
+      activeEntry.current = key;
+      positions.current.set(key, window.scrollY);
+    };
+    const beforeNavigate = () => {
+      if (activeEntry.current) positions.current.set(activeEntry.current, window.scrollY);
+    };
+    const onPopState = () => {
+      beforeNavigate();
+      cancelAnimationFrame(popFrame.current);
+      if (location.pathname !== renderedPath.current) return;
+      popFrame.current = requestAnimationFrame(() => {
+        const key = entryKey();
+        activeEntry.current = key;
+        scrollToDestination(positions.current.get(key));
+      });
+    };
+    window.addEventListener("scroll", remember, { passive: true });
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("pointerdown", remember, { capture: true, passive: true });
+    window.addEventListener("keydown", remember, { capture: true });
+    return () => {
+      history.scrollRestoration = mode;
+      cancelAnimationFrame(popFrame.current);
+      window.removeEventListener("scroll", remember);
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("pointerdown", remember, true);
+      window.removeEventListener("keydown", remember, true);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (renderedPath.current === pathname) return;
+    const firstRender = renderedPath.current === null;
+    const key = entryKey();
+    renderedPath.current = pathname;
+    activeEntry.current = key;
+    if (!firstRender) scrollToDestination(positions.current.get(key));
+    positions.current.set(key, window.scrollY);
+  }, [pathname]);
+}

@@ -1,0 +1,100 @@
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: theme-reveal 460ms ease-out both;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-reveal-origin)); }
+  to { clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-origin)); }
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: max(1.25rem, env(safe-area-inset-left));
+  z-index: 40;
+  color: var(--accent);
+  border-radius: 50%;
+  padding: 0;
+}
+
+.back-to-top:not([hidden]) { display: grid; place-items: center; }
+.back-to-top-track { opacity: 0.2; }
+.back-to-top-progress {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--scroll-progress, 0));
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.testimonial-slides {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85%, 42rem);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  overflow-x: auto;
+  padding-block: 4px 0.75rem;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+
+.testimonial-slides > li {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.testimonial-slides > li:last-child { scroll-snap-align: end; }
+.testimonial-controls { display: none; }
+html.js .testimonial-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.testimonial-controls button { min-width: 44px; padding-inline: 0.75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top:not([hidden]) svg { animation: back-to-top-breathe 3s ease-in-out infinite; }
+  .back-to-top:hover svg, .back-to-top:focus-visible svg { animation-play-state: paused; }
+
+  html.js .testimonial-slides > li {
+    transform: scale(0.96);
+    transform-origin: center;
+    transition: transform 220ms ease-out;
+  }
+
+  html.js .testimonial-slides > li[data-current],
+  html.js .testimonial-slides > li:focus-within { transform: scale(1); }
+
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+    .animated-disclosure::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      interpolate-size: allow-keywords;
+      transition: block-size 240ms ease, opacity 180ms ease, content-visibility 240ms allow-discrete;
+    }
+
+    .animated-disclosure[open]::details-content { block-size: auto; opacity: 1; }
+  }
+
+  @supports not (selector(details::details-content) and (interpolate-size: allow-keywords)) {
+    .animated-disclosure[open] > :not(summary) { animation: disclosure-enter 240ms ease-out both; }
+  }
+
+  @keyframes back-to-top-breathe {
+    50% { transform: scale(0.92); }
+  }
+
+  @keyframes disclosure-enter {
+    from { opacity: 0; transform: translateY(-0.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

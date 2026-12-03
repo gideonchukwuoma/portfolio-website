@@ -13,7 +13,7 @@
  * paused while the tab is hidden, and elements off-screen are skipped (IntersectionObserver).
  * No layout reads happen in the move handler; rects are read once per frame, before any writes.
  */
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 type Options = { magnetic?: boolean };
 type Entry = { el: HTMLElement; magnetic: boolean; visible: boolean; touched: boolean };
@@ -28,6 +28,8 @@ let raf = 0;
 let listening = false;
 let started = false;
 let io: IntersectionObserver | null = null;
+let cursor: HTMLDivElement | null = null;
+let cursorLabel = "";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -58,6 +60,16 @@ function frame() {
   root.setProperty("--mx", (px / window.innerWidth).toFixed(4));
   root.setProperty("--my", (py / window.innerHeight).toFixed(4));
 
+  if (cursor) {
+    if (cursor.textContent !== cursorLabel) cursor.textContent = cursorLabel;
+    cursor.hidden = !cursorLabel;
+    if (cursorLabel) {
+      const left = px + 160 > window.innerWidth ? px - 152 : px + 16;
+      const top = py + 56 > window.innerHeight ? py - 48 : py + 18;
+      cursor.style.transform = `translate3d(${Math.max(4, left)}px, ${Math.max(4, top)}px, 0)`;
+    }
+  }
+
   // Read phase.
   const work: { e: Entry; r: DOMRect }[] = [];
   entries.forEach((e) => {
@@ -87,7 +99,14 @@ function frame() {
 }
 
 function onMove(ev: PointerEvent) {
-  if (ev.pointerType === "touch") return;
+  cursorLabel =
+    ev.pointerType === "mouse" && ev.target instanceof Element
+      ? ev.target.closest<HTMLElement>("[data-cursor-label]")?.dataset.cursorLabel ?? ""
+      : "";
+  if (ev.pointerType === "touch") {
+    if (cursor) cursor.hidden = true;
+    return;
+  }
   px = ev.clientX;
   py = ev.clientY;
   if (!raf) raf = requestAnimationFrame(frame);
@@ -95,6 +114,8 @@ function onMove(ev: PointerEvent) {
 
 function onLeave() {
   px = -1;
+  cursorLabel = "";
+  if (cursor) cursor.hidden = true;
   entries.forEach(resetEntry);
 }
 
@@ -103,6 +124,7 @@ function attach() {
   listening = true;
   window.addEventListener("pointermove", onMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", onLeave);
+  window.addEventListener("scroll", onLeave, { passive: true });
 }
 
 function detach() {
@@ -110,6 +132,8 @@ function detach() {
   listening = false;
   window.removeEventListener("pointermove", onMove);
   document.documentElement.removeEventListener("pointerleave", onLeave);
+  window.removeEventListener("scroll", onLeave);
+  onLeave();
   if (raf) cancelAnimationFrame(raf);
   raf = 0;
   const root = document.documentElement.style;
@@ -171,6 +195,11 @@ export function usePointerLight(ref: RefObject<HTMLElement | null>, opts: Option
 
 /** Mount once (layout) so --mx/--my run even on pages with no registered elements. */
 export function PointerRoot() {
-  useEffect(() => startPointer(), []);
-  return null;
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    cursor = ref.current;
+    startPointer();
+    return () => { cursor = null; };
+  }, []);
+  return <div ref={ref} className="cursor-label" aria-hidden="true" hidden />;
 }

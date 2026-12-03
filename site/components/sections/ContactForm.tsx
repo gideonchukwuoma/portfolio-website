@@ -106,7 +106,6 @@ export function ContactForm({ formId, email }: { formId: string; email: string }
       onSubmit={onSubmit}
       noValidate
       className="space-y-3"
-      aria-describedby={`${uid}-what`}
     >
       {field("name", "Name", "input", "text", "name")}
       {field("email", "Email", "input", "email", "email")}
@@ -118,9 +117,6 @@ export function ContactForm({ formId, email }: { formId: string; email: string }
           <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <p id={`${uid}-what`} className="text-[0.9375rem] text-content-2">
-        Sending delivers your name, email and message to Gideon&apos;s inbox through Formspree, a form service.
-      </p>
       {status === "error" ? (
         <p role="alert" className="form-error">
           The message didn&apos;t send. Check your connection and try again, or email {email} directly.
