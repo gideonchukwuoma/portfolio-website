@@ -9,9 +9,9 @@ const hasResume = fs.existsSync(path.join(process.cwd(), "public", "resume.pdf")
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-hairline py-12 pb-28 md:pb-12">
+    <footer className="site-footer border-t border-hairline py-12 pb-28 md:pb-12">
       <div className="container-site">
-        <p className="footer-wordmark" aria-hidden="true">{profile.name}</p>
+        <p className="footer-wordmark" data-name={profile.name} aria-hidden="true">{profile.name}</p>
       </div>
       <div className="container-site flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <nav aria-label="Footer">

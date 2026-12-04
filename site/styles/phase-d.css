@@ -108,21 +108,40 @@ html.js .testimonial-controls {
 .testimonial-viewer-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 
 .footer-wordmark {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
   color: transparent;
-  -webkit-text-stroke: clamp(1.25px, 0.15vw, 2.4px) color-mix(in srgb, var(--content) 64%, transparent);
+  -webkit-text-stroke: clamp(1.6px, 0.19vw, 3px) color-mix(in srgb, var(--content) 64%, transparent);
   mask-image: linear-gradient(to bottom, #000 22%, rgb(0 0 0 / 75%) 50%, transparent 100%);
   font-size: clamp(1.75rem, 8.7vw, 8rem);
-  font-weight: 800;
-  line-height: 1.03;
-  letter-spacing: -0.075em;
+  font-weight: 900;
+  line-height: 1.17;
+  letter-spacing: -0.083em;
+  scale: 1 1.13;
+  transform-origin: center bottom;
   text-align: center;
 }
 
+.footer-wordmark::before {
+  content: attr(data-name);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  translate: 0 clamp(2px, 0.4vw, 6px);
+  -webkit-text-stroke-color: color-mix(in srgb, var(--content) 23%, transparent);
+}
+
 @keyframes footer-wordmark-enter {
-  from { clip-path: inset(100% 0 0); translate: 0 16%; opacity: 0.25; }
-  to { clip-path: inset(0); translate: none; opacity: 1; }
+  from {
+    opacity: 0.28;
+    transform: perspective(750px) translateY(26%) rotateX(49deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(750px) translateY(0) rotateX(0deg);
+  }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

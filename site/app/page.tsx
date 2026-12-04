@@ -42,10 +42,10 @@ export default function Home() {
         <Skills />
         <Certifications />
         <Projects />
+        <About />
+        <Testimonials />
+        <Contact />
       </div>
-      <About />
-      <Testimonials />
-      <Contact />
       <FloatingContact email={profile.email} />
     </>
   );
