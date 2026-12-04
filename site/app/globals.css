@@ -1132,14 +1132,18 @@ html[data-hidden] .float-shadow { animation-play-state: paused; }
   }
 }
 
-.work-grid-backdrop {
+.work-grid-backdrop,
+main:has(.work-grid-backdrop) + .site-footer {
   position: relative;
   isolation: isolate;
 }
 
-.work-grid-backdrop::before {
+.work-grid-backdrop::before,
+.work-grid-backdrop :is(.about-stage, .contact-stage)::after,
+main:has(.work-grid-backdrop) + .site-footer::before {
   --grid-fade: clamp(7rem, 22vw, 20rem);
   --grid-line: color-mix(in srgb, var(--border) 14%, transparent);
+  --grid-size: clamp(1.7rem, 4vw, 3.5rem);
   content: "";
   position: absolute;
   z-index: -1;
@@ -1149,6 +1153,23 @@ html[data-hidden] .float-shadow { animation-play-state: paused; }
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-position: center top;
-  background-size: clamp(1.7rem, 4vw, 3.5rem) clamp(1.7rem, 4vw, 3.5rem);
-  mask-image: linear-gradient(to bottom, transparent, #000 var(--grid-fade), #000 calc(100% - var(--grid-fade)), transparent);
+  background-size: var(--grid-size) var(--grid-size);
+  background-attachment: fixed;
+}
+
+.work-grid-backdrop::before {
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--grid-fade));
+}
+
+.work-grid-backdrop :is(.about-stage, .contact-stage)::after {
+  z-index: -2;
+  border-radius: inherit;
+}
+
+.work-grid-backdrop .about-stage::after {
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 28%), #000 var(--grid-fade));
+}
+
+main:has(.work-grid-backdrop) + .site-footer::before {
+  mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 35%) 59%, transparent 100%);
 }
