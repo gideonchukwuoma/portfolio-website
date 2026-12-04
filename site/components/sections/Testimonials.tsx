@@ -39,7 +39,7 @@ export function Testimonials() {
   if (!testimonials.length) return null;
   const ordered = [...testimonials].sort((first, second) => Number(second.featured) - Number(first.featured));
   return (
-    <Section id="testimonials" title="What people say">
+    <Section id="testimonials" className="testimonial-grid-backdrop" title="What people say">
       <TestimonialStack cards={ordered.map((t) => ({
         name: t.name,
         card: <Card t={t} />,
