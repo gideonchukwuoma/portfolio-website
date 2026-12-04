@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function About() {
+  const [firstName, ...surname] = profile.name.split(" ");
   return (
     <section id="about" aria-labelledby="about-title" data-theme="dark" className="section-dark about-stage">
       <div className="about-portrait">
@@ -19,7 +20,10 @@ export function About() {
           <Reveal>
             <header className="about-identity">
               <p className="t-mono text-content-2">About</p>
-              <h2 id="about-title">{profile.name}</h2>
+              <h2 id="about-title" aria-label={profile.name}>
+                <span aria-hidden="true">{firstName}</span>{" "}
+                <span aria-hidden="true">{surname.join(" ")}</span>
+              </h2>
               <p className="t-lead text-content-2">{profile.title}</p>
             </header>
             <div className="mt-9 space-y-4 text-content-2">

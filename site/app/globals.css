@@ -803,8 +803,8 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
 }
 
 @keyframes about-portrait-recede {
-  from { opacity: 1; translate: none; }
-  to { opacity: 0.08; translate: 0 -2.5rem; }
+  from { opacity: 1; translate: none; scale: 1; }
+  to { opacity: 0.08; translate: 0 -5rem; scale: 1.07; }
 }
 
 @supports (animation-timeline: view()) {
@@ -1158,4 +1158,57 @@ main:has(.work-grid-backdrop) + .site-footer::before {
 
 main:has(.work-grid-backdrop) + .site-footer::before {
   mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 35%) 59%, transparent 100%);
+}
+
+.nav-roll { display: inline-flex; line-height: 1.2; }
+.nav-roll-letter { display: inline-block; block-size: 1.2em; overflow: clip; }
+.nav-roll-track { display: grid; }
+.nav-roll-track > span { display: block; }
+
+.about-identity h2 > span { display: block; }
+
+@keyframes navbar-lift {
+  from { transform: perspective(900px) translate3d(0, 0, 0) scale(1); }
+  to { transform: perspective(900px) translate3d(0, -2px, var(--nav-lift-depth)) scale(var(--nav-lift-scale)); }
+}
+
+@keyframes about-name-drift {
+  from { translate: 0 var(--about-line-start); }
+  to { translate: 0 var(--about-line-end); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-roll-track {
+    transition: translate 340ms var(--ease-out);
+    transition-delay: calc(var(--roll-index) * 12ms);
+  }
+  :is(a, button):focus-visible .nav-roll-track { translate: 0 -50%; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .nav-roll-track { translate: 0 -50%; }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-depth {
+      --nav-lift-depth: 8px;
+      --nav-lift-scale: 1.012;
+      animation: navbar-lift auto var(--ease-out) both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 360px;
+    }
+
+    .about-identity h2 > span {
+      animation: about-name-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 5% exit 75%;
+    }
+    .about-identity h2 > span:first-child { --about-line-start: 1.6rem; --about-line-end: -2.6rem; }
+    .about-identity h2 > span:last-child { --about-line-start: 0.5rem; --about-line-end: -0.9rem; }
+  }
+
+  @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+    .nav-depth { --nav-lift-depth: 18px; --nav-lift-scale: 1.025; }
+  }
 }

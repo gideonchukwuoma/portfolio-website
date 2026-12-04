@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { usePointerLight } from "@/lib/pointer";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -26,9 +26,26 @@ const index = [
 ];
 const ALWAYS = new Set(["work", "experience", "about", "contact"]);
 
+function RollingLabel({ text }: { text: string }) {
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span className="nav-roll" aria-hidden="true">
+        {Array.from(text, (letter, index) => (
+          <span key={index} className="nav-roll-letter" style={{ "--roll-index": index } as CSSProperties}>
+            <span className="nav-roll-track">
+              <span>{letter === " " ? "\u00a0" : letter}</span>
+              <span>{letter === " " ? "\u00a0" : letter}</span>
+            </span>
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
 export function GlassNav({ email, name }: { email: string; name: string }) {
   const pathname = usePathname();
-  const [condensed, setCondensed] = useState(false);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
   const [available, setAvailable] = useState<Set<string> | null>(null);
@@ -36,21 +53,6 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   usePointerLight(pill);
-
-  // Condense past 80px (SPEC §2). rAF-throttled, height changes via padding only.
-  useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        setCondensed(window.scrollY > 80);
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Current section for aria-current (home only).
   useEffect(() => {
@@ -104,12 +106,10 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
     <header className="no-print pointer-events-none fixed inset-x-3 top-2 z-[var(--z-nav)] flex justify-center md:inset-x-4 md:top-4">
       <div
         ref={pill}
-        className={`glass glass-specular pointer-events-auto flex w-full max-w-[1200px] items-center justify-between gap-2 rounded-full pl-5 pr-1.5 transition-[padding] duration-[var(--dur-base)] ease-[var(--ease-out)] motion-reduce:transition-none ${
-          condensed ? "py-1" : "py-1 md:py-2"
-        }`}
+        className="nav-depth glass glass-specular pointer-events-auto flex w-full max-w-[1200px] items-center justify-between gap-2 rounded-full py-1 pl-5 pr-1.5 md:py-2"
       >
         <Link href="/" className="flex min-h-11 items-center whitespace-nowrap text-base font-semibold tracking-tight">
-          {name}
+          <RollingLabel text={name} />
         </Link>
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-1">
@@ -120,7 +120,7 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
                   aria-current={current === l.id ? "true" : undefined}
                   className="nav-link inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-content"
                 >
-                  {l.label}
+                  <RollingLabel text={l.label} />
                 </Link>
               </li>
             ))}
@@ -129,7 +129,7 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <a href={`mailto:${email}`} className="btn btn-primary btn-pill hidden !min-h-11 px-5 md:inline-flex">
-            Email me
+            <RollingLabel text="Email me" />
           </a>
           <button
             ref={opener}
@@ -140,7 +140,7 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
             aria-controls="site-menu"
             className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full px-3 font-medium md:hidden"
           >
-            Menu
+            <RollingLabel text="Menu" />
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
               <path d="M4 8h16M4 16h16" />
             </svg>
@@ -175,7 +175,7 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
         <div className="flex h-[68px] items-center justify-between pl-8 pr-4">
           <span className="font-semibold">{name}</span>
           <button type="button" onClick={closeMenu} className="inline-flex min-h-11 min-w-11 items-center rounded-full px-3 font-medium" autoFocus>
-            Close
+            <RollingLabel text="Close" />
           </button>
         </div>
         <nav aria-label="Site index" className="flex-1 overflow-y-auto px-[var(--gutter)] pb-10 pt-4">
@@ -183,13 +183,13 @@ export function GlassNav({ email, name }: { email: string; name: string }) {
             {items.map((l) => (
               <li key={l.id} className="border-b border-hairline">
                 <Link href={href(l.id)} className="t-h2 flex min-h-16 items-center">
-                  {l.label}
+                  <RollingLabel text={l.label} />
                 </Link>
               </li>
             ))}
           </ul>
           <a href={`mailto:${email}`} className="btn btn-primary mt-10 w-full">
-            Email me
+            <RollingLabel text="Email me" />
           </a>
         </nav>
       </dialog>
