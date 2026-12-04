@@ -1,7 +1,19 @@
+import Link from "next/link";
 import { skills } from "@/lib/content";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Skills.module.css";
+
+const projectLinks: Record<string, string> = {
+  Payecards: "/work/payecards",
+  Benji: "/work/benji",
+  "Green Wheels": "/work/green-wheels",
+  AlatPayFlutter: "/work/alatpay-flutter",
+  Wisperia: "/work/wisperia",
+  "Wisperia (Google Play)": "/work/wisperia",
+  Suitess: "#projects",
+  "This portfolio": "#top",
+};
 
 export function Skills() {
   return (
@@ -25,8 +37,21 @@ export function Skills() {
               <ul className={styles.items}>
                 {items.map(({ name, usedIn }) => (
                   <li key={name}>
-                    <span className="font-medium">{name}</span>
-                    {usedIn?.length ? <span className="block t-small text-content-2">{usedIn.join(" · ")}</span> : null}
+                    {usedIn?.length ? (
+                      <details className={styles.evidence}>
+                        <summary>{name}</summary>
+                        <ul aria-label={`Projects using ${name}`}>
+                          {usedIn.map((project) => {
+                            const href = projectLinks[project];
+                            return (
+                              <li key={project}>
+                                {href ? <Link href={href} scroll={href.startsWith("#")} className="link">{project}</Link> : project}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </details>
+                    ) : <span className="font-medium">{name}</span>}
                   </li>
                 ))}
               </ul>

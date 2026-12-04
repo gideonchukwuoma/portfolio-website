@@ -89,3 +89,21 @@
   .card:hover .illustration span:first-child, .card:focus-within .illustration span:first-child { translate: -0.25rem 0.3rem; }
   .card:hover .illustration span:last-child, .card:focus-within .illustration span:last-child { translate: 0.25rem -0.3rem; }
 }
+
+.evidence summary {
+  display: block;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--content);
+  list-style: none;
+}
+
+.evidence summary::-webkit-details-marker { display: none; }
+.evidence summary::after { content: "+" / ""; margin-inline-start: 0.5em; color: var(--accent); }
+.evidence[open] summary { border-color: var(--accent); background: var(--accent-soft); }
+.evidence[open] summary::after { content: "−" / ""; }
+.evidence ul { margin-top: 0.5rem; padding-inline-start: 0.75rem; }
+.evidence a { display: inline-block; padding-block: 0.38rem; }

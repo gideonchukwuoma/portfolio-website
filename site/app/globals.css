@@ -803,8 +803,8 @@ html.js [data-reveal][data-shown] { opacity: 1; transform: none; }
 }
 
 @keyframes about-portrait-recede {
-  from { opacity: 1; translate: none; }
-  to { opacity: 0.08; translate: 0 -2.5rem; }
+  from { opacity: 1; translate: none; scale: 1; }
+  to { opacity: 0.08; translate: 0 -5rem; scale: 1.07; }
 }
 
 @supports (animation-timeline: view()) {
@@ -1119,15 +1119,15 @@ html[data-hidden] .float-shadow { animation-play-state: paused; }
 }
 
 .work-grid-backdrop,
+.testimonial-grid-backdrop,
 main:has(.work-grid-backdrop) + .site-footer {
   position: relative;
   isolation: isolate;
 }
 
 .work-grid-backdrop::before,
-.work-grid-backdrop :is(.about-stage, .contact-stage)::after,
+.testimonial-grid-backdrop::before,
 main:has(.work-grid-backdrop) + .site-footer::before {
-  --grid-fade: clamp(7rem, 22vw, 20rem);
   --grid-line: color-mix(in srgb, var(--border) 14%, transparent);
   --grid-size: clamp(1.7rem, 4vw, 3.5rem);
   content: "";
@@ -1140,22 +1140,71 @@ main:has(.work-grid-backdrop) + .site-footer::before {
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-position: center top;
   background-size: var(--grid-size) var(--grid-size);
-  background-attachment: fixed;
 }
 
 .work-grid-backdrop::before {
-  mask-image: linear-gradient(to bottom, transparent, #000 var(--grid-fade));
+  --grid-fade: clamp(7rem, 22vw, 20rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--grid-fade), #000 calc(100% - var(--grid-fade)), transparent);
 }
 
-.work-grid-backdrop :is(.about-stage, .contact-stage)::after {
-  z-index: -2;
-  border-radius: inherit;
-}
-
-.work-grid-backdrop .about-stage::after {
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 28%), #000 var(--grid-fade));
+.testimonial-grid-backdrop::before {
+  --grid-line: color-mix(in srgb, var(--border) 8%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 65%, transparent);
 }
 
 main:has(.work-grid-backdrop) + .site-footer::before {
-  mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 35%) 59%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent, #000 32%, rgb(0 0 0 / 63%) 60%, transparent);
+}
+
+.nav-roll { display: inline-flex; line-height: 1.2; }
+.nav-roll-letter { display: inline-block; block-size: 1.2em; overflow: clip; }
+.nav-roll-track { display: grid; }
+.nav-roll-track > span { display: block; }
+
+.about-identity h2 > span { display: block; }
+
+@keyframes navbar-lift {
+  from { transform: perspective(900px) translate3d(0, 0, 0) scale(1); }
+  to { transform: perspective(900px) translate3d(0, -2px, var(--nav-lift-depth)) scale(var(--nav-lift-scale)); }
+}
+
+@keyframes about-name-drift {
+  from { translate: 0 var(--about-line-start); }
+  to { translate: 0 var(--about-line-end); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-roll-track {
+    transition: translate 340ms var(--ease-out);
+    transition-delay: calc(var(--roll-index) * 12ms);
+  }
+  :is(a, button):focus-visible .nav-roll-track { translate: 0 -50%; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):hover .nav-roll-track { translate: 0 -50%; }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-depth {
+      --nav-lift-depth: 8px;
+      --nav-lift-scale: 1.012;
+      animation: navbar-lift auto var(--ease-out) both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 360px;
+    }
+
+    .about-identity h2 > span {
+      animation: about-name-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 5% exit 75%;
+    }
+    .about-identity h2 > span:first-child { --about-line-start: 1.6rem; --about-line-end: -2.6rem; }
+    .about-identity h2 > span:last-child { --about-line-start: 0.5rem; --about-line-end: -0.9rem; }
+  }
+
+  @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+    .nav-depth { --nav-lift-depth: 18px; --nav-lift-scale: 1.025; }
+  }
 }
