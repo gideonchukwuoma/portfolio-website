@@ -9,7 +9,6 @@ import { siteTitle, siteUrl } from "@/lib/site";
 import { GlassNav } from "@/components/ui/GlassNav";
 import { Footer } from "@/components/sections/Footer";
 import { ClientRuntime } from "@/components/ClientRuntime";
-import { PortfolioIntro } from "@/components/ui/PortfolioIntro";
 import { ScrollTop } from "@/components/ui/ScrollTop";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -86,7 +85,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <ClientRuntime />
-        <PortfolioIntro />
         <ScrollTop />
         <Analytics />
         <script
