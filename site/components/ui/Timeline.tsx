@@ -53,7 +53,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
               {it.meta ? <p className="t-small mt-1 text-content-2">{it.meta}</p> : null}
               {it.body ? <p className="mt-3 max-w-[60ch]">{it.body}</p> : null}
               {it.link ? (
-                <Link href={it.link.href} scroll={false} data-cursor-label="Read case study" className="link mt-2 inline-flex min-h-11 items-center gap-2 font-medium no-underline hover:underline">
+                <Link href={it.link.href} scroll={false} className="link mt-2 inline-flex min-h-11 items-center gap-2 font-medium no-underline hover:underline">
                   {it.link.label}
                   {it.link.srSuffix ? <span className="sr-only">{it.link.srSuffix}</span> : null}
                   <span aria-hidden="true">→</span>

@@ -4,13 +4,12 @@ import { useId, useRef, useState, type CSSProperties, type PointerEvent, type Re
 import { flushSync } from "react-dom";
 
 type TestimonialCard = { name: string; card: ReactNode; text: string };
-type Viewer = "all" | number | null;
+type Viewer = "all" | null;
 
 export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const gesture = useRef<{ pointer: number; x: number; y: number } | null>(null);
-  const suppressClick = useRef(false);
   const [active, setActive] = useState(0);
   const [viewer, setViewer] = useState<Viewer>(null);
 
@@ -28,7 +27,6 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
 
   function start(event: PointerEvent<HTMLUListElement>) {
     if (!event.isPrimary || event.button !== 0) return;
-    suppressClick.current = false;
     gesture.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY };
   }
 
@@ -56,7 +54,6 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (Math.abs(dx) < 14 || Math.abs(dx) <= Math.abs(dy)) return;
-    suppressClick.current = true;
     if (Math.abs(dx) >= 48) cycle(dx < 0 ? 1 : -1);
   }
 
@@ -89,11 +86,6 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
           return (
             <li key={name} inert={depth > 0} aria-hidden={depth > 0 || undefined} data-depth={depth} style={{ "--depth": depth } as CSSProperties}>
               {card}
-              <button type="button" className="testimonial-card-open" aria-label={`Read testimonial by ${name}`}
-                onClick={(event) => {
-                  if (event.detail === 0 || !suppressClick.current) openViewer(index);
-                }}
-              />
             </li>
           );
         })}
@@ -116,17 +108,15 @@ export function TestimonialStack({ cards }: { cards: TestimonialCard[] }) {
         {viewer !== null ? (
           <>
             <div className="testimonial-viewer-toolbar">
-              <h3 className="t-h3" id={`${id}-title`}>{viewer === "all" ? "All testimonials" : "Testimonial"}</h3>
+              <h3 className="t-h3" id={`${id}-title`}>All testimonials</h3>
               <div>
-                {viewer === "all" ? <button type="button" className="btn btn-secondary" onClick={saveAll}>Save all</button> : null}
+                <button type="button" className="btn btn-secondary" onClick={saveAll}>Save all</button>
                 <form method="dialog"><button className="btn btn-secondary">Close</button></form>
               </div>
             </div>
-            {viewer === "all" ? (
-              <ul className="testimonial-viewer-grid">
-                {cards.map(({ name, card }) => <li key={name}>{card}</li>)}
-              </ul>
-            ) : cards[viewer]?.card}
+            <ul className="testimonial-viewer-grid">
+              {cards.map(({ name, card }) => <li key={name}>{card}</li>)}
+            </ul>
           </>
         ) : null}
       </dialog>

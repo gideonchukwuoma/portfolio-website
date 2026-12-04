@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import styles from "./PortfolioIntro.module.css";
 
 const INTRO_DURATION = 2000;
+// Tablets (iPad mini is 744px) and larger. Phones and folded/unfolded foldables skip it.
+const LARGE_SCREEN = "(min-width: 744px)";
 
 export function PortfolioIntro() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -21,7 +23,7 @@ export function PortfolioIntro() {
       window.dispatchEvent(new Event("loader:done"));
     };
 
-    if (motion.matches || typeof dialog.showModal !== "function") {
+    if (motion.matches || !window.matchMedia(LARGE_SCREEN).matches || typeof dialog.showModal !== "function") {
       finish();
       return;
     }
@@ -52,9 +54,6 @@ export function PortfolioIntro() {
           <span className={styles.layer} />
         </div>
       </div>
-      <form method="dialog">
-        <button type="submit" className="btn btn-secondary">Skip intro</button>
-      </form>
     </dialog>
   );
 }
