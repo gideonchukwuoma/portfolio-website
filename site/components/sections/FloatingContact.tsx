@@ -24,7 +24,7 @@ export function FloatingContact({ email }: { email: string }) {
   return (
     <a
       href={`mailto:${email}`}
-      className={`glass fixed bottom-5 right-5 z-40 inline-flex min-h-12 items-center rounded-full px-5 font-semibold transition-[opacity,translate] duration-300 motion-reduce:transition-none md:hidden ${
+      className={`glass fixed bottom-5 right-[4.75rem] z-40 inline-flex min-h-12 items-center rounded-full px-5 font-semibold transition-[opacity,translate] duration-300 motion-reduce:transition-none md:hidden ${
         show ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
       aria-hidden={!show}

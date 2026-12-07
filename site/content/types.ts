@@ -11,6 +11,7 @@ export type Profile = {
   availability: string | Todo;    // hero status line; hide if Todo
   email: string;
   bookingUrl: string | null;
+  maltUrl?: string;               // floating "Buy me a malt" tip link
   resumeHref: string;             // "/resume"
   socials: Link[];
   moreLinks: Link[];
