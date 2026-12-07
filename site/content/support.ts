@@ -25,6 +25,7 @@ export type Support = {
   blurb: string;
   bank: { text: string; subject: string };
   crypto: CryptoWallet[];
+  paypal: { email: string } | null;
   card: CardLink | null;
 };
 
@@ -40,5 +41,6 @@ export const support: Support = {
     { coin: "USDT", network: "TRON (TRC-20)", address: "TAZvqFngDQ4mMYvxfsrMvEwc62hPyba7Vk" },
     { coin: "BTC", network: "Bitcoin", address: "1GV7G3mrCkttuU3RHj45Ek8RrmfEUV6sZN" },
   ],
+  paypal: { email: "egideonchuks@gmail.com" },
   card: null, // Stripe removed (Dec 7). Set { label, href, note } to bring a Card tab back.
 };

@@ -24,8 +24,9 @@ export async function Support({ email }: { email: string }) {
   );
 
   const card = support.card && ready(support.card.href) ? support.card : null;
+  const paypal = support.paypal && ready(support.paypal.email) ? support.paypal : null;
 
   return (
-    <BuyMalt title={support.title} blurb={support.blurb} bank={support.bank} wallets={wallets} card={card} email={email} />
+    <BuyMalt title={support.title} blurb={support.blurb} bank={support.bank} wallets={wallets} card={card} paypal={paypal} email={email} />
   );
 }

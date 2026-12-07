@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { CardLink, CryptoWallet, Support } from "@/content/support";
 
 export type Wallet = CryptoWallet & { qr: string };
-type Method = "bank" | "crypto" | "card";
+type Method = "bank" | "crypto" | "paypal" | "card";
 
 type Props = {
   title: string;
@@ -12,6 +12,7 @@ type Props = {
   bank: Support["bank"];
   wallets: Wallet[];
   card: CardLink | null;
+  paypal: { email: string } | null;
   email: string;
 };
 
@@ -20,7 +21,7 @@ type Props = {
  * with Gideon's own payment options: crypto (USDT/USDC), Stripe, and bank transfer by email.
  * Desktop: a card that scales up out of the button. Phones: a bottom sheet that slides up.
  */
-export function BuyMalt({ title, blurb, bank, wallets, card, email }: Props) {
+export function BuyMalt({ title, blurb, bank, wallets, card, paypal, email }: Props) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -29,6 +30,7 @@ export function BuyMalt({ title, blurb, bank, wallets, card, email }: Props) {
 
   const methods: { key: Method; label: string }[] = [
     ...(wallets.length ? [{ key: "crypto" as const, label: "Crypto" }] : []),
+    ...(paypal ? [{ key: "paypal" as const, label: "PayPal" }] : []),
     ...(card ? [{ key: "card" as const, label: "Card" }] : []),
     { key: "bank" as const, label: "Bank" },
   ];
@@ -181,6 +183,21 @@ export function BuyMalt({ title, blurb, bank, wallets, card, email }: Props) {
                   </li>
                 ))}
               </ul>
+            ) : null}
+
+            {method === "paypal" && paypal ? (
+              <div className="support-card">
+                <p className="support-text">Send any amount to my PayPal:</p>
+                <p className="support-paypal">
+                  <span className="font-mono">{paypal.email}</span>
+                  <CopyButton value={paypal.email} what="PayPal email" label="Copy" />
+                </p>
+                <a href="https://www.paypal.com/myaccount/transfer/homepage/pay" target="_blank" rel="noopener noreferrer" className="support-pay">
+                  Open PayPal
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <p className="support-note">Paste the email in PayPal’s “Send” page. Opens in a new tab.</p>
+              </div>
             ) : null}
 
             {method === "card" && card ? (
