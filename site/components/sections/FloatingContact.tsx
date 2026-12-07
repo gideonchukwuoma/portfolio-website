@@ -30,7 +30,7 @@ export function FloatingContact({ email }: { email: string }) {
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
     >
-      Email Gideon
+      Email me
     </a>
   );
 }
