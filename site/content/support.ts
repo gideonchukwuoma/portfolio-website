@@ -10,7 +10,7 @@
  */
 
 export type CryptoWallet = {
-  coin: "USDT" | "USDC" | "PYUSD";
+  coin: "USDT" | "USDC" | "PYUSD" | "BTC" | "ETH";
   network: string;
   address: string;
   /** Exchange deposit tag. Shown as its own copy field with a "required" warning. */
@@ -36,20 +36,18 @@ export const support: Support = {
     subject: "Buy you a malt: bank details",
   },
   crypto: [
-    // One entry per coin and network. Addresses checksum-verified Dec 7, 2026.
-    { coin: "USDT", network: "TRON (TRC-20)", address: "TKugmgZEmUQU5eghYUXgE3LV5CS5jmABFa" },
-    {
-      coin: "USDC",
-      network: "TRON (TRC-20)",
-      address: "THbvDvJvpz9JRd9VrzC2ntVEwZKpKNn97d",
-      note: "Circle no longer supports USDC on TRON, so many wallets and exchanges can't send it. If yours can't, use USDT instead.",
-    },
+    // One entry per coin and network. Addresses checksum-verified Dec 7, 2026 (the EVM address is
+    // lowercase, so it has no EIP-55 checksum; double-check it against Bybit).
+    { coin: "USDT", network: "TRON (TRC-20)", address: "TAZvqFngDQ4mMYvxfsrMvEwc62hPyba7Vk" },
+    { coin: "USDC", network: "Ethereum (ERC-20)", address: "0x13342efb007cc4e398b944c985a3238700a14216" },
     {
       coin: "PYUSD",
       network: "Stellar",
       address: "GCXPII64QUQV7UL3N47ZTOSTGREN2ARLEWGNVLIJM7USUUKO736MYN3F",
       memo: "1013507745",
     },
+    { coin: "BTC", network: "Bitcoin", address: "1GV7G3mrCkttuU3RHj45Ek8RrmfEUV6sZN" },
+    { coin: "ETH", network: "Ethereum", address: "0x13342efb007cc4e398b944c985a3238700a14216" },
   ],
   card: {
     label: "Pay with Stripe",
