@@ -17,7 +17,7 @@ type Props = {
 };
 
 /**
- * Floating "Buy me a malt" button (bottom right, after the first screen) that opens a popup
+ * Floating "Buy me a drink" button (bottom right, after the first screen) that opens a popup
  * with Gideon's own payment options: crypto (USDT/USDC), Stripe, and bank transfer by email.
  * Desktop: a card that scales up out of the button. Phones: a bottom sheet that slides up.
  */
@@ -94,8 +94,8 @@ export function BuyMalt({ title, blurb, bank, wallets, card, paypal, email }: Pr
           onClick={openDialog}
         >
           <MaltIcon />
-          <span className="buy-malt-label">Buy me a malt</span>
-          <span className="sr-only md:hidden">Buy me a malt</span>
+          <span className="buy-malt-label">Buy me a drink</span>
+          <span className="sr-only md:hidden">Buy me a drink</span>
         </button>
       </div>
 
