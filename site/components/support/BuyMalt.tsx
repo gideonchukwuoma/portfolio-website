@@ -164,10 +164,19 @@ export function BuyMalt({ title, blurb, bank, wallets, card, email }: Props) {
                   <li key={`${w.coin}-${w.network}`}>
                     <div className="support-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: w.qr }} />
                     <div className="min-w-0">
-                      <p className="support-coin">{w.coin} <span>{w.network}</span></p>
+                      <p className="support-coin">{w.coin === "PYUSD" ? "PayPal USD" : w.coin} <span>{w.network}</span></p>
                       <p className="support-address font-mono">{w.address}</p>
                       <CopyButton value={w.address} what={`${w.coin} address`} label="Copy address" />
-                      <p className="support-warn">Send only {w.coin} on {w.network}. Coins sent on another network are lost.</p>
+                      {w.memo ? (
+                        <div className="support-memo">
+                          <p><strong>Memo required:</strong> <span className="font-mono">{w.memo}</span></p>
+                          <CopyButton value={w.memo} what={`${w.coin} memo`} label="Copy memo" />
+                        </div>
+                      ) : null}
+                      <p className="support-warn">
+                        Send only {w.coin} on {w.network}{w.memo ? ", with the memo" : ""}. Anything sent on another network{w.memo ? " or without the memo" : ""} is lost.
+                      </p>
+                      {w.note ? <p className="support-warn">{w.note}</p> : null}
                     </div>
                   </li>
                 ))}

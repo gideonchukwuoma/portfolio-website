@@ -127,6 +127,8 @@ html[data-theme-reveal]::view-transition-new(root) {
 .support-coin { margin: 0; font-weight: 650; }
 .support-coin span { margin-left: 0.35rem; color: var(--content-2); font-size: 0.8125rem; font-weight: 500; }
 .support-address { margin: 0.3rem 0 0.5rem; font-size: 0.8125rem; line-height: 1.4; word-break: break-all; }
+.support-memo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding: 0.5rem 0.65rem; border-radius: 8px; background: color-mix(in srgb, #d97706 14%, transparent); }
+.support-memo p { margin: 0; font-size: 0.8125rem; }
 .support-warn { margin: 0.5rem 0 0; color: var(--content-2); font-size: 0.75rem; line-height: 1.4; }
 .support-copy {
   min-height: 36px; padding: 0 0.85rem; border: 1px solid var(--hairline); border-radius: 999px;
