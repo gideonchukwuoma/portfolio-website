@@ -10,6 +10,7 @@ import { GlassNav } from "@/components/ui/GlassNav";
 import { Footer } from "@/components/sections/Footer";
 import { ClientRuntime } from "@/components/ClientRuntime";
 import { ScrollTop } from "@/components/ui/ScrollTop";
+import { Support } from "@/components/support/Support";
 import { Analytics } from "@vercel/analytics/next";
 
 // Instrument Serif italic, self-hosted from @fontsource (no network font calls).
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ClientRuntime />
         <ScrollTop />
+        <Support email={profile.email} />
         <Analytics />
         <script
           type="application/ld+json"

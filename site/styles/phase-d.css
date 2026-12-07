@@ -25,6 +25,166 @@ html[data-theme-reveal]::view-transition-new(root) {
 }
 
 .back-to-top:not([hidden]) { display: grid; place-items: center; }
+
+/* Buy me a malt: brown button from Gideon's embed (#75452d, white, 8px radius, system-ui), floated bottom-right.
+   Phones get a compact square with the bottle icon so it fits beside the Email pill and back-to-top. */
+.buy-malt-wrap {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  right: max(1.25rem, env(safe-area-inset-right));
+  z-index: 40;
+  opacity: 0;
+  translate: 0 0.75rem;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-out, ease), translate 300ms var(--ease-out, ease);
+}
+.buy-malt-wrap[data-show] { opacity: 1; translate: 0; pointer-events: auto; }
+.buy-malt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 8px;
+  background: #75452d; /* white on this is 7.9:1 */
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  transition: background-color 150ms;
+}
+.buy-malt:hover { background: #643a26; }
+.buy-malt:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.buy-malt-icon { flex: none; }
+.buy-malt-label { display: none; }
+@media (min-width: 768px) {
+  .buy-malt { width: auto; height: auto; min-height: 44px; padding: 12px 20px; }
+  .buy-malt .buy-malt-icon { display: none; }
+  .buy-malt-label { display: inline; }
+}
+
+/* The popup. Desktop: a card anchored above the button that scales out of it.
+   Phones: a bottom sheet that slides up. */
+.support-dialog {
+  position: fixed;
+  inset: auto max(1.25rem, env(safe-area-inset-right)) calc(max(1.25rem, env(safe-area-inset-bottom)) + 44px + 0.75rem) auto;
+  width: min(25rem, calc(100vw - 2.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 8rem);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--surface-raised);
+  color: var(--content);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform-origin: bottom right;
+}
+.support-dialog::backdrop { background: rgb(0 0 0 / 0.35); }
+@media (max-width: 767px) {
+  .support-dialog {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 88dvh;
+    border-width: 1px 0 0;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform-origin: bottom center;
+  }
+}
+.support-panel { display: grid; gap: 1rem; padding: 1.25rem; }
+.support-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.85rem; align-items: start; }
+.support-badge {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border-radius: 10px; background: #75452d; color: #fff;
+}
+.support-title { margin: 0; font-size: 1.25rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; }
+.support-blurb { margin: 0.25rem 0 0; color: var(--content-2); font-size: 0.9375rem; line-height: 1.45; }
+.support-tabs {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.25rem;
+  padding: 0.25rem; border-radius: 12px; background: color-mix(in srgb, var(--content) 6%, transparent);
+}
+.support-tabs button {
+  min-height: 44px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--content-2); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+.support-tabs button[aria-selected="true"] { background: var(--surface-raised); color: var(--content); box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
+.support-tabs button:focus-visible, .support-copy:focus-visible, .support-pay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.support-body { display: grid; gap: 0.85rem; }
+.support-wallets { display: grid; gap: 0.85rem; margin: 0; padding: 0; list-style: none; }
+.support-wallets li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: start;
+  padding: 0.85rem; border: 1px solid var(--hairline); border-radius: 12px;
+}
+.support-qr { width: 6.5rem; padding: 0.3rem; border-radius: 8px; background: #fff; }
+.support-qr svg { display: block; width: 100%; height: auto; }
+.support-coin { margin: 0; font-weight: 650; }
+.support-coin span { margin-left: 0.35rem; color: var(--content-2); font-size: 0.8125rem; font-weight: 500; }
+.support-address { margin: 0.3rem 0 0.5rem; font-size: 0.8125rem; line-height: 1.4; word-break: break-all; }
+.support-memo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding: 0.5rem 0.65rem; border-radius: 8px; background: color-mix(in srgb, #d97706 14%, transparent); }
+.support-memo p { margin: 0; font-size: 0.8125rem; }
+.support-warn { margin: 0.5rem 0 0; color: var(--content-2); font-size: 0.75rem; line-height: 1.4; }
+.support-copy {
+  min-height: 36px; padding: 0 0.85rem; border: 1px solid var(--hairline); border-radius: 999px;
+  background: transparent; color: var(--content); font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
+}
+.support-copy:hover { background: color-mix(in srgb, var(--content) 6%, transparent); }
+.support-card { display: grid; gap: 0.75rem; }
+.support-text { margin: 0; line-height: 1.5; }
+.support-paypal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; word-break: break-all; }
+.support-note { margin: 0; color: var(--content-2); font-size: 0.8125rem; line-height: 1.45; }
+.support-pay {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.25rem;
+  border-radius: 10px; background: #75452d; color: #fff; font-weight: 600; text-decoration: none;
+  transition: background-color 150ms;
+}
+.support-pay:hover { background: #643a26; }
+@media (max-width: 479px) {
+  .support-qr { display: none; } /* a phone can't scan its own screen */
+  .support-wallets li { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .buy-malt:hover .buy-malt-icon { animation: buy-malt-tilt 600ms var(--ease-in-out, ease-in-out); }
+  .support-body { animation: support-fade 220ms var(--ease-out, ease) both; }
+  @supports (transition-behavior: allow-discrete) {
+    .support-dialog {
+      opacity: 0;
+      scale: 0.85;
+      translate: 0 0.75rem;
+      transition: opacity 260ms var(--ease-out, ease), scale 320ms cubic-bezier(0.2, 0.9, 0.25, 1.15),
+        translate 320ms var(--ease-out, ease), display 320ms allow-discrete, overlay 320ms allow-discrete;
+    }
+    .support-dialog[open] { opacity: 1; scale: 1; translate: 0; }
+    @starting-style { .support-dialog[open] { opacity: 0; scale: 0.85; translate: 0 0.75rem; } }
+    .support-dialog::backdrop { opacity: 0; transition: opacity 260ms, display 260ms allow-discrete, overlay 260ms allow-discrete; }
+    .support-dialog[open]::backdrop { opacity: 1; }
+    @starting-style { .support-dialog[open]::backdrop { opacity: 0; } }
+    @media (max-width: 767px) {
+      .support-dialog { scale: 1; translate: 0 100%; }
+      .support-dialog[open] { translate: 0; }
+      @starting-style { .support-dialog[open] { scale: 1; translate: 0 100%; } }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buy-malt-wrap { transition: none; translate: 0; }
+}
+@keyframes buy-malt-tilt {
+  0%, 100% { rotate: 0deg; }
+  40% { rotate: -14deg; }
+  70% { rotate: 6deg; }
+}
+@keyframes support-fade {
+  from { opacity: 0; translate: 0 0.35rem; }
+  to { opacity: 1; translate: 0; }
+}
 .back-to-top-track { opacity: 0.2; }
 .back-to-top-progress {
   stroke-dasharray: 1;
