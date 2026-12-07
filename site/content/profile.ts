@@ -13,7 +13,6 @@ export const profile: Profile = {
   email: "gideon.dart@gmail.com",
   bookingUrl: null,
   resumeHref: "/resume",
-  maltUrl: "https://buymeamalt.com/@gideonchukwuoma",
   socials: [
     { label: "GitHub", href: "https://github.com/gideonchukwuoma" },
     { label: "LinkedIn", href: "https://linkedin.com/in/gideonchukwuoma" },
