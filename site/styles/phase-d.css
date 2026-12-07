@@ -26,41 +26,79 @@ html[data-theme-reveal]::view-transition-new(root) {
 
 .back-to-top:not([hidden]) { display: grid; place-items: center; }
 
-/* Buy me a malt: bottom-right, mirrors back-to-top. Circle on phones, pill from md. */
-.buy-malt {
+/* Buy me a malt: Gideon's embed styling (#75452d, white, 8px radius, system-ui), floated bottom-right.
+   Phones get a compact square with the bottle icon, so it fits beside the Email pill and back-to-top. */
+.buy-malt-wrap {
   position: fixed;
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   right: max(1.25rem, env(safe-area-inset-right));
   z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 999px;
-  color: var(--content);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
   opacity: 0;
   translate: 0 0.75rem;
   pointer-events: none;
   transition: opacity 300ms var(--ease-out, ease), translate 300ms var(--ease-out, ease);
 }
-.buy-malt[data-show] { opacity: 1; translate: 0; pointer-events: auto; }
-.buy-malt-icon { color: var(--accent); flex: none; }
-.buy-malt-label { display: none; }
+.buy-malt-wrap[data-show] { opacity: 1; translate: 0; pointer-events: auto; }
+.buy-malt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  background: #75452d; /* white on this is 7.9:1 */
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  transition: background-color 150ms;
+}
+.buy-malt:hover { background: #643a26; }
 .buy-malt:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.buy-malt-icon { flex: none; }
+.buy-malt-label { display: none; }
+.buy-malt-qr { display: none; }
+@media (min-width: 768px) and (hover: hover) {
+  .buy-malt-qr {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.625rem);
+    display: grid;
+    width: max-content;
+    justify-items: center;
+    gap: 0.4rem;
+    padding: 0.75rem 0.75rem 0.6rem;
+    border-radius: 12px;
+    background: #fff;
+    color: #38251c; /* the QR's own brown */
+    font-family: system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.22);
+    opacity: 0;
+    translate: 0 0.4rem;
+    scale: 0.96;
+    transform-origin: bottom right;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-out, ease), translate 200ms var(--ease-out, ease), scale 200ms var(--ease-out, ease);
+  }
+  .buy-malt-qr img { display: block; width: 144px; max-width: none; height: 144px; image-rendering: pixelated; }
+  .buy-malt-qr p { margin: 0; text-align: center; }
+  .buy-malt-wrap:hover .buy-malt-qr,
+  .buy-malt-wrap:focus-within .buy-malt-qr { opacity: 1; translate: 0; scale: 1; }
+}
 @media (min-width: 768px) {
-  .buy-malt { width: auto; padding: 0 1.15rem 0 0.95rem; }
+  .buy-malt { width: auto; height: auto; min-height: 44px; padding: 12px 20px; }
+  .buy-malt-icon { display: none; }
   .buy-malt-label { display: inline; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .buy-malt[data-show]:hover .buy-malt-icon { animation: buy-malt-tilt 600ms var(--ease-in-out, ease-in-out); }
+  .buy-malt:hover .buy-malt-icon { animation: buy-malt-tilt 600ms var(--ease-in-out, ease-in-out); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .buy-malt { transition: none; translate: 0; }
+  .buy-malt-wrap, .buy-malt-qr { transition: none; translate: 0; }
 }
 @keyframes buy-malt-tilt {
   0%, 100% { rotate: 0deg; }
