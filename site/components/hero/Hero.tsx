@@ -25,7 +25,6 @@ export function Hero() {
           <h1 id="hero-title" className="t-h1 mt-6">
             <TypewriterHeadline intro={profile.hero.intro} words={profile.hero.words} />
           </h1>
-          <p className="hero-subtitle mt-4">{profile.hero.subtitle}</p>
           <p className="t-lead mt-6 max-w-[36ch] text-content-2">{profile.positioning}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={`mailto:${profile.email}`} magnetic>
