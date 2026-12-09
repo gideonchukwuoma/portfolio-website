@@ -5,6 +5,13 @@ export const profile: Profile = {
   fullName: "Gideon Chimemerie Chukwuoma",
   title: "Mobile Engineer (Flutter)",
   headline: { before: "Production mobile apps you can ", emphasis: "take apart", after: "." },
+  hero: {
+    // \u2060 (word joiner) after the hyphen keeps "production-ready" on one line.
+    intro: "I turn ideas into production-\u2060ready ",
+    // Cycles in this order. Lead with delivery, not fintech (brief §2).
+    words: ["delivery apps", "payment apps", "fintech apps", "mobility apps", "crypto apps", "offline-first apps"],
+    subtitle: "Flutter apps for Android and iOS, built clean enough to take apart.",
+  },
   positioning:
     "Flutter engineer shipping Android and iOS apps since 2020, across delivery, mobility, payments and consumer apps.",
   eyebrow: "Flutter · Android & iOS · Since 2020",
