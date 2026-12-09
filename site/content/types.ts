@@ -4,7 +4,8 @@ export type Link = { label: string; href: string };
 
 export type Profile = {
   name: string; fullName: string; title: string;
-  headline: { before: string; emphasis: string; after: string }; // emphasis = the italic serif word(s)
+  headline: { before: string; emphasis: string; after: string }; // emphasis = the italic serif word(s); used by the OG image
+  hero: { intro: string; words: string[]; subtitle: string }; // typewriter headline: intro types once, words cycle
   positioning: string;            // one sentence under the H1
   eyebrow: string;                // mono label above H1
   location: string;               // Public location or remote-work label

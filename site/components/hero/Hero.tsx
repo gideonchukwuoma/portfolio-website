@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { Phone } from "@/components/ui/Phone";
 import { PointerArea } from "@/components/ui/PointerArea";
-import { Headline } from "@/components/ui/Headline";
+import { TypewriterHeadline } from "./TypewriterHeadline";
 import { HeroEarth } from "./HeroEarth";
 
 /** Static, readable and usable before JS. JavaScript adds pointer effects and animated scrolling. */
@@ -23,8 +23,9 @@ export function Hero() {
         <div className="hero-copy lg:col-span-7">
           <MonoLabel as="p">{profile.eyebrow}</MonoLabel>
           <h1 id="hero-title" className="t-h1 mt-6">
-            <Headline headline={profile.headline} />
+            <TypewriterHeadline intro={profile.hero.intro} words={profile.hero.words} />
           </h1>
+          <p className="hero-subtitle mt-4">{profile.hero.subtitle}</p>
           <p className="t-lead mt-6 max-w-[36ch] text-content-2">{profile.positioning}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={`mailto:${profile.email}`} magnetic>
