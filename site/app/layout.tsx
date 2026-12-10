@@ -61,7 +61,7 @@ const personLd = {
   jobTitle: profile.title,
   url: siteUrl,
   image: `${siteUrl}/images/gideon-960.webp`,
-  email: `mailto:${profile.email}`,
+  email: profile.email,
   address: { "@type": "PostalAddress", addressLocality: "Enugu", addressCountry: "NG" },
   sameAs: profile.socials.map((s) => s.href),
   knowsAbout: ["Flutter", "Dart", "Android", "iOS", "Mobile payments", "Fintech"],
