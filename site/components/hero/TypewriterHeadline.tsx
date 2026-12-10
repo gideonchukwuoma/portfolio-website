@@ -11,15 +11,16 @@ const GAP_MS = 350; // pause on the empty word before the next
 /**
  * Hero headline: the intro types out once, then the last words cycle (type, hold, erase, next).
  * - Server/no-JS: the full intro and first word render as plain text.
- * - Screen readers get one static sentence; the animated copy is aria-hidden.
+ * - The h1 is one static, visually hidden sentence (for screen readers and search engines);
+ *   the animated copy and the ghost sit beside it, aria-hidden, so crawlers don't read the text three times.
  * - A hidden "ghost" copy of the longest line reserves the space, so nothing below jumps.
  * - Reduced motion: static first word, no caret. Pauses off-screen and in a hidden tab.
  */
-export function TypewriterHeadline({ intro, words }: { intro: string; words: string[] }) {
+export function TypewriterHeadline({ id, intro, words }: { id?: string; intro: string; words: string[] }) {
   const [text, setText] = useState({ intro, word: words[0] ?? "" });
   const [ready, setReady] = useState(false);
   const [typing, setTyping] = useState(false);
-  const root = useRef<HTMLSpanElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const longest = words.reduce((a, b) => (b.length > a.length ? b : a), "");
 
   useEffect(() => {
@@ -81,11 +82,11 @@ export function TypewriterHeadline({ intro, words }: { intro: string; words: str
   }, [intro, words]);
 
   return (
-    <span ref={root} className="tw">
-      <span className="sr-only">
+    <div ref={root} className="tw">
+      <h1 id={id} className="sr-only">
         {intro}
         {words.join(", ")}
-      </span>
+      </h1>
       <span className="tw-ghost" aria-hidden="true">
         {intro}
         <span className="em-serif">{longest}</span>
@@ -95,6 +96,6 @@ export function TypewriterHeadline({ intro, words }: { intro: string; words: str
         <span className="em-serif">{text.word}</span>
         <span className="tw-caret" data-typing={typing || undefined} />
       </span>
-    </span>
+    </div>
   );
 }

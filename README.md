@@ -67,6 +67,8 @@ Update this README with every portfolio change in the same commit. Document what
 
 The canonical URL defaults to `https://gideonchukwuoma.com`. The app prerenders the share image and generates the sitemap and robots metadata from the site URL. The resume link appears when `site/public/resume.pdf` exists. Use a public copy with the phone number removed.
 
+Search engines read one hero heading: the h1 is a single, visually hidden sentence inside `TypewriterHeadline`, and the animated copy beside it is `aria-hidden`. The layout adds Person structured data (name, job title, photo, links) for Google.
+
 Set Vercel's Root Directory to `site` and use Node.js 22. Verify the `redesign` preview, including the case-study routes, native contact form, and social metadata, before merging into `master`. The legacy `master` branch needs the redesign merge to supply the `site/` build directory.
 
 ### Covers
