@@ -22,9 +22,10 @@ export function Hero() {
       <div className="container-site grid min-h-[min(100svh,960px)] items-center gap-12 pb-16 pt-[104px] lg:grid-cols-12 lg:gap-6 lg:pb-12 lg:pt-32">
         <div className="hero-copy lg:col-span-7">
           <MonoLabel as="p">{profile.eyebrow}</MonoLabel>
-          <h1 id="hero-title" className="t-h1 mt-6">
-            <TypewriterHeadline intro={profile.hero.intro} words={profile.hero.words} />
-          </h1>
+          {/* The h1 lives inside TypewriterHeadline, so search engines read one clean sentence. */}
+          <div className="t-h1 mt-6 text-balance">
+            <TypewriterHeadline id="hero-title" intro={profile.hero.intro} words={profile.hero.words} />
+          </div>
           <p className="t-lead mt-6 max-w-[36ch] text-content-2">{profile.positioning}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={`mailto:${profile.email}`} magnetic>
