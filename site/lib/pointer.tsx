@@ -54,9 +54,10 @@ function resetEntry(e: Entry) {
 function frame() {
   raf = 0;
   if (px < 0) return;
-  const root = document.documentElement.style;
-  root.setProperty("--mx", (px / window.innerWidth).toFixed(4));
-  root.setProperty("--my", (py / window.innerHeight).toFixed(4));
+  const root = document.documentElement;
+  root.style.setProperty("--mx", (px / window.innerWidth).toFixed(4));
+  root.style.setProperty("--my", (py / window.innerHeight).toFixed(4));
+  root.toggleAttribute("data-pointer-active", true);
 
   // Read phase.
   const work: { e: Entry; r: DOMRect }[] = [];
@@ -93,9 +94,14 @@ function onMove(ev: PointerEvent) {
   if (!raf) raf = requestAnimationFrame(frame);
 }
 
+function resetLocalLight() {
+  entries.forEach(resetEntry);
+}
+
 function onLeave() {
   px = -1;
-  entries.forEach(resetEntry);
+  resetLocalLight();
+  document.documentElement.removeAttribute("data-pointer-active");
 }
 
 function attach() {
@@ -103,7 +109,8 @@ function attach() {
   listening = true;
   window.addEventListener("pointermove", onMove, { passive: true });
   document.documentElement.addEventListener("pointerleave", onLeave);
-  window.addEventListener("scroll", onLeave, { passive: true });
+  window.addEventListener("blur", onLeave);
+  window.addEventListener("scroll", resetLocalLight, { passive: true });
 }
 
 function detach() {
@@ -111,7 +118,8 @@ function detach() {
   listening = false;
   window.removeEventListener("pointermove", onMove);
   document.documentElement.removeEventListener("pointerleave", onLeave);
-  window.removeEventListener("scroll", onLeave);
+  window.removeEventListener("blur", onLeave);
+  window.removeEventListener("scroll", resetLocalLight);
   onLeave();
   if (raf) cancelAnimationFrame(raf);
   raf = 0;
@@ -177,5 +185,5 @@ export function PointerRoot() {
   useEffect(() => {
     startPointer();
   }, []);
-  return null;
+  return <div className="cursor-glow" aria-hidden="true" />;
 }

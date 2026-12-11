@@ -55,6 +55,34 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
+.cursor-glow { display: none; }
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-pointer-active] .cursor-glow {
+    display: block;
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 20;
+    width: 14rem;
+    aspect-ratio: 1;
+    pointer-events: none;
+    translate: calc(var(--mx) * 100vw - 50%) calc(var(--my) * 100vh - 50%);
+  }
+
+  .cursor-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle closest-side, var(--accent-soft), transparent);
+    animation: cursor-glow-breathe 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes cursor-glow-breathe {
+  from { opacity: 0.5; scale: 0.85; }
+  to { opacity: 1; scale: 1.12; }
+}
+
 /* =============================== Type utilities =============================== */
 @utility t-h1 {
   font-size: var(--text-h1);
