@@ -53,7 +53,9 @@ async function verify(viewport, isMobile) {
     await page.goBack();
     await page.waitForURL("**/work/payecards");
 
-    await page.getByRole("link", { name: "All work" }).click();
+    const allWork = page.getByRole("link", { name: "All work" });
+    if (isMobile) await allWork.tap();
+    else await allWork.click();
     await page.waitForURL("**/#work");
     await page.waitForFunction(() => {
       const work = document.getElementById("work");
