@@ -37,6 +37,5 @@ export const profile: Profile = {
     { label: "Payecards", text: "Building the consumer and Business apps, plus work on the payecards.com website." },
     { label: "Mercor", text: "Software-engineering tasks used to train AI models (Project Dawn)." },
     { label: "Altior", text: "Building altiorcrm.com, altiorlogistics.com and more with Altior Essentials." },
-    { label: "Eduralabs", text: "Co-founder of Eduralabs AI." },
   ],
 };
