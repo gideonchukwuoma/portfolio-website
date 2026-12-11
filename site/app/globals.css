@@ -67,6 +67,7 @@ html.lenis, html.lenis body { height: auto; }
     aspect-ratio: 1;
     pointer-events: none;
     translate: calc(var(--mx) * 100vw - 50%) calc(var(--my) * 100vh - 50%);
+    transition: translate 120ms ease-out;
   }
 
   .cursor-glow::before {
