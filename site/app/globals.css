@@ -24,6 +24,7 @@
 /* =============================== Base =============================== */
 @layer base {
   html {
+    overflow-x: clip;
     scroll-padding-top: var(--nav-offset);
     -webkit-text-size-adjust: 100%;
   }

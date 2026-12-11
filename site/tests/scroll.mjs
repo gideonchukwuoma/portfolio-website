@@ -32,7 +32,30 @@ async function verify(viewport, isMobile) {
     await page.waitForURL("**/work/payecards");
     await waitForY(350);
 
-    await page.getByRole("link", { name: "All work" }).click();
+    const nextCaseStudy = page.getByRole("navigation", { name: "Next case study" }).getByRole("link");
+    const nextPath = await nextCaseStudy.getAttribute("href");
+    await nextCaseStudy.scrollIntoViewIfNeeded();
+    assert.ok(await page.evaluate(() => window.scrollY) > 500);
+    if (isMobile) {
+      await nextCaseStudy.tap();
+    } else {
+      await nextCaseStudy.evaluate((link) => {
+        // Start a smooth wheel scroll just before following the link.
+        link.dispatchEvent(new WheelEvent("wheel", { deltaY: -600, bubbles: true, cancelable: true }));
+        link.click();
+      });
+    }
+    await page.waitForURL(base + nextPath);
+    await waitForY(0);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
+
+    await page.goBack();
+    await page.waitForURL("**/work/payecards");
+
+    const allWork = page.getByRole("link", { name: "All work" });
+    if (isMobile) await allWork.tap();
+    else await allWork.click();
     await page.waitForURL("**/#work");
     await page.waitForFunction(() => {
       const work = document.getElementById("work");
