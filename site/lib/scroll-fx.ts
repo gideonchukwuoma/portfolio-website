@@ -63,6 +63,8 @@ function entryKey() {
 }
 
 function scrollToDestination(position?: number) {
+  // Stop any in-flight smooth scroll from the previous page before moving the viewport.
+  lenis?.reset();
   if (position !== undefined) {
     window.scrollTo({ top: position, behavior: "instant" });
     return;
