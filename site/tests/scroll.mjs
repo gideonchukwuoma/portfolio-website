@@ -8,6 +8,10 @@ async function verify(viewport, isMobile) {
   const context = await browser.newContext({ viewport, isMobile, hasTouch: isMobile });
   try {
     const page = await context.newPage();
+    const hydrationErrors = [];
+    page.on("pageerror", (error) => {
+      if (error.message.includes("ref is defined but not hydrated")) hydrationErrors.push(error.message);
+    });
     const waitForY = (target) => page.waitForFunction((y) => Math.abs(window.scrollY - y) < 4, target);
     await page.goto(base + "/");
     await page.waitForFunction(() => !!history.state?.__portfolioScrollEntry);
@@ -65,6 +69,7 @@ async function verify(viewport, isMobile) {
       return Math.abs(work.getBoundingClientRect().top - padding - margin) < 5;
     });
 
+    assert.deepEqual(hydrationErrors, []);
     console.log(`Scroll navigation passes at ${viewport.width}×${viewport.height}`);
   } finally {
     await context.close();

@@ -87,7 +87,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         ) : null}
       </header>
 
-      <div className="container-site flex justify-center py-12 lg:py-20" data-float-root="">
+      <div className="case-study-visual container-site flex justify-center py-12 lg:py-20" data-float-root="">
         <WorkVisual study={cs} size="page" />
       </div>
 

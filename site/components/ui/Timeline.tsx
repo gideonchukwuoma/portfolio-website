@@ -21,10 +21,6 @@ export type TimelineItem = {
  * (transform-only); under reduced motion it is a static full line. A single entry renders as a card with no track.
  */
 export function Timeline({ items }: { items: TimelineItem[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 170, damping: 30, restDelta: 0.001 });
   const single = items.length === 1;
 
   const list = (
@@ -68,13 +64,22 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
 
   if (single) return <div className="lit p-6 md:p-8">{list}</div>;
 
+  return <TimelineTrack>{list}</TimelineTrack>;
+}
+
+function TimelineTrack({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 170, damping: 30, restDelta: 0.001 });
+
   return (
     <LazyMotion features={domAnimation} strict>
       <div ref={ref} className="relative">
         <div className="tl-spine" aria-hidden="true">
           <m.div className="tl-fill" style={{ scaleY: reduced ? 1 : fill }} />
         </div>
-        {list}
+        {children}
       </div>
     </LazyMotion>
   );

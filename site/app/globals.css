@@ -1095,17 +1095,6 @@ html[data-hidden] .float-shadow { animation-play-state: paused; }
   }
 }
 
-@property --work-fan {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-
-@keyframes work-fan-in {
-  from { --work-fan: 0; }
-  to { --work-fan: 1; }
-}
-
 @keyframes timeline-panel-enter {
   from { translate: 0 1.1rem; scale: 0.975; }
   to { translate: none; scale: 1; }
@@ -1113,26 +1102,6 @@ html[data-hidden] .float-shadow { animation-play-state: paused; }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .work-card .work-media {
-      perspective: 900px;
-      animation: work-fan-in linear both;
-      animation-timeline: view();
-      animation-range: entry 8% entry 100%;
-    }
-
-    .work-card [data-work-device] {
-      --fan-side: 1;
-      transform: translate3d(
-          calc(var(--fan-side) * (1 - var(--work-fan)) * 21px),
-          calc((1 - var(--work-fan)) * 15px),
-          calc((1 - var(--work-fan)) * -36px)
-        )
-        rotateY(calc(var(--fan-side) * (1 - var(--work-fan)) * 16deg));
-    }
-
-    .work-card [data-work-device]:first-child { --fan-side: -1; }
-    .work-card [data-work-device]:nth-child(2):not(:last-child) { --fan-side: 0; }
-
     :is(#experience, #education) .timeline-panel {
       animation: timeline-panel-enter linear both;
       animation-timeline: view();
@@ -1142,15 +1111,13 @@ html[data-hidden] .float-shadow { animation-play-state: paused; }
 }
 
 .work-grid-backdrop,
-.testimonial-grid-backdrop,
-main:has(.work-grid-backdrop) + .site-footer {
+.testimonial-grid-backdrop {
   position: relative;
   isolation: isolate;
 }
 
 .work-grid-backdrop::before,
-.testimonial-grid-backdrop::before,
-main:has(.work-grid-backdrop) + .site-footer::before {
+.testimonial-grid-backdrop::before {
   --grid-line: color-mix(in srgb, var(--border) 14%, transparent);
   --grid-size: clamp(1.7rem, 4vw, 3.5rem);
   content: "";
@@ -1173,10 +1140,6 @@ main:has(.work-grid-backdrop) + .site-footer::before {
 .testimonial-grid-backdrop::before {
   --grid-line: color-mix(in srgb, var(--border) 8%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 65%, transparent);
-}
-
-main:has(.work-grid-backdrop) + .site-footer::before {
-  mask-image: linear-gradient(to bottom, transparent, #000 32%, rgb(0 0 0 / 63%) 60%, transparent);
 }
 
 .nav-roll { display: inline-flex; line-height: 1.2; }
@@ -1229,5 +1192,49 @@ main:has(.work-grid-backdrop) + .site-footer::before {
 
   @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
     .nav-depth { --nav-lift-depth: 18px; --nav-lift-scale: 1.025; }
+  }
+}
+
+
+/* The section sets the scroll range while its visual layer moves independently. */
+@keyframes parallax-drift {
+  from { translate: 0 var(--parallax-distance, 1rem); }
+  to { translate: 0 calc(-1 * var(--parallax-distance, 1rem)); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .work-media,
+    .case-study-visual,
+    .about-stage,
+    .site-footer {
+      view-timeline: --parallax-stage block;
+    }
+
+    .work-media > *,
+    .case-study-visual > *,
+    .about-portrait {
+      animation: parallax-drift auto linear both;
+      animation-timeline: --parallax-stage;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .about-portrait {
+      --parallax-distance: 2rem;
+      animation-range: entry 0% cover 55%;
+    }
+
+    .footer-wordmark {
+      --parallax-distance: 1.5rem;
+      animation: parallax-drift auto linear both;
+      animation-timeline: --parallax-stage;
+      animation-range: entry 10% entry 100%;
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .work-media > * { --parallax-distance: 1.75rem; }
+    .case-study-visual > * { --parallax-distance: 3rem; }
+    .about-portrait { --parallax-distance: 3.5rem; }
   }
 }
