@@ -22,7 +22,7 @@ Senior Flutter engineer shipping production Android and iOS apps since 2020, acr
 
 [**Payecards**](https://payecards.com/) May 2025 – Present
 
-*Senior Mobile Engineer (Flutter) · Full-time* *Remote · United Kingdom*
+*Senior Mobile Engineer (Flutter) · Full-time (Nov 2026 – Present); Mobile Application Developer (Flutter) (May 2025 – Oct 2026)* *Remote · United Kingdom*
 
 - Build and maintain the Payecards and Payecards Business apps for Android and iOS in Flutter, using Stacked (MVVM) for state management.
 

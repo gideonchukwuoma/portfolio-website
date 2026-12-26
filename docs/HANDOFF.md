@@ -52,7 +52,7 @@ Also delivered outside the repo: **social covers** (LinkedIn, Facebook, X, YouTu
 - Never invent content: unknowns are `TODO:` and hidden in production. Employer-code snippets are `approved:false` and omitted from production; anatomy uses diagrams instead.
 - Screenshots: iOS simulator only (iPhone 17 Pro Max, 1320×2868); no auth screens; Benji shown as published on the App Store (Gideon's decision) except covers avoid phone numbers/addresses.
 - **Excluded files** (never use): Payecards `01_onboarding_6`; Business `00_auth_entry`, `08_banking` (IBAN), `07_my_users` (phone/email), "Payecards Business Dark N" set; Payecards dark onboarding set.
-- Experience timeline keeps the job titles actually held; "Senior Mobile Engineer (Flutter)" is the site/profile title and the current Payecards role.
+- Experience timeline keeps the job titles actually held; "Senior Mobile Engineer (Flutter)" is the site/profile title and the Payecards role since Nov 2026 (Experience shows the promotion as two Payecards entries).
 - Covers: dark for social platforms, light for the website share image; all use gideonchukwuoma.com.
 - Repo rules (Gideon's `CLAUDE.md`): commit after every task, **no co-author lines**, keep README updated.
 
