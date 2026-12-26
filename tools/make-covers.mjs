@@ -55,7 +55,7 @@ for (const [name, width, height] of formats) {
     block(
       { marginLeft: side, flexDirection: "column", maxWidth: coreWidth * 0.65 },
       block({ fontFamily: "Geist Mono", color: "#A9C6F8", letterSpacing: 2, fontSize: 23 * scale }, "GIDEON CHUKWUOMA"),
-      block({ fontSize: typeSize, lineHeight: 1.07, letterSpacing: -2 * scale, marginTop: 17 * scale }, "Mobile Engineer (Flutter)"),
+      block({ fontSize: typeSize, lineHeight: 1.07, letterSpacing: -2 * scale, marginTop: 17 * scale }, "Senior Mobile Engineer (Flutter)"),
       block({ color: "#C7D3E8", fontSize: 26 * scale, marginTop: 18 * scale }, "Android · iOS · Open source"),
       block({ color: "#A9C6F8", fontFamily: "Geist Mono", fontSize: 24 * scale, marginTop: 31 * scale }, "gideonchukwuoma.com"),
     ),

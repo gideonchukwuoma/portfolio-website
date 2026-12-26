@@ -3,7 +3,7 @@ import type { Profile } from "./types";
 export const profile: Profile = {
   name: "Gideon Chukwuoma",
   fullName: "Gideon Chimemerie Chukwuoma",
-  title: "Mobile Engineer (Flutter)",
+  title: "Senior Mobile Engineer (Flutter)",
   headline: { before: "Production mobile apps you can ", emphasis: "take apart", after: "." },
   hero: {
     // \u2060 (word joiner) after the hyphen keeps "production-ready" on one line.
@@ -12,7 +12,7 @@ export const profile: Profile = {
     words: ["delivery apps", "payment apps", "fintech apps", "mobility apps", "crypto apps", "offline-first apps"],
   },
   positioning:
-    "Flutter engineer shipping Android and iOS apps since 2020, across delivery, mobility, payments and consumer apps.",
+    "Senior Flutter engineer shipping Android and iOS apps since 2020, across delivery, mobility, payments and consumer apps.",
   eyebrow: "Flutter · Android & iOS · Since 2020",
   location: "Remote, worldwide.",
   availability: "TODO: availability line",
@@ -29,7 +29,7 @@ export const profile: Profile = {
     { label: "Instagram", href: "https://www.instagram.com/gideon.chukwuoma/" },
   ],
   about: [
-    "I'm a Flutter engineer based in Enugu, Nigeria. I've been building Android and iOS apps since 2020, across delivery, mobility and payments. I also built Wisperia, an offline-first daily quotes app.",
+    "I'm a senior Flutter engineer based in Enugu, Nigeria. I've been building Android and iOS apps since 2020, across delivery, mobility and payments. I also built Wisperia, an offline-first daily quotes app.",
     "Today I build the Payecards and Payecards Business apps with Stacked (MVVM). Before that I built the UI for the four apps in the Benji delivery platform at BOMACH Group, and the Green Wheels rider and driver apps at Teranium.",
     "I like taking finished designs to production with the backend and design teams, reviewing code, and mentoring junior developers on architecture and state management. I also published AlatPayFlutter, an open-source payment SDK on pub.dev.",
   ],
