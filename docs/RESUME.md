@@ -24,6 +24,10 @@ Senior Flutter engineer shipping production Android and iOS apps since 2020, acr
 
 *Senior Mobile Engineer (Flutter) · Full-time (Nov 2026 – Present); Mobile Application Developer (Flutter) (May 2025 – Oct 2026)* *Remote · United Kingdom*
 
+- As Senior Mobile Engineer, own the mobile architecture, coding standards and release process (App Store, Google Play and Shorebird patches) for both apps.
+
+- Lead code reviews, mentor engineers on Flutter and Stacked, and scope and estimate features with product, design and backend.
+
 - Build and maintain the Payecards and Payecards Business apps for Android and iOS in Flutter, using Stacked (MVVM) for state management.
 
 - Fixed image duplication and stale-file bugs in the KYC document-capture flow (front/back ID photos) by refactoring viewmodel logic so that retaken images are always purged from device storage and memory.

@@ -18,7 +18,7 @@ export const experience: Experience[] = [
     start: "2026-11",
     end: "Present",
     type: "Full-time · Remote (UK)",
-    impact: "Promoted to senior in November 2026. Build the Payecards and Payecards Business apps in Flutter with Stacked, and review teammates' code.",
+    impact: "Promoted in November 2026. Own the mobile architecture and release process for the Payecards and Payecards Business apps, lead code reviews, mentor engineers and scope features with product, design and backend.",
     caseStudy: "payecards",
   },
   {
