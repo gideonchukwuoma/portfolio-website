@@ -14,7 +14,7 @@ export const experience: Experience[] = [
   {
     company: "Payecards",
     companyUrl: "https://payecards.com/",
-    role: "Mobile Application Developer (Flutter)",
+    role: "Senior Mobile Engineer (Flutter)",
     start: "2025-05",
     end: "Present",
     type: "Full-time · Remote (UK)",

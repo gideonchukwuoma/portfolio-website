@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteTitle,
     short_name: "Gideon C.",
-    description: "Flutter engineer shipping production Android and iOS apps.",
+    description: "Senior Flutter engineer shipping production Android and iOS apps.",
     start_url: "/",
     display: "browser",
     background_color: "#F4F5F7",

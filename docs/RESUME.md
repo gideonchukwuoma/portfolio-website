@@ -2,13 +2,13 @@
 
 **GIDEON CHIMEMERIE CHUKWUOMA**
 
-Mobile Engineer (Flutter) · Android & iOS · Fintech & Payments
+Senior Mobile Engineer (Flutter) · Android & iOS · Fintech & Payments
 
 <gideon.dart@gmail.com> \| Enugu, Nigeria \| [<u>github.com/gideonchukwuoma</u>](https://github.com/gideonchukwuoma) \| [<u>github.com/gideon-chukwuoma</u>](https://github.com/gideon-chukwuoma) \| [LinkedIn](https://linkedin.com/in/gideonchukwuoma) \| [x.com](https://x.com/gideonchukwuoma)
 
 **PROFILE**
 
-Flutter engineer shipping production Android and iOS apps since 2020, across fintech (Payecards), delivery and e-commerce (the four-app Benji platform), ride-hailing and property. Comfortable with Stacked, BLoC, Riverpod and GetX; integrates payment gateways (Paystack, Monnify, AlatPay), maps and Firebase; and published an open-source payment SDK on pub.dev. Has mentored junior developers and interns.
+Senior Flutter engineer shipping production Android and iOS apps since 2020, across fintech (Payecards), delivery and e-commerce (the four-app Benji platform), ride-hailing and property. Comfortable with Stacked, BLoC, Riverpod and GetX; integrates payment gateways (Paystack, Monnify, AlatPay), maps and Firebase; and published an open-source payment SDK on pub.dev. Has mentored junior developers and interns.
 
 **EXPERIENCE**
 
@@ -22,7 +22,7 @@ Flutter engineer shipping production Android and iOS apps since 2020, across fin
 
 [**Payecards**](https://payecards.com/) May 2025 – Present
 
-*Mobile Application Developer (Flutter) · Full-time* *Remote · United Kingdom*
+*Senior Mobile Engineer (Flutter) · Full-time* *Remote · United Kingdom*
 
 - Build and maintain the Payecards and Payecards Business apps for Android and iOS in Flutter, using Stacked (MVVM) for state management.
 

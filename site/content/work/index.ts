@@ -7,7 +7,7 @@ export const caseStudies: CaseStudyMeta[] = [
     headline: { before: "Two fintech apps, ", emphasis: "one", after: " architecture." },
     summary: "Consumer and business banking apps for Android and iOS, built with Flutter and Stacked.",
     period: "May 2025 – Present",
-    role: "Mobile Application Developer (Flutter)",
+    role: "Senior Mobile Engineer (Flutter)",
     stack: ["Flutter", "Dart", "Stacked (MVVM)", "Firebase", "Shorebird"],
     platforms: ["Android", "iOS"],
     links: [{ label: "payecards.com", href: "https://payecards.com/" }],

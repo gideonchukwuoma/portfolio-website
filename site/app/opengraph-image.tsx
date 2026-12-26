@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { profile } from "@/lib/content";
 
 // Built at build time (static). Light surface + the cut-out headshot (light contexts only, SPEC §7).
-export const alt = "Gideon Chukwuoma — Mobile Engineer (Flutter)";
+export const alt = "Gideon Chukwuoma — Senior Mobile Engineer (Flutter)";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,7 +60,7 @@ export default async function OpengraphImage() {
               <span style={{ fontFamily: "Geist", fontStyle: "normal", letterSpacing: -2.5 }}>{after}</span>
             </span>
           </div>
-          <div style={{ fontSize: 26, color: "#575860", marginTop: 28, lineHeight: 1.35 }}>Mobile Engineer (Flutter) · Android · iOS · Open source</div>
+          <div style={{ fontSize: 26, color: "#575860", marginTop: 28, lineHeight: 1.35 }}>Senior Mobile Engineer (Flutter) · Android · iOS · Open source</div>
           <div style={{ fontFamily: "Geist Mono", fontSize: 23, color: "#0053B8", marginTop: 24 }}>gideonchukwuoma.com</div>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", flex: 1 }}>
