@@ -1,6 +1,6 @@
 import type { Project } from "./types";
 
-// "More work": one row each, no case-study pages.
+// "More work": one row each. Only stack_chime also has a case study.
 export const projects: Project[] = [
   {
     name: "stack_chime",

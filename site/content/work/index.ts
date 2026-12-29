@@ -111,4 +111,20 @@ export const caseStudies: CaseStudyMeta[] = [
     ],
     order: 5,
   },
+  {
+    slug: "stack-chime",
+    title: "stack_chime",
+    headline: { before: "Toasts that ", emphasis: "stack", after: "." },
+    summary: "Open-source Flutter package for toast notifications that stack, expand, swipe away and update in place.",
+    period: "Dec 2026",
+    role: "Author and maintainer",
+    stack: ["Flutter", "Dart"],
+    platforms: ["Android", "iOS", "Web", "macOS", "Windows", "Linux"],
+    links: [
+      { label: "pub.dev", href: "https://pub.dev/packages/stack_chime" },
+      { label: "GitHub", href: "https://github.com/edura-labs/stack_chime" },
+    ],
+    cover: [],
+    order: 6,
+  },
 ];

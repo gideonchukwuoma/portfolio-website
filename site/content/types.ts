@@ -47,7 +47,7 @@ export type Shot = {                // refers to an image processed by Anita
 };
 
 export type CaseStudyMeta = {
-  slug: "payecards" | "benji" | "green-wheels" | "alatpay-flutter" | "wisperia";
+  slug: "payecards" | "benji" | "green-wheels" | "alatpay-flutter" | "wisperia" | "stack-chime";
   title: string;
   headline: { before: string; emphasis: string; after: string };
   summary: string;                // one line for the card

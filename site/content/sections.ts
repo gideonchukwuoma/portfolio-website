@@ -11,7 +11,7 @@ export const anatomySection: SectionCopy = {
 export const workSection: SectionCopy = {
   title: "Selected work",
   intro:
-    "Consumer and business apps at Payecards, a four-app delivery platform, a ride-hailing pair, an open-source payment SDK, and an offline-first quotes app.",
+    "Consumer and business apps at Payecards, a four-app delivery platform, a ride-hailing pair, an open-source payment SDK, an offline-first quotes app, and a Flutter toast package.",
 };
 
 export const contactSection: SectionCopy = {
