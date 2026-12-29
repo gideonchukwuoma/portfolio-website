@@ -1,0 +1,68 @@
+stack_chime is an open-source Flutter package for stacking toast notifications. New toasts push older ones back into a stack that opens into a list, and each toast can be swiped away or updated in place. It works on Android, iOS, the web, macOS, Windows and Linux, and it's published on [pub.dev](https://pub.dev/packages/stack_chime).
+
+<Step n="01" title="Problem">
+
+Flutter's built-in snack bar shows one message at a time and belongs to a `Scaffold`. An app that saves, syncs and uploads at once has more to say than that. Messages wait in line, and a loading message can't simply become its result.
+
+</Step>
+
+<Step n="02" title="Role">
+
+I wrote the package and published it on pub.dev in December 2026 as open source, under Eduralabs.
+
+</Step>
+
+<Step n="03" title="Stack">
+
+Flutter and pure Dart, with no native code and no dependencies besides Flutter. One package covers all six platforms.
+
+</Step>
+
+<Step n="04" title="Decisions">
+
+### One toast from loading to result
+
+`track` follows a future with a single toast. It shows the loading state, then changes that same toast to success or failure. It also returns the future's own result and passes its error on, so the calling code still handles both.
+
+<Code lang="dart" approved={true}>
+
+```dart
+await toasts.track(
+  upload,
+  loading: const Chime(title: 'Uploading photos'),
+  success: (count) => Chime(
+    title: 'Uploaded $count photos',
+    kind: ChimeKind.success,
+  ),
+  failure: (error) => const Chime(
+    title: 'Upload failed',
+    kind: ChimeKind.error,
+  ),
+);
+```
+
+</Code>
+
+### Above the navigator
+
+`StackChime` goes in the app's `builder`, so it sits above the navigator. Toasts stay up when the page changes, and they don't block taps on the page around them. It works under `MaterialApp`, `CupertinoApp` and `WidgetsApp`.
+
+### Timers that wait
+
+A toast doesn't time out while someone touches it, focuses it or hovers over it. Timers also wait while the list is open, while a screen reader is on and while the app is in the background.
+
+### A limit and a queue
+
+Three toasts show at once by default, and later ones wait for a place. An app can change the limit, or have new toasts replace the oldest instead.
+
+### Accessible by default
+
+Each toast is announced once, and again only when its words change. The stack works from the keyboard, follows right-to-left text, and fades in place when reduced motion is on.
+
+</Step>
+
+<Step n="05" title="Outcome">
+
+A published package that a Flutter developer adds as one dependency and one widget. The docs are on [pub.dev](https://pub.dev/packages/stack_chime) and the source is on [GitHub](https://github.com/edura-labs/stack_chime).
+
+</Step>

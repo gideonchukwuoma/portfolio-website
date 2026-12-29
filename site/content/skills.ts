@@ -7,7 +7,7 @@ export const skills: SkillGroup[] = [
     illustration: "mobile",
     items: [
       { name: "Flutter", usedIn: ["Payecards", "Benji", "Green Wheels", "Wisperia"] },
-      { name: "Dart", usedIn: ["Payecards", "Benji", "AlatPayFlutter"] },
+      { name: "Dart", usedIn: ["Payecards", "Benji", "AlatPayFlutter", "stack_chime"] },
       { name: "Google Play and App Store releases", usedIn: ["Benji", "Wisperia (Google Play)"] },
     ],
   },

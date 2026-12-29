@@ -30,6 +30,7 @@ const bodies: Record<CaseStudyMeta["slug"], () => Promise<MdxModule>> = {
   "green-wheels": () => import("../content/work/green-wheels.mdx"),
   wisperia: () => import("../content/work/wisperia.mdx"),
   "alatpay-flutter": () => import("../content/work/alatpay-flutter.mdx"),
+  "stack-chime": () => import("../content/work/stack-chime.mdx"),
 };
 
 export function getCaseStudy(slug: string) {

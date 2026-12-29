@@ -11,6 +11,7 @@ const projectLinks: Record<string, string> = {
   AlatPayFlutter: "/work/alatpay-flutter",
   Wisperia: "/work/wisperia",
   "Wisperia (Google Play)": "/work/wisperia",
+  stack_chime: "/work/stack-chime",
   Suitess: "#projects",
   "This portfolio": "#top",
 };
