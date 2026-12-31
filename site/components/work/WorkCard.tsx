@@ -15,6 +15,7 @@ export function WorkCard({ study, className = "" }: { study: CaseStudyMeta; clas
           <p className="t-mono text-content-2">
             {study.client ? `${study.client} · ` : ""}
             {study.period}
+            {study.publisher ? ` · Published under ${study.publisher}` : ""}
           </p>
           <h3 className="t-h3 mt-2">
             <Link

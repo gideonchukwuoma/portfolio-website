@@ -118,6 +118,7 @@ export const caseStudies: CaseStudyMeta[] = [
     summary: "Open-source Flutter package for toast notifications that stack, expand, swipe away and update in place.",
     period: "Dec 2026",
     role: "Author and maintainer",
+    publisher: "eduralabs.com",
     stack: ["Flutter", "Dart"],
     platforms: ["Android", "iOS", "Web", "macOS", "Windows", "Linux"],
     links: [

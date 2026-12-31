@@ -17,6 +17,7 @@ export function Projects() {
                   <span>
                     <span className="t-h3 block">{project.name}</span>
                     {project.year ? <span className="t-small text-content-2">{project.year}</span> : null}
+                    {project.publisher ? <span className="t-small block text-content-2">Published under {project.publisher}</span> : null}
                     <span className="mt-2 flex flex-wrap gap-2">
                       {project.stack.slice(0, 3).map((technology) => <span key={technology} className="chip">{technology}</span>)}
                     </span>
