@@ -35,7 +35,7 @@ export type SkillGroup = {
   items: { name: string; usedIn?: string[] }[];
 };
 export type Certification = { name: string; issuer: string; issued: string; expires?: string; verifyUrl: string };
-export type Project = { name: string; year?: string; summary: string; stack: string[]; links: Link[]; image?: string; imageAlt?: string };
+export type Project = { name: string; year?: string; publisher?: string; summary: string; stack: string[]; links: Link[]; image?: string; imageAlt?: string };
 export type Testimonial = { name: string; title: string | Todo; company?: string; companyUrl?: string; quote: string; featured: boolean; todo?: string };
 export type Proof = { value: string; label: string };
 
@@ -52,6 +52,7 @@ export type CaseStudyMeta = {
   headline: { before: string; emphasis: string; after: string };
   summary: string;                // one line for the card
   period: string; role: string; client?: string;
+  publisher?: string;             // verified pub.dev publisher domain
   stack: string[]; platforms: string[];
   links: Link[];
   cover: Shot[];                  // devices shown on the homepage card (1–4)

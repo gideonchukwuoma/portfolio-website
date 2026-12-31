@@ -39,6 +39,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const spec: [string, string | undefined][] = [
     ["Role", cs.role],
     ["Client", cs.client],
+    ["Publisher", cs.publisher],
     ["Period", cs.period],
     ["Platforms", cs.platforms.join(", ")],
   ];
